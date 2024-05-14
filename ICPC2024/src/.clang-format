@@ -1,0 +1,12 @@
+---
+BasedOnStyle: Google
+IndentWidth: 2
+---
+# For C++
+Language: Cpp
+ColumnLimit: 100
+AlignAfterOpenBracket: DontAlign
+ContinuationIndentWidth: 2
+AllowShortIfStatementsOnASingleLine: AllIfsAndElse
+AllowShortFunctionsOnASingleLine: Inline
+ReflowComments: false # コメントの折り返しをしない
