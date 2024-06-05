@@ -14,7 +14,7 @@ min_cut(int s) :
 /*
 (最小流量制限をつける方法)
 1. 超頂点 S, T を作る
-2. u -> v に ([low, high], cost) の辺を貼りたいとき、
+2. u -> v に [low, high] の辺を貼りたいとき、
   - u -> v に (high - low, cost) の辺を貼る
   - u -> T と S -> v に、(low, cost) の辺を貼る
 3. 本来流すべき頂点を s, t として、

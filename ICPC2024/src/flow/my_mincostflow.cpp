@@ -2,6 +2,22 @@
 using namespace std;
 
 /*
+(min_cost_flow の最小流量制限をつける方法)
+(b-flow で考える方針より遅いっぽい)
+0. 本来流すべき頂点を s-t、流すべき流量を F とする
+1. 超頂点 S, T を作り、次のように辺を貼る
+  - S -> s に (F, 0) の辺
+  - t -> T に (F, 0) の辺
+2. u -> v に ([low, high], cost) の辺を貼りたいとき、
+  - u -> v に (high - low, cost) の辺
+  - S -> v に (low, cost) の辺
+  - u -> T に (low, 0) の辺
+を貼る
+3. 最小流量の和を minflow として、
+S-T 間に流量 F + minflow を流した時のコストが答え
+*/
+
+/*
 目的：mincost flow を求める
 */
 template <class flow_t = long long, class cost_t = long long>
