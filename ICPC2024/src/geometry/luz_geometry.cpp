@@ -469,4 +469,64 @@ Real closest_pair(Points ps) {
   return rec(0, (int)ps.size());
 }
 
+// 平面グラフを多角形に分割する (基本的に反時計回り、外平面のみ時計回り)
+// graph は単純無向グラフを想定 (u-v <=> v-u)。
+// 多重辺、有向グラフなど変なグラフを入れると壊れるはず。非連結グラフは問題なし
+vector<vector<int>> decompose_to_cycle(const vector<vector<int>> &graph, const vector<Point> &pos) {
+  assert(graph.size() == pos.size());
+  int n = graph.size();
+  int m = 0;
+  map<array<int, 2>, int> mp;
+  vector<array<int, 2>> edge;
+  for (int i = 0; i < n; ++i) {
+    for (auto ni : graph[i]) {
+      mp[{i, ni}] = m++;
+      edge.push_back({i, ni});
+    }
+  }
+  
+  vector<int> nex(m, -1);
+  for (int i = 0; i < n; ++i) {
+    if (graph[i].empty()) continue;
+    
+    vector<pair<long double, int>> adj;
+    for (int ni : graph[i]) {
+      Point diff = pos[ni] - pos[i];
+      assert(!eq(abs(diff), 0.0));
+      adj.push_back({arg(diff), ni});
+    }
+    
+    sort(adj.begin(), adj.end());
+    int siz = adj.size();
+    adj.emplace_back(adj[0]);
+    adj[siz].first += 2 * PI;
+    
+    for (int j = 0; j < siz; ++j) {
+      auto [arg0, to] = adj[j];
+      auto [arg1, from] = adj[j + 1];
+      int ein = mp[{from, i}];
+      int eout = mp[{i, to}];
+      
+      nex[ein] = eout;
+    }
+  }
+  
+  vector<vector<int>> ret;
+  vector<bool> used(m, false);
+  for (int i = 0; i < m; ++i) {
+    if (used[i]) continue;
+    
+    vector<int> tmp;
+    int now = i;
+    while (!used[now]) {
+      used[now] = true;
+      tmp.emplace_back(edge[now][0]);
+      now = nex[now];
+    }
+    ret.emplace_back(tmp);
+  }
+  
+  return ret;
+}
+
 /*-- main --*/
