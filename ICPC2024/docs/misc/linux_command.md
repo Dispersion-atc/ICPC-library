@@ -3,7 +3,7 @@ title: 便利な Linux コマンドたち
 documentation_of: //src/data-structure/FastSet.hpp
 ---
 
-参考資料など
+## 参考資料など
 - [yukicoder / shell](https://yukicoder.me/wiki/shell)
 - [ITMedia / ulimit](https://atmarkit.itmedia.co.jp/ait/articles/1908/01/news031.html)
 - [Qiita / time](https://qiita.com/tossh/items/659e5934e52b38183200)
@@ -40,8 +40,8 @@ documentation_of: //src/data-structure/FastSet.hpp
 
 実行時にエラーを吐かせるもの（コンパイル時に設定する）
 - `-ftrapv` : 符号付き整数型の加減乗算でのオーバーフローを検知して abort する
-- `Wall -Wextra` : 変数の初期化忘れなどを警告する
-- `Wshadow` : 異なる深さのスコープで同じ変数の名前が使われていることを警告する
+- `-Wall -Wextra` : 変数の初期化忘れなどを警告する
+- `-Wshadow` : 異なる深さのスコープで同じ変数の名前が使われていることを警告する
 
 - `-fsanitize=address` : 配列外アクセス、メモリリークなどの検知
     - これを有効にするときは、デバッグ情報を追加するために `-fno-omit-frame-pointer -g` も同時にいれると良い
