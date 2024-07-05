@@ -27,7 +27,7 @@ double get_temp(double Time){
 
 // 焼きなましの更新
 /*
-// diff は小さいほうが嬉しい
+// diff は大きいが嬉しい
 if(diff>-10*temp&&randdouble(0,1)<exp(min(0.0,diff/temp))){
   // 解を更新
 }
