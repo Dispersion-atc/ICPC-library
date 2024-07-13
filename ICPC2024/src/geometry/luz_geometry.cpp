@@ -276,6 +276,13 @@ bool is_convex(const Polygon &p) {
 }
 
 // 凸包
+// 注意 : 次のようなケースで壊れることが確認されています。
+// 5
+// 0 0
+// -1 1
+// -2 -1
+// 1 -2
+// 2 0
 Polygon convex_hull(Polygon &p) {
   int n = (int)p.size(), k = 0;
   if (n <= 2) return p;
