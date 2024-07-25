@@ -53,7 +53,9 @@ struct LazySegmentTree {
     }
   }
 
-  inline Monoid reflect(int k) { return lazy[k] == OM0 ? data[k] : g(data[k], lazy[k]); }
+  inline Monoid reflect(int k) {
+    return lazy[k] == OM0 ? data[k] : g(data[k], lazy[k]);
+  }
 
   inline void recalc(int k) {
     while (k >>= 1) data[k] = f(reflect(2 * k + 0), reflect(2 * k + 1));
