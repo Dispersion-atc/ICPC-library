@@ -32,6 +32,7 @@ documentation_of: //src/data-structure/FastSet.hpp
 ----
 
 - `factor [N]` : N の素因数分解を返す。面白コマンド
+  - `factor {a..b}` のように書けば、ある範囲の素数を効率的に見つけられる
 - `diff [file name A] [file name B]` : 2 つのファイルの差分を比較する。出力一致を確かめるときに使えそう
 
 コンパイル時オプション
