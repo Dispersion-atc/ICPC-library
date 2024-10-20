@@ -8,4 +8,5 @@ documentation_of: //src/graph/Bipartite_Matching.cpp
 - `vector<pair<int, int>> matching = Bipartite_Mathing(L, R, edges);` : 最大マッチングの取得．$L,R$ はそれぞれの頂点数
 
 verify: https://judge.yosupo.jp/submission/243842
+
 (shuffle しないとやばいケースがあるらしい．https://github.com/yosupo06/library-checker-problems/issues/1124)
