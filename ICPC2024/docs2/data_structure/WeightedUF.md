@@ -3,7 +3,7 @@ title: WeightedUF
 documentation_of: //src/data-structure/WeightedUF.cpp
 ---
 
-使い方
+## 使い方
 
 - `WeightedUF<ll> uf(N)` : 初期化
 - `merge(u, v, x)` : $A[u]-A[v]=x$ とする．過去の情報と矛盾があるなら `false`，ないなら `true` が返ってくる
