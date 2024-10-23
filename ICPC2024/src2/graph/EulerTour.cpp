@@ -1,4 +1,4 @@
-pair<vi, vi> EularTour(vvi& g) {
+pair<vi, vi> EulerTour(vvi& g) {
   int n = g.size();
   vi L(n), R(n);
   auto dfs = [&](auto dfs, int v, int p, int& t) -> void {
