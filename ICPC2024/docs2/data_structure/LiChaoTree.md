@@ -1,5 +1,5 @@
 ---
-title: Segtree
+title: LiChaoTree
 documentation_of: //src/data-structure/LiChaoTree.cpp
 ---
 
