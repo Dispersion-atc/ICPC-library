@@ -21,8 +21,8 @@ segtree<S, op, e> seg_rev(B);
   - 非可換のときは `seg_rev.set(N - hld.vid[pos] - 1, val);` も
 - 可換のときのパスクエリ
 ```c++
-S tmp = e();
 auto [L, R] = hld.query(u, v);
+S tmp = e();
 for (auto [l, r] : L) tmp = op(tmp, seg.prod(l, r));
 for (auto [l, r] : R) tmp = op(tmp, seg.prod(l, r));
 ```
