@@ -1,102 +1,84 @@
-template <typename T>
+// template <class S, auto op, auto e>
+template <class S, S (*op)(S, S), S (*e)()>
 struct segtree {
-  using F = function<T(T, T)>;
-  F op;
-  const T e;
-
   int sz, N;
-  vector<T> seg;
+  vector<S> d;
 
-  // 初期化が不要のとき
-  segtree(int n, const F& op, const T& e) : op(op), e(e) {
+  segtree() : segtree(0) {}                       // 必要に応じて
+  segtree(int n) : segtree(vector<S>(n, e())) {}  // 必要に応じて
+  segtree(vector<S>& v) {
     sz = 1;
-    N = n;
-    while (sz < n) sz <<= 1;
-    seg.assign(2 * sz, e);
+    N = v.size();
+    while (sz < N) sz <<= 1;
+    d.assign(2 * sz, e());
+    rep(i, N) d[i + sz] = v[i];
+    for (int k = sz - 1; k > 0; k--) d[k] = op(d[2 * k], d[2 * k + 1]);
   }
 
-  // 初期化が必要なとき
-  segtree(int n, vector<T> init, const F& op, const T& e) : op(op), e(e) {
-    sz = 1;
-    N = n;
-    while (sz < n) sz <<= 1;
-    seg.assign(2 * sz, e);
-    rep(i, n) seg[i + sz] = init[i];
-    for (int k = sz - 1; k > 0; k--) seg[k] = op(seg[2 * k], seg[2 * k + 1]);
-  }
-
-  void set(int k, T x) {
+  void set(int k, S x) {
     k += sz;
-    seg[k] = x;
+    d[k] = x;
     while (k >>= 1) {
-      seg[k] = op(seg[2 * k], seg[2 * k + 1]);
+      d[k] = op(d[2 * k], d[2 * k + 1]);
     }
   }
 
-  T query(int a, int b) {
-    T L = e, R = e;
-    for (a += sz, b += sz; a < b; a >>= 1, b >>= 1) {
-      if (a & 1) L = op(L, seg[a++]);
-      if (b & 1) R = op(seg[--b], R);
+  S prod(int l, int r) {
+    S sml = e(), smr = e();
+    for (l += sz, r += sz; l < r; l >>= 1, r >>= 1) {
+      if (l & 1) sml = op(sml, d[l++]);
+      if (r & 1) smr = op(d[--r], smr);
     }
-    return op(L, R);
+    return op(sml, smr);
   }
 
-  T get(int k) { return seg[k + sz]; }
-
-  template <typename C>
-  int find_sub(int a, T tmp, bool type, const C& check) {
-    // max_right -> type == ture の分岐のみ必要
-    // min_left -> type == false の分岐のみ必要
-    while (a < sz) {
-      if (type) {
-        a = 2 * a;
-        if (check(op(tmp, seg[a]))) {
-          tmp = op(tmp, seg[a]);
-          a += 1;
-        }
-      } else {
-        a = 2 * a + 1;
-        if (check(op(seg[a], tmp))) {
-          tmp = op(seg[a], tmp);
-          a -= 1;
-        }
-      }
-    }
-    return a + 1 - type - sz;
-  }
+  S get(int k) { return d[k + sz]; }  // 必要に応じて
 
   template <typename C>
   int max_right(int l, const C& check) {
-    // f(op(a[l], a[l + 1], ..., a[r - 1])) = true となる最大の r
-    // assert(0 <= l && l <= _n)
-    // assert(f(e()))
-    T L = e;
+    // check(op(a[l], a[l + 1], ..., a[r - 1])) = true となる最大の r
+    if (l == N) return N;
     l += sz;
-    while (true) {
-      while ((l & 1) == 0) l >>= 1;
-      if (!check(op(L, seg[l]))) return find_sub(l, L, true, check);
-      L = op(L, seg[l]);
+    S sm = e();
+    do {
+      while (l % 2 == 0) l >>= 1;
+      if (!check(op(sm, d[l]))) {
+        while (l < sz) {
+          l = 2 * l;
+          if (check(op(sm, d[l]))) {
+            sm = op(sm, d[l]);
+            l++;
+          }
+        }
+        return l - sz;
+      }
+      sm = op(sm, d[l]);
       l++;
-      if ((l & (-l)) == l) break;
-    }
+    } while ((l & -l) != l);
     return N;
   }
 
   template <typename C>
   int min_left(int r, const C& check) {
     // f(op(a[l], a[l + 1], ..., a[r - 1])) = true となる最小の l
-    // assert(0 <= r && r <= _n)
-    // assert(f(e()))
+    if (r == 0) return 0;
     r += sz;
-    T R = e;
-    while (true) {
+    S sm = e();
+    do {
       r--;
-      while ((r > 1) && (r & 1)) r >>= 1;
-      if (!check(op(seg[r], R))) return find_sub(r, R, false, check);
-      R = op(seg[r], R);
-      if ((r & (-r)) == r) break;
-    }
+      while (r > 1 && (r % 2)) r >>= 1;
+      if (!check(op(d[r], sm))) {
+        while (r < sz) {
+          r = 2 * r + 1;
+          if (check(op(d[r], sm))) {
+            sm = op(d[r], sm);
+            r--;
+          }
+        }
+        return r + 1 - sz;
+      }
+      sm = op(d[r], sm);
+    } while ((r & -r) != r);
     return 0;
   }
 };
