@@ -5,11 +5,11 @@ documentation_of: //src/data-structure/LazySegtree.cpp
 
 ## 使い方
 - 基本的には acl と同じ
-- `lazy_segtree<S, op, e, F, mapping, composition, id> seg(vector<S> v);`
+- `lazy_segtree<S, op, e, F, mapping, composition, id> seg(vector<S> v);` : 初期化
 - 二分探索だけ違う．
 ```c++
 auto check = [&](int val) -> bool { return val < v; };
-int ans = seg.max_right(l, check) + 1;
+int ans = seg.max_right(l, check) ;
 ```
 
 
