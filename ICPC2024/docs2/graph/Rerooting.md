@@ -8,8 +8,8 @@ documentation_of: //src/graph/Rerooting.cpp
 ```c++
 S dfs(int v, int p){
   S res = e();
-  for(auto [u, edge_index_from_v_to_u] : adjacent_vertices_of_v_except_p){
-    res = merge(res, f(dfs(u, v), edge_index_from_v_to_u));
+  for(auto [u, edge_index_from_u_to_v] : adjacent_vertices_of_v_except_p){
+    res = merge(res, f(dfs(u, v), edge_index_from_u_to_v));
   }
   return g(res, v);
 }
