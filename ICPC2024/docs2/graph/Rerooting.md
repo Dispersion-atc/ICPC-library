@@ -14,7 +14,7 @@ S dfs(int v, int p){
   return g(res, v);
 }
 ```
-ただし `e` は `S` の単位元を返す関数，`f` は `(S, int) -> S` の関数（辺の情報を付加），`g` は `(S, int) -> int` の関数（頂点の情報を付加），`merge` は `(S, S) -> S` の関数．
+ただし `e` は `S` の単位元を返す関数，`f` は `(S, int) -> S` の関数（辺の情報を付加），`g` は `(S, int) -> S` の関数（頂点の情報を付加），`merge` は `(S, S) -> S` の関数．
 
 Tree Path Composite Sum の例：
 ```c++
