@@ -8,7 +8,7 @@ documentation_of: //src/graph/Rerooting.cpp
 ```c++
 S dfs(int v, int p){
   S res = e();
-  for(auto [u, edge_id] : child_of_v_except_p){
+  for(auto [u, edge_id] : adjacent_vertices_of_v_except_p){
     res = merge(res, f(dfs(u, v), v, edge_id));
   }
   return g(res, v);
