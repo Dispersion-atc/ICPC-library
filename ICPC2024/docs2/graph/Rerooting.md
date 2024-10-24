@@ -4,7 +4,7 @@ documentation_of: //src/graph/Rerooting.cpp
 ---
 
 ## 概要
-可換モノイドを `S` とする．以下のコードで実行できる木 dp に対して，`dfs(0, -1), dfs(1, -1), ..., dfs(N - 1, -1)` を高速に取得できる．
+可換モノイドを `S` とする．以下のコードで実行する木 dp に対して，`dfs(0, -1), dfs(1, -1), ..., dfs(N - 1, -1)` をまとめて `O(n)` で取得できる．
 ```c++
 S dfs(int v, int p){
   S res = e();
