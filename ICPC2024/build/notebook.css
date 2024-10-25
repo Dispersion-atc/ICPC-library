@@ -8,15 +8,16 @@ code {
 
 @media print {
     body {
-        column-count: 2;
+        column-count: 3;
+        column-fill: auto;  /* 段の内容を前から詰める */
     }
 
     @page {
-        size: A4 portrait;
+        size: A4 landscape;
 
         /* ヘッダー */
         @top-left {
-            content: "Aobayama_doctors (Tohoku University)";
+            content: "suzukaze_Aobayama (Tohoku University)";
         }
     }
 }

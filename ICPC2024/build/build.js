@@ -1,11 +1,12 @@
 const title = "ICPC Notebook";  // タイトル (先頭に表示)
-const teamname = "Aobayama_doctors (Tohoku University)";   // チーム名 + 大学名 (各ページ左上に表示)
+const teamname = "suzukaze_Aobayama (Tohoku University)";   // チーム名 + 大学名 (各ページ左上に表示)
 const fontsize = "7.0pt";       // フォントサイズ
-const orientation = "portrait";     // portrait (縦長) / landscape (横長)
-const num_columns = 2;          // 何段組みか
+const orientation = "landscape";     // portrait (縦長) / landscape (横長)
+const num_columns = 3;          // 何段組みか
 const section_order = [
-    "template", "data-structure", "math", "FPS", 
-    "graph", "flow", "geometry", "string", "misc"
+    // "template", "data-structure", "math", "FPS", 
+    // "graph", "flow", "geometry", "string", "misc"
+    "data_structure", "flow", "graph"
 ];   // src/* のフォルダを読み出す順序
 
 
@@ -85,7 +86,7 @@ for (const section of section_order) {
     <h2 class="section" id="${section}">${section}</h2>
 `;
 
-    const folder = "src/" + section;
+    const folder = "src2/" + section;
     for (const file of fs.readdirSync(folder)) {
         if (fs.statSync(folder + "/" + file).isFile()) {
             addCode(folder, file);
@@ -141,6 +142,7 @@ code {
 @media print {
     body {
         column-count: ${num_columns};
+        column-fill: auto;  /* 段の内容を前から詰める */
     }
 
     @page {
