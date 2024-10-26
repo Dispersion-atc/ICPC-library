@@ -1,6 +1,6 @@
 ---
-title: DoublingLCA
-documentation_of: //src/graph/DoublingLCA.cpp
+title: CentroidDecomposition
+documentation_of: //src/graph/CentroidDecomposition.cpp
 ---
 
 ## 使い方
