@@ -1,6 +1,6 @@
 ---
 title: CentroidDecomposition
-documentation_of: //src/graph/CentroidDecomposition.cpp
+documentation_of: //src/tree/CentroidDecomposition.cpp
 ---
 
 ## 使い方

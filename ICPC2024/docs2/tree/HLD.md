@@ -1,6 +1,6 @@
 ---
 title: HLD
-documentation_of: //src/graph/HLD.cpp
+documentation_of: //src/tree/HLD.cpp
 ---
 
 ## 使い方

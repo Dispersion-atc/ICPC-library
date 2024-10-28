@@ -1,6 +1,6 @@
 ---
 title: Hungarian
-documentation_of: //src/flow/Hungarian.cpp
+documentation_of: //src/graph/Hungarian.cpp
 ---
 
 ## 使い方

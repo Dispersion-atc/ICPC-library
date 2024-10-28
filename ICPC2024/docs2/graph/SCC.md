@@ -1,6 +1,6 @@
 ---
 title: SCC
-documentation_of: //src/flow/SCC.cpp
+documentation_of: //src/graph/SCC.cpp
 ---
 
 ## 使い方

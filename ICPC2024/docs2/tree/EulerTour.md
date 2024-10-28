@@ -1,6 +1,6 @@
 ---
 title: EulerTour
-documentation_of: //src/graph/EulerTour.cpp
+documentation_of: //src/tree/EulerTour.cpp
 ---
 
 ### verify

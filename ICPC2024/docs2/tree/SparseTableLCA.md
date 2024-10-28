@@ -1,6 +1,6 @@
 ---
 title: SparseTableLCA
-documentation_of: //src/graph/SparseTableLCA.cpp
+documentation_of: //src/tree/SparseTableLCA.cpp
 ---
 
 ## 使い方

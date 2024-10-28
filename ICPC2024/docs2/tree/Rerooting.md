@@ -1,6 +1,6 @@
 ---
 title: Rerooting
-documentation_of: //src/graph/Rerooting.cpp
+documentation_of: //src/tree/Rerooting.cpp
 ---
 
 ## 概要

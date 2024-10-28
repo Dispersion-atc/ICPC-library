@@ -1,6 +1,6 @@
 ---
 title: DoublingLCA
-documentation_of: //src/graph/DoublingLCA.cpp
+documentation_of: //src/tree/DoublingLCA.cpp
 ---
 
 ## 使い方
