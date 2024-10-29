@@ -13,7 +13,7 @@ documentation_of: //src/graph/LowLink.cpp
   - 多重辺がある場合，`low` の扱いを少し変えないとダメっぽいので `low2` を作っている．
 - `LL.BiCC()` : 二重頂点連結成分分解したときの，各成分を構成する辺の集合の列を返す．
   - $A\subset V$ が二重頂点連結成分：任意の $v \in A$ について，$A\backslash \{v\}$ は連結であり，かつ $A$ は極大．
-  - $|A|=1$ のときの扱いに注意．`LL.BiCC().size()` は二重頂点連結成分から孤立点の個数を引いたものと等しい（はず）．
+  - $|A|=1$ のときの扱いに注意．`LL.BiCC().size()` は二重頂点連結成分から孤立点（$|A|=1$）の個数を引いたものと等しい（はず）．
 
 ### verify
 - https://judge.u-aizu.ac.jp/onlinejudge/review.jsp?rid=9800159#1 (関節点)
