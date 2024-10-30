@@ -8,7 +8,7 @@ documentation_of: //src/string/SA.cpp
 - `vector<int> fast_SA(string s)` : $O(N)$ 
 - `vector<int> sa_is(vector<int>s, int upper)` : $O(N+\mathrm{upper})$．$0\leq s[i]\leq \mathrm{upper}$ を満たす必要がある．
 - `mississippi` -> `10 7 4 1 0 9 8 6 3 5 2`
-- 速度比較（bucket sort は string の場合）
+- 速度比較（string の場合）
 
 |   N   | 1e5 | 2e5 | 5e5 | 1e6 | 2e6 |
 | - | - | - | - | - | - |
