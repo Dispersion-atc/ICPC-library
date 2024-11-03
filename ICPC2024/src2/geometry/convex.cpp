@@ -1,3 +1,9 @@
+using P = pair<ll, ll>;
+
+ll cross3(P &a, P &b, P &c) {
+  return (b.first - a.first) * (c.second - a.second) - (b.second - a.second) * (c.first - a.first);
+}
+
 vector<P> convex(vector<P> ps) {
   sort(ps.begin(), ps.end());
   int n = ps.size();
