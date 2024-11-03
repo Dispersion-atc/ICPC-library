@@ -68,6 +68,7 @@ vector<ll> inv(vector<ll> f){
         swap(invf,p);
     }
     invf.resize(n);
+    for(auto &a:invf)if(a<0)a+=mod;
     return invf;
 }
 
