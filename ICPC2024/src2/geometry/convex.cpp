@@ -11,6 +11,7 @@ vector<P> convex(vector<P> ps) {
   for (auto p : ps) {
     while (true) {
       int sz = qs.size();
+      // 一直線上で高々2点にする場合は ">=" にする
       if (sz > 1 && cross3(qs[sz - 1], qs[sz - 2], p) > 0)
         qs.pop_back();
       else
@@ -23,6 +24,7 @@ vector<P> convex(vector<P> ps) {
     auto p = ps[i];
     while (true) {
       int sz = qs.size();
+      // 一直線上で高々2点にする場合は ">=" にする
       if (sz > t && cross3(qs[sz - 1], qs[sz - 2], p) > 0)
         qs.pop_back();
       else
