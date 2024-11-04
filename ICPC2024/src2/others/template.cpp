@@ -23,7 +23,7 @@ bool chmax(T &a, const T &b) {if (a < b) {a = b; return 1;} return 0;}
 
 template<typename T>
 void print(vector<T> a){
-  for(auto x:a)cout<<x<<" ";
+  for(auto x:a)cerr<<x<<" ";
   cerr<<endl;
 }
 
