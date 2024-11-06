@@ -12,7 +12,7 @@ struct fenwick_tree_2d {
   vector<vector<ll>> bit;
 
   fenwick_tree_2d() = default;
-  fenwick_tree_2d(ll nh, ll nw) : h(nh + 1), w(nw + 1), bit(nh + 1, vector<ll>(nw + 1, 0)) {}
+  fenwick_tree_2d(ll nh, ll nw) : h(nh), w(nw), bit(nh + 1, vector<ll>(nw + 1, 0)) {}
 
   // a_{idx, idy} += val
   void add(ll idx, ll idy, ll val) {

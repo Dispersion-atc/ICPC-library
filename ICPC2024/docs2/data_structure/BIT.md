@@ -7,6 +7,8 @@ documentation_of: //src/data-structure/BIT.cpp
 長さ $n$ の配列 `a` に対し, 一点加算 / 区間総和をともに $O(\log{n})$ で処理できる. 定数倍が非常に軽い. 
 
 元の配列の差分を BIT に載せることで, 区間加算 / 一点取得も実現できる. 
+これをやるときは `a[i] == fw.sum(0, i+1)` を意識するといい. 
+- `a[lx, rx)` への区間加算を, `fw.add(lx, +w), fw.add(rx, -w)` に読み替える. 
 
 ## 使い方
 
