@@ -1,7 +1,8 @@
 #include "../../src2/others/template.hpp"
 #include "../../src2/graph/Dinic.hpp"
 
-void solve() {
+// https://onlinejudge.u-aizu.ac.jp/services/ice/?problemId=GRL_6_A
+void solve1() {
   ll N, M; cin >> N >> M;
   Dinic mf(N);
   rep(i, M) {
@@ -13,8 +14,40 @@ void solve() {
   return;
 }
 
+// https://judge.yosupo.jp/problem/bipartitematching
+void solve2() {
+  ll L, R, M; cin >> L >> R >> M;
+  vector< array<ll, 2> > edges(M);
+  rep(i, M) {
+    ll a, b; cin >> a >> b;
+    edges[i] = {a, b};
+  }
+  
+  mt19937 engine(42);
+  shuffle(all(edges), engine);
+  ll S = L + R, T = S + 1;
+  Dinic<ll> mf(T + 1);
+  rep(i, L) mf.add_edge(S, i, 1);
+  rep(i, R) mf.add_edge(L + i, T, 1);
+  rep(i, M) mf.add_edge(edges[i][0], L + edges[i][1], 1);
+  
+  ll K = mf.flow(S, T);
+  cout << K << '\n';
+  rep(u, L) {
+    for (auto e : mf.g[u]) {
+      if (e.to != S && e.cap == 0) {
+        cout << u << ' ' << e.to - L << '\n';
+        break;
+      }
+    }
+  }
+  
+  return;
+}
+
 int main() {
-  solve();
+  // solve1();
+  solve2();
   
   return 0;
 }
