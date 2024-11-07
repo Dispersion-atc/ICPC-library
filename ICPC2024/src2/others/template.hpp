@@ -17,6 +17,13 @@ using pii = pair<ll, ll>;
 bool chmin(auto &a, const auto &b) {return a > b ? a = b, 1 : 0;}
 bool chmax(auto &a, const auto &b) {return a < b ? a = b, 1 : 0;}
 
+struct IOSetup {
+  IOSetup() {
+    cin.tie(0);
+    ios::sync_with_stdio(0);
+  }
+} iosetup;
+
 template<class T>
 void print(vector<T> a) {
   for (auto x : a) cerr << x << ' ';
