@@ -1,7 +1,3 @@
-#include <bits/stdc++.h>
-using namespace std;
-using ll = long long;
-
 // 内部では 1-based index で管理している点に注意
 // 関数引数は 0-based index で ok
 struct BIT {
@@ -31,15 +27,3 @@ struct BIT {
   }
   
 };
-
-int main() {
-  vector<ll> A{3, 1, 4, 1, 5};
-  
-  BIT fw(A.size());
-  for (ll i = 0; i < A.size(); ++i) fw.add(i, A[i]);
-  for (ll i = 0; i <= A.size(); ++i) cout << fw.sum(i) << ' ';
-  cout << endl;
-  // [0, 3, 4, 8, 9, 14] -> OK
-  
-  return 0;
-}
