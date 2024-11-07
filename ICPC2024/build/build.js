@@ -6,7 +6,8 @@ const num_columns = 3;          // 何段組みか
 const section_order = [
     // "template", "data-structure", "math", "FPS", 
     // "graph", "flow", "geometry", "string", "misc"
-    "data_structure", "flow", "graph"
+    "others", "data_structure", "graph", "tree", "string", 
+    "convolution", "FPS", "math", "geometry", "misc"
 ];   // src/* のフォルダを読み出す順序
 
 
