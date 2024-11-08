@@ -28,6 +28,10 @@ int randint(int l, int r) {
   return l + rand() % (r - l + 1);
 }
 
+
+mt19937_64 rng(2024); // [0, 2^64)
+ll randint(ll l, ll r) { return l + rng() % (r - l + 1); }
+
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 double SA_start, SA_end;
