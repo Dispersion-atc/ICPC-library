@@ -7,18 +7,21 @@ struct PrimalDual {
     ct cost;
   };
   
-  ll n;
+  ll n, m;
   vector<vector<edge>> g;
+  vector<array<ll, 2>> pos;
   vector<ct> pot, minc; // potential, min_cost
   vector<ll> pvs, pids; // prev_v, prev_id
   
   PrimalDual() = default;
-  PrimalDual(ll nn) : n(nn), g(nn) {}
+  PrimalDual(ll nn) : n(nn), m(0), g(nn) {}
   
-  void add_edge(ll from, ll to, ft cap, ct cost) {
+  ll add_edge(ll from, ll to, ft cap, ct cost) {
     ll tid = g[to].size(), fid = g[from].size();
     g[from].push_back(edge{to, tid, cap, cost});
     g[to].push_back(edge{from, fid, 0, -cost});
+    pos.push_back({from, fid});
+    return m++;
   }
   
   ct min_cost_flow(ll s, ll t, ft f) {
@@ -63,6 +66,24 @@ struct PrimalDual {
         g[e.to][e.rev].cap += addf;
       }
     }
+    return ret;
+  }
+  
+  // get (from, to, cap, flow, cost)
+  struct ar5 {
+    ll from, to;
+    ft cap, flow;
+    ct cost;
+  };
+  ar5 get_edge(ll i) {
+    assert(0 <= i && i < m);
+    auto e = g[pos[i][0]][pos[i][1]];
+    auto re = g[e.to][e.rev];
+    return {pos[i][0], e.to, e.cap + re.cap, re.cap, e.cost};
+  }
+  vector<ar5> edges() {
+    vector<ar5> ret(m);
+    rep(i, m) ret[i] = get_edge(i);
     return ret;
   }
   

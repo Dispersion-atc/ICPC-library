@@ -12,10 +12,10 @@ struct Dinic {
   Dinic(ll n) : n(n), m(0), g(n) {}
   
   ll add_edge(ll from, ll to, ft cap) {
-    pos.push_back({from, (ll)g[from].size()});
-    ll to_id = g[to].size(), from_id = g[from].size();
-    g[from].push_back(edge{to, to_id, cap});
-    g[to].push_back(edge{from, from_id, 0});
+    ll tid = g[to].size(), fid = g[from].size();
+    g[from].push_back(edge{to, tid, cap});
+    g[to].push_back(edge{from, fid, 0});
+    pos.push_back({from, fid});
     return m++;
   }
   
@@ -87,7 +87,10 @@ struct Dinic {
   }
   
   // get (from, to, cap, flow)
-  using ar4 = array<ll, 4>;
+  struct ar4 {
+    ll from, to;
+    ft cap, flow;
+  };
   ar4 get_edge(ll i) {
     assert(0 <= i && i < m);
     auto e = g[pos[i][0]][pos[i][1]];
@@ -95,8 +98,8 @@ struct Dinic {
     return {pos[i][0], e.to, e.cap + re.cap, re.cap};
   }
   vector<ar4> edges() {
-    vector<ar4> ret;
-    rep(i, m) ret.push_back(get_edge(i));
+    vector<ar4> ret(m);
+    rep(i, m) ret[i] = get_edge(i);
     return ret;
   }
 

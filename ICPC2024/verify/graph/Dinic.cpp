@@ -33,13 +33,10 @@ void solve2() {
   
   ll K = mf.flow(S, T);
   cout << K << '\n';
-  rep(u, L) {
-    for (auto e : mf.g[u]) {
-      if (e.to != S && e.cap == 0) {
-        cout << u << ' ' << e.to - L << '\n';
-        break;
-      }
-    }
+  for (auto e : mf.edges()) {
+    if (e.from == S || e.to == T) continue;
+    ll u = e.from, v = e.to - L;
+    if (e.flow == 1) cout << u << ' ' << v << '\n';
   }
   
   return;
