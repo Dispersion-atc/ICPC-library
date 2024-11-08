@@ -44,7 +44,7 @@ for f in sample/${c^}/*.in; do
   fi
   echo passed $f
 done
-
+echo AC for sample
 ```
 
 - (時間があれば) run.sh を写経する
