@@ -11,4 +11,4 @@ documentation_of: //src/graph/two_sat.cpp
 
 ### verify
 - https://atcoder.jp/contests/practice2/submissions/59718890 (ACLPC - Two SAT)
-- nhttps://judge.yosupo.jp/submission/248813 (LC - 2 Sat)
+- https://judge.yosupo.jp/submission/248813 (LC - 2 Sat)
