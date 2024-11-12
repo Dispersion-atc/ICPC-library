@@ -10,4 +10,5 @@ documentation_of: //src/graph/two_sat.cpp
 - `vector<int> ts.calc()` ：条件式を満たすものを計算．存在するならそのような長さ $n$ の 01 列の一例を返す．存在しないなら空の配列を返す．
 
 ### verify
-- https://judge.yosupo.jp/submission/245076 (SCC)
+- https://atcoder.jp/contests/practice2/submissions/59718890 (ACLPC - Two SAT)
+- nhttps://judge.yosupo.jp/submission/248813 (LC - 2 Sat)
