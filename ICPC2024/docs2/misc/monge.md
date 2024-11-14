@@ -12,3 +12,4 @@ documentation_of: //src/misc/monge.cpp
 
 ### verify
 - https://atcoder.jp/contests/tupc2022/submissions/59768313 (TUPC2022 K - Lebesgue Integral)
+- https://atcoder.jp/contests/typical90/submissions/59768562 (tenkei90 053 - Discrete Dowsing)
