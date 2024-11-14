@@ -21,4 +21,4 @@ documentation_of: //src/data-structure/BIT.cpp
 
 ### verify
 - https://judge.yosupo.jp/submission/247041 (Point Add Range Sum)
-
+- https://atcoder.jp/contests/arc033/submissions/59756132 (K-th min)

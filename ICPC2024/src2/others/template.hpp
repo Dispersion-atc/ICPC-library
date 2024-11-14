@@ -38,6 +38,3 @@ void print(Head &&head, Tail &&...tail) {
   print(forward<Tail>(tail)...);
 }
 
-int main() {
-  
-}

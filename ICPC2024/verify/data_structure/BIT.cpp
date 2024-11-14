@@ -1,15 +1,29 @@
 #include "../../src2/others/template.hpp"
 #include "../../src2/data_structure/BIT.hpp"
 
-int main() {
-  vector<ll> A{3, 1, 4, 1, 5};
+// https://atcoder.jp/contests/arc033/tasks/arc033_3
+void solve1() {
+  ll Q; cin >> Q;
+  const ll xmax = 2e5;
+  BIT fw(xmax + 1);
+  while (Q--) {
+    ll t, x; cin >> t >> x;
+    if (t == 1) {
+      fw.add(x, 1);
+    }
+    else {
+      x--;
+      ll id = fw.max_right(x);
+      cout << id << '\n';
+      fw.add(id, -1);
+    }
+  }
   
-  ll n = A.size();
-  BIT fw(n);
-  rep(i, n) fw.add(i, A[i]);
-  rep(i, n+1) cout << fw.sum(i) << ' ';
-  cout << endl;
-  // [0, 3, 4, 8, 9, 14] -> OK
+  return;
+}
+
+int main() {
+  solve1();
   
   return 0;
 }

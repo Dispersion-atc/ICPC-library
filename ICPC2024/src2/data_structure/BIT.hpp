@@ -26,4 +26,18 @@ struct BIT {
     return sum(rx) - sum(lx);
   }
   
+  // max r s.t. sum[0:r) <= val
+  // (0-based) k-th min index = max_right(k)
+  ll max_right(ll val) {
+    if (val < 0) return -1;
+    ll x = 0, len = bit_floor((unsigned ll)n);
+    for ( ; len > 0; len /= 2) {
+      if (x + len <= n && data[x + len] <= val) {
+        val -= data[x + len];
+        x += len;
+      }
+    }
+    return x;
+  }
+  
 };
