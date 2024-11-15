@@ -1,6 +1,6 @@
 ---
 title: BIT
-documentation_of: //src/data-structure/BIT.cpp
+documentation_of: //src/data-structure/BIT.hpp
 ---
 
 ## できること
