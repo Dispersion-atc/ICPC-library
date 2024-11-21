@@ -6,8 +6,8 @@ const num_columns = 3;          // 何段組みか
 const section_order = [
     // "template", "data-structure", "math", "FPS", 
     // "graph", "flow", "geometry", "string", "misc"
-    "others", "data_structure", "graph", "tree", "string", 
-    "convolution", "FPS", "math", "geometry", "misc"
+    "template", "data_structure", "graph", "tree", "string", 
+    "convolution", "math", "geometry", "misc"
 ];   // src/* のフォルダを読み出す順序
 
 
@@ -87,7 +87,7 @@ for (const section of section_order) {
     <h2 class="section" id="${section}">${section}</h2>
 `;
 
-    const folder = "src2/" + section;
+    const folder = "merge_src_docs/" + section;
     for (const file of fs.readdirSync(folder)) {
         if (fs.statSync(folder + "/" + file).isFile()) {
             addCode(folder, file);
