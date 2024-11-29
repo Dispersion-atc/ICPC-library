@@ -1,6 +1,5 @@
+// 追加する直線の傾きは単調減少，クエリの x は単調増加
 struct CHT {
-  // 直線の傾きは単調減少，クエリの x は単調増加
-
   using P = pair<ll, ll>;
   deque<P> dq;
 
