@@ -1,3 +1,13 @@
+/*
+基本的には acl と同じ. 二分探索だけ異なる.  
+
+(二分探索のやり方)
+```
+auto check = [&](int val) -> bool { return val < v; };
+int r = seg.max_right(l, check);
+```
+*/
+
 // template <class S, auto op, auto e>
 template <class S, S (*op)(S, S), S (*e)()>
 struct segtree {
