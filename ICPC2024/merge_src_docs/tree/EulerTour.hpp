@@ -1,12 +1,10 @@
-pair<vi, vi> EulerTour(vvi& g) {
+pair<vi, vi> EulerTour(vvi &g) {
   int n = g.size();
   vi L(n), R(n);
-  auto dfs = [&](auto dfs, int v, int p, int& t) -> void {
+  auto dfs = [&](auto dfs, int v, int p, int &t) -> void {
     L[v] = t++;
-    for (auto u : g[v]) {
-      if (p != u) {
-        dfs(dfs, u, v, t);
-      }
+    for(auto u : g[v]) {
+      if(p != u) { dfs(dfs, u, v, t); }
     }
     R[v] = t;
   };

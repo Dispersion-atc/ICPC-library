@@ -3,7 +3,7 @@ const teamname = "suzukaze_Aobayama (Tohoku University)";   // チーム名 + �
 const fontsize = "7.0pt";       // フォントサイズ
 const orientation = "landscape";     // portrait (縦長) / landscape (横長)
 const num_columns = 3;          // 何段組みか
-const base_folder = "merge_src_docs/";
+const base_folder = "merge_src_docs/";  // コードを引っ張ってくるフォルダ名
 const section_order = [
     // "template", "data-structure", "math", "FPS", 
     // "graph", "flow", "geometry", "string", "misc"

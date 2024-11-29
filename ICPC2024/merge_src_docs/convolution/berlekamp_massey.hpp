@@ -8,27 +8,24 @@ vll berlekamp_massey(vll A) {
       d += C[j] * A[i - j];
       d %= mod;
     }
-    if (d == 0) {
+    if(d == 0) {
       m++;
       continue;
     }
     vll T = C;
     ll q = modpow(p, mod - 2) * d % mod;
-    while (C.size() < B.size() + m) {
-      C.push_back(0);
-    }
+    while(C.size() < B.size() + m) { C.push_back(0); }
     rep(j, B.size()) {
       C[j + m] -= q * B[j];
       C[j + m] %= mod;
     }
-    if (2 * l <= i) {
+    if(2 * l <= i) {
       B = T;
       l = i + 1 - l;
       m = 1;
       p = d;
-    } else {
-      m++;
     }
+    else { m++; }
   }
   vll res;
   rep2(i, 1, C.size()) { res.push_back((-C[i] % mod + mod) % mod); }

@@ -3,8 +3,8 @@ const ll root = 3;
 
 ll modpow(ll a, ll n) {
   a %= mod;
-  if (n == 0) return 1;
-  if (n % 2) return (a * modpow(a, n - 1)) % mod;
+  if(n == 0) return 1;
+  if(n % 2) return (a * modpow(a, n - 1)) % mod;
   ll t = modpow(a, n / 2);
   return (t * t) % mod;
 }
@@ -12,11 +12,11 @@ ll modpow(ll a, ll n) {
 void FFT(vll &A, bool rev = 0) {
   int n = A.size();
   vll LOOP;
-  for (int m = n; m > 1; m >>= 1) LOOP.emplace_back(m);
-  if (rev) reverse(LOOP.begin(), LOOP.end());
-  for (int m : LOOP) {
+  for(int m = n; m > 1; m >>= 1) LOOP.emplace_back(m);
+  if(rev) reverse(LOOP.begin(), LOOP.end());
+  for(int m : LOOP) {
     ll omega = modpow(root, (mod - 1) / m);
-    if (rev) omega = modpow(omega, mod - 2);
+    if(rev) omega = modpow(omega, mod - 2);
     rep(s, n / m) {
       ll w = 1;
       rep(i, m / 2) {
@@ -33,7 +33,7 @@ void FFT(vll &A, bool rev = 0) {
 vll convolution(vll &A, vll &B) {
   int siz = A.size() + B.size() - 1;
   int n = 1;
-  while (n < siz) n <<= 1;
+  while(n < siz) n <<= 1;
   vll NA(A.begin(), A.end()), NB(B.begin(), B.end());
   NA.resize(n);
   NB.resize(n);

@@ -14,11 +14,11 @@ struct two_sat {
     vvi group = scc.group;
     vi res(2 * n);
     rep(i, group.size()) {
-      for (auto j : group[i]) res[j] = i;
+      for(auto j : group[i]) res[j] = i;
     }
     vi ans(n);
     rep(i, n) {
-      if (res[2 * i] == res[2 * i + 1]) return {};
+      if(res[2 * i] == res[2 * i + 1]) return {};
       ans[i] = (res[2 * i] < res[2 * i + 1]) ? 1 : 0;
     }
     return ans;

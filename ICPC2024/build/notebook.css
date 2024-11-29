@@ -6,23 +6,20 @@ code {
     font-size: 7.0pt;
 }
 
-/* markdown に対応するために追加 (2024-11-28) */
-pre {
-  white-space: pre-wrap; /* 折り返しを有効化 */
-  word-wrap: break-word; /* 長い単語の折り返しを許可 */
-  overflow-wrap: anywhere; /* 長い文字列の折り返しを許可 */
+/* 以下は markdown の列挙リストのインデント幅調整のために追加したもの (2024-11-30) */
+/* 列挙リストのインデント幅を小さくする */
+ul, ol {
+  margin-left: 1em; /* 左の余白を調整 (デフォルトより小さく) */
+  padding-left: 1em; /* 内側の余白を調整 */
 }
 
-table {
-  width: 100%; /* 表をページ幅に合わせる */
-  table-layout: auto; /* 自動幅調整を許可 */
-  word-wrap: break-word; /* セル内で折り返し */
-  overflow-wrap: anywhere; /* 長い文字列の折り返し */
+/* リスト項目自体のスタイル調整 */
+li {
+  margin-left: 0; /* 各項目の余白をリセット */
+  padding-left: 0; /* 必要に応じて内側の余白を調整 */
+  /* list-style-position: inside; 項目のマーカーをリスト内側に配置 */
 }
-td, th {
-  word-wrap: break-word;
-  overflow-wrap: anywhere;
-}
+
 
 @media print {
     body {

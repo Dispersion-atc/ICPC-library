@@ -2,13 +2,13 @@ int N, Q, score;
 vector<int> A, cnt;
 
 void Add(int idx) {
-  if (cnt[A[idx]] == 0) score++;
+  if(cnt[A[idx]] == 0) score++;
   cnt[A[idx]]++;
 }
 
 void Remove(int idx) {
   cnt[A[idx]]--;
-  if (cnt[A[idx]] == 0) score--;
+  if(cnt[A[idx]] == 0) score--;
 }
 
 auto AddL = Add;
@@ -28,18 +28,18 @@ void run_Mo() {
   rep(i, Q) qi[i] = i;
   sort(qi.begin(), qi.end(), [&](int i, int j) {
     int posi = L[i] / W, posj = L[j] / W;
-    if (posi != posj) return posi < posj;
-    if (posi & 1) return R[i] > R[j];
+    if(posi != posj) return posi < posj;
+    if(posi & 1) return R[i] > R[j];
     return R[i] < R[j];
   });
 
   int nl = 0, nr = 0;
   vector<int> ans(Q);
-  for (auto i : qi) {
-    while (nl > L[i]) AddL(--nl);
-    while (nr < R[i]) AddR(nr++);
-    while (nl < L[i]) RemoveL(nl++);
-    while (nr > R[i]) RemoveR(--nr);
+  for(auto i : qi) {
+    while(nl > L[i]) AddL(--nl);
+    while(nr < R[i]) AddR(nr++);
+    while(nl < L[i]) RemoveL(nl++);
+    while(nr > R[i]) RemoveR(--nr);
     restore(i);
   }
 }
@@ -51,7 +51,7 @@ int main() {
   A.resize(N);
   cnt.resize(N);
 
-  for (int i = 0; i < N; i++) {
+  for(int i = 0; i < N; i++) {
     cin >> A[i];
     A[i]--;
   }
@@ -64,5 +64,5 @@ int main() {
     L[i]--;
   }
   run_Mo();
-  for (auto i : ans) cout << i << '\n';
+  for(auto i : ans) cout << i << '\n';
 }

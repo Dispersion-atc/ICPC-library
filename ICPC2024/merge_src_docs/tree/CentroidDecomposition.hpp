@@ -13,20 +13,20 @@ struct CentroidDecomposition {
 
   int dfs(int v, int p) {
     sz[v] = 1;
-    for (auto u : g[v]) {
-      if (u != p) sz[v] += dfs(u, v);
+    for(auto u : g[v]) {
+      if(u != p) sz[v] += dfs(u, v);
     }
     return sz[v];
   }
 
   void calc(int v, int p, int d) {
     int now = v;
-    while (true) {
+    while(true) {
       int nxt = -1;
-      for (auto u : g[now]) {
-        if (dep[u] == -1 && sz[u] * 2 > sz[now]) nxt = u;
+      for(auto u : g[now]) {
+        if(dep[u] == -1 && sz[u] * 2 > sz[now]) nxt = u;
       }
-      if (nxt == -1) break;
+      if(nxt == -1) break;
       int rem = sz[now] - sz[nxt];
       sz[nxt] = sz[now];
       sz[now] = rem;
@@ -34,10 +34,8 @@ struct CentroidDecomposition {
     }
     dep[now] = d;
     par[now] = p;
-    for (auto u : g[now]) {
-      if (dep[u] == -1) {
-        calc(u, v, d + 1);
-      }
+    for(auto u : g[now]) {
+      if(dep[u] == -1) { calc(u, v, d + 1); }
     }
   }
 };

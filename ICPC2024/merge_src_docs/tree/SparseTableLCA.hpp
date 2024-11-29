@@ -29,8 +29,8 @@ struct LCA {
   void dfs(int v, int p) {
     FS[v] = S.size();
     S.push_back(v);
-    for (auto u : G[v]) {
-      if (u != p) {
+    for(auto u : G[v]) {
+      if(u != p) {
         dep[u] = dep[v] + 1;
         dfs(u, v);
         S.push_back(v);
@@ -40,7 +40,7 @@ struct LCA {
 
   int lca(int u, int v) {
     int x = FS[u], y = FS[v];
-    if (x > y) swap(x, y);
+    if(x > y) swap(x, y);
     int l = LOG(y - x + 1);
     int px = st[l][x], py = st[l][y - (1 << l) + 1];
     return (dep[px] <= dep[py]) ? px : py;

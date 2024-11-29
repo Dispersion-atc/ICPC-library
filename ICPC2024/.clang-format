@@ -1,5 +1,6 @@
-BasedOnStyle: Chromium
+BasedOnStyle: LLVM
 AccessModifierOffset: -4
+AlignConsecutiveAssignments: None
 AllowAllArgumentsOnNextLine: true
 AllowAllConstructorInitializersOnNextLine: true
 AllowAllParametersOfDeclarationOnNextLine: true
@@ -10,10 +11,20 @@ AllowShortFunctionsOnASingleLine: All
 AllowShortIfStatementsOnASingleLine: AllIfsAndElse
 AllowShortLambdasOnASingleLine: All
 AllowShortLoopsOnASingleLine: true
-AlwaysBreakTemplateDeclarations: No
+
+BreakBeforeBraces: Custom
+BraceWrapping:
+  AfterClass: false
+  AfterStruct: false
+  AfterFunction: false
+  AfterControlStatement: Never
+  BeforeElse: true
+  BeforeLambdaBody: false
+  BeforeWhile: false
 BreakBeforeBinaryOperators: NonAssignment
-ColumnLimit: 120
-IndentWidth: 3
+# BreakTemplateDeclarationsStyle: Yes
+AlwaysBreakTemplateDeclarations: true
+IndentWidth: 2
 IndentWrappedFunctionNames: true
 SpaceAfterTemplateKeyword: false
 SpaceBeforeParens: Never

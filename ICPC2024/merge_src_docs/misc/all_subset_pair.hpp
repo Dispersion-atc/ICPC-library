@@ -2,9 +2,9 @@
 int N;
 rep(S, 1 << N) {
   int T = S;
-  while (true) {
+  while(true) {
     // T ⊂ S がここで列挙
-    if (T == 0) break;
+    if(T == 0) break;
     T = (T - 1) & S;
   }
 }

@@ -15,27 +15,24 @@ struct LCTree {
     // if (xs.size() == 0) xs = {0};
     sort(xs.begin(), xs.end());
     sz = 1;
-    while (sz < xs.size()) sz <<= 1;
-    while (xs.size() < sz) xs.push_back({xs.back() + 1});
+    while(sz < xs.size()) sz <<= 1;
+    while(xs.size() < sz) xs.push_back({xs.back() + 1});
     seg.assign(2 * sz, Line(0, inf));
   }
 
   void upd(Line L, int k, int l, int r) {
-    while (true) {
+    while(true) {
       int mid = (l + r) >> 1;
       bool f = L.over(seg[k], xs[l]);
       bool g = L.over(seg[k], xs[r - 1]);
-      if (f == g) {
-        if (f) swap(seg[k], L);
+      if(f == g) {
+        if(f) swap(seg[k], L);
         return;
       }
       bool mov = L.over(seg[k], xs[mid]);
-      if (mov) swap(seg[k], L);
-      if (f != mov) {
-        k = (k << 1), r = mid;
-      } else {
-        k = (k << 1) + 1, l = mid;
-      }
+      if(mov) swap(seg[k], L);
+      if(f != mov) { k = (k << 1), r = mid; }
+      else { k = (k << 1) + 1, l = mid; }
     }
   }
 
@@ -57,9 +54,9 @@ struct LCTree {
     l = lower_bound(xs.begin(), xs.end(), l) - xs.begin() + sz;
     r = lower_bound(xs.begin(), xs.end(), r) - xs.begin() + sz;
     Line L(a, b);
-    for (; l < r; l >>= 1, r >>= 1) {
-      if (l & 1) upd(L, l++);
-      if (r & 1) upd(L, --r);
+    for(; l < r; l >>= 1, r >>= 1) {
+      if(l & 1) upd(L, l++);
+      if(r & 1) upd(L, --r);
     }
   }
 
@@ -69,7 +66,7 @@ struct LCTree {
     int k = lower_bound(xs.begin(), xs.end(), x) - xs.begin();
     k += sz;
     ll ret = seg[k].get(x);
-    while (k > 0) {
+    while(k > 0) {
       k = k >> 1;
       ret = min(ret, seg[k].get(x));
     }

@@ -8,8 +8,9 @@ struct SCC {
   vi cmp, order, use;
   vvi g, rg, group;
 
-  SCC(int n, vector<pair<int, int>> edge) : n(n), g(n), rg(n), cmp(n, -1), use(n) {
-    for (auto [frm, to] : edge) {
+  SCC(int n, vector<pair<int, int>> edge)
+      : n(n), g(n), rg(n), cmp(n, -1), use(n) {
+    for(auto [frm, to] : edge) {
       g[frm].push_back(to);
       rg[to].push_back(frm);
     }
@@ -21,16 +22,16 @@ struct SCC {
   }
 
   void dfs(int v) {
-    if (use[v]) return;
+    if(use[v]) return;
     use[v] = 1;
-    for (auto to : g[v]) dfs(to);
+    for(auto to : g[v]) dfs(to);
     order.push_back(v);
   }
 
   int rdfs(int v, int c) {
-    if (cmp[v] != -1) return 0;
+    if(cmp[v] != -1) return 0;
     cmp[v] = c;
-    for (auto to : rg[v]) rdfs(to, c);
+    for(auto to : rg[v]) rdfs(to, c);
     return 1;
   }
 };

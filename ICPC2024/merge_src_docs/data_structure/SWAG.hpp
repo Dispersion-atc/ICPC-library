@@ -1,4 +1,4 @@
-template <class T, T (*op)(T, T), T (*e)()>
+template<class T, T (*op)(T, T), T (*e)()>
 struct SWAG {
   vector<T> a0, a1, r0, r1;
   T f0 = e(), f1 = e();
@@ -12,7 +12,7 @@ struct SWAG {
     r1.push_back(f1 = op(f1, x));
   }
   void recalc() {
-    while (!a1.empty()) {
+    while(!a1.empty()) {
       push_s0(a1.back());
       a1.pop_back();
     }
@@ -21,15 +21,14 @@ struct SWAG {
   }
 
   void push(const T &x) {
-    if (a0.empty()) {
+    if(a0.empty()) {
       push_s0(x);
       recalc();
-    } else {
-      push_s1(x);
     }
+    else { push_s1(x); }
   }
   void pop() {
-    if (a0.empty()) recalc();
+    if(a0.empty()) recalc();
     a0.pop_back();
     r0.pop_back();
     f0 = r0.empty() ? e() : r0.back();

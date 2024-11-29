@@ -1,13 +1,11 @@
 ll bostan_mori(vll P, vll Q, ll K) {
   int s = Q.size();
-  while (K) {
+  while(K) {
     // P(x)/Q(x) = P(x)Q(-x)/Q(x)Q(-x)
     vll a(s);
     rep(i, s) {
-      if (i & 1)
-        a[i] = Q[i];
-      else
-        a[i] = -Q[i];
+      if(i & 1) a[i] = Q[i];
+      else a[i] = -Q[i];
     }
     vll P0 = convolution(P, a);
     vll Q0 = convolution(Q, a);

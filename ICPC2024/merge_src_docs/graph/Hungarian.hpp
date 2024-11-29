@@ -15,17 +15,17 @@ vi hungarian(vector<vll> a) {
     rep(_, i + 1) {
       ll min_d = inf;
       int v = -1;
-      for (int j = 0; j <= i; j++) {
-        if (used[j] == 0 && min_d > d[j] - h[j]) {
+      for(int j = 0; j <= i; j++) {
+        if(used[j] == 0 && min_d > d[j] - h[j]) {
           min_d = d[j] - h[j];
           v = j;
         }
       }
       used[v] = 1;
       rep(j, i + 1) {
-        if (used[j] == 0 || j == i) {
+        if(used[j] == 0 || j == i) {
           ll nd = d[v] - a[v][p[v]] + a[j][p[v]];
-          if (d[j] > nd) {
+          if(d[j] > nd) {
             d[j] = nd;
             pre[j] = v;
           }
@@ -34,7 +34,7 @@ vi hungarian(vector<vll> a) {
     }
 
     int cur = i;
-    while (pre[cur] != i) {
+    while(pre[cur] != i) {
       swap(p[cur], p[pre[cur]]);
       cur = pre[cur];
     }

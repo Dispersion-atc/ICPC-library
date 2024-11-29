@@ -23,17 +23,16 @@ struct IOSetup {
   }
 } iosetup;
 
-template <class T>
+template<class T>
 void print(vector<T> a) {
-  for (auto x : a) cout << x << ' ';
+  for(auto x : a) cout << x << ' ';
   cout << endl;
 }
 
 void print(auto x) { cout << x << endl; }
 
-template <class Head, class... Tail>
+template<class Head, class... Tail>
 void print(Head &&head, Tail &&...tail) {
   cout << head << ' ';
   print(forward<Tail>(tail)...);
 }
-
