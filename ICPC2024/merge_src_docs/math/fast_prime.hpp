@@ -61,6 +61,7 @@ ll pollard(ll n) {
   }
 }
 
+// n の素因数分解をする．順番はランダム．
 vll factor(ll n) {
   if (n == 1) return {};
   ll x = pollard(n);
