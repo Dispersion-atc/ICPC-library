@@ -3,13 +3,13 @@ const teamname = "suzukaze_Aobayama (Tohoku University)";   // チーム名 + �
 const fontsize = "7.0pt";       // フォントサイズ
 const orientation = "landscape";     // portrait (縦長) / landscape (横長)
 const num_columns = 3;          // 何段組みか
+const base_folder = "merge_src_docs/";
 const section_order = [
     // "template", "data-structure", "math", "FPS", 
     // "graph", "flow", "geometry", "string", "misc"
     "template", "data_structure", "graph", "tree", "string", 
     "convolution", "math", "geometry", "misc"
 ];   // src/* のフォルダを読み出す順序
-
 
 
 const fs = require('fs');
@@ -87,7 +87,7 @@ for (const section of section_order) {
     <h2 class="section" id="${section}">${section}</h2>
 `;
 
-    const folder = "merge_src_docs/" + section;
+    const folder = base_folder + section;
     for (const file of fs.readdirSync(folder)) {
         if (fs.statSync(folder + "/" + file).isFile()) {
             addCode(folder, file);

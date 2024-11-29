@@ -6,6 +6,24 @@ code {
     font-size: 7.0pt;
 }
 
+/* markdown に対応するために追加 (2024-11-28) */
+pre {
+  white-space: pre-wrap; /* 折り返しを有効化 */
+  word-wrap: break-word; /* 長い単語の折り返しを許可 */
+  overflow-wrap: anywhere; /* 長い文字列の折り返しを許可 */
+}
+
+table {
+  width: 100%; /* 表をページ幅に合わせる */
+  table-layout: auto; /* 自動幅調整を許可 */
+  word-wrap: break-word; /* セル内で折り返し */
+  overflow-wrap: anywhere; /* 長い文字列の折り返し */
+}
+td, th {
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+
 @media print {
     body {
         column-count: 3;

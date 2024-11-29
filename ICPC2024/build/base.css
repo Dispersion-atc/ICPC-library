@@ -63,7 +63,7 @@ div.filename {
 @media print {
 
     body {
-        column-count: 2;
+        column-count: 3; /* 3段組みに統一*/
         column-rule: 1px solid;
         column-gap: 6mm;
     }
@@ -142,6 +142,39 @@ td, th {
 	color: #001575;
 }
 
+/* 以降の行は markdown に対応するため、勝手に付け加えたものです */
+
 .content-md {
-    font-family: sans-serif;
+  font-family: sans-serif;
+  padding: 0.3em 0; /* コードと揃えるため余白を統一 */
+  font-size: inherit; /* 全体のフォントサイズ設定を継承 */
+  line-height: 1.0; /* 行間の調整 */
+  column-span: none; /* 段組みに適応させる */
 }
+.content-md h1, .content-md h2, .content-md h3 {
+  margin: 0.5em 0;
+  font-size: 0.9em; /* ヘッダーをやや小さめに */
+}
+.content-md p {
+  margin: 0.3em 0; /* パラグラフ間の余白調整 */
+}
+.content-md pre {
+  margin: 0;
+  padding: 0;
+  background-color: transparent; /* 背景色を透明にする */
+}
+
+.katex {
+  line-height: 1; /* 数式の行間を狭める */
+  font-size: 0.9em; /* 数式サイズをやや小さめに */
+}
+
+/* デバッグ用 */
+/* 
+.content-md, .content {
+  border: 1px solid red;
+}
+body {
+  background-color: #f0f0f0;
+} 
+*/
