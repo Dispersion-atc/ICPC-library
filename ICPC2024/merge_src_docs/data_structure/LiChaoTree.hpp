@@ -1,3 +1,10 @@
+/*
+- `LCTree LCT(X)`: 初期化. `X` は質問する $x$ 座標を列挙したもの．空だと `RE` になるかも． $N=|X|$ として計算量 $O(N\log N)$
+- `LCT.add_line(a, b)` : 直線 $ax+b$ を追加．計算量 $O(\log N)$
+- `LCT.add_segment(l, r, a, b)` : 線分 $ax+b\ (l \leq x \lt r)$ を追加．計算量 $O(\log^2 N)$
+- `LCT.query(x)`: 最小値を取得．計算量 $O(\log N)$
+*/
+
 struct Line {
   ll a, b;
   Line(ll a, ll b) : a(a), b(b){};
@@ -12,7 +19,7 @@ struct LCTree {
   ll inf = 1LL << 62;
 
   LCTree(const vll &x) : xs(x) {
-    // if (xs.size() == 0) xs = {0};
+    // if (xs.size() == 0) xs = {0}; // xs が空の可能性がある場合
     sort(xs.begin(), xs.end());
     sz = 1;
     while(sz < xs.size()) sz <<= 1;
