@@ -1,3 +1,12 @@
+/*
+- 単位元が `e`, 演算が `op` であるようなモノイド `S` の列 $A$ に対して以下がならし $O(1)$ でできる
+  - 末尾への要素の挿入 (push)
+  - 先頭の要素の削除 (pop)
+  - $A$ 全体の集約値 $A_0\ op\ \ldots\ op\ A_{|A|-1}$ の取得 (query)
+- `SWAG<S, op, e> swag;` で宣言する．`op` や `e` は acl-segtree と同じような関数
+- $A$ の要素数が $0$ のときに pop すると壊れる
+*/
+
 template<class T, T (*op)(T, T), T (*e)()>
 struct SWAG {
   vector<T> a0, a1, r0, r1;
