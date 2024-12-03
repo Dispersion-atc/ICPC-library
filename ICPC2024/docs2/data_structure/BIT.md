@@ -22,3 +22,4 @@ documentation_of: //src/data-structure/BIT.hpp
 ### verify
 - https://judge.yosupo.jp/submission/247041 (Point Add Range Sum)
 - https://atcoder.jp/contests/arc033/submissions/59756132 (K-th min)
+- https://judge.yosupo.jp/submission/254161 (12/04 torii Point Add Range Sum)
