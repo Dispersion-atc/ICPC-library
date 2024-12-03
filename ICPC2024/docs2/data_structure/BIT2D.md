@@ -17,4 +17,4 @@ documentation_of: //src/data-structure/BIT2D.cpp
 
 ### verify
 - https://judge.u-aizu.ac.jp/onlinejudge/review.jsp?rid=9825994#1 (AOJ / DSL_5_B)
-
+- https://judge.u-aizu.ac.jp/onlinejudge/review.jsp?rid=9931284#1 (12/04 torii AOJ / DSL_5_B)
