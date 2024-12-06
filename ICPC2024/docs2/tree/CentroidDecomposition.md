@@ -11,3 +11,4 @@ documentation_of: //src/tree/CentroidDecomposition.cpp
 - https://atcoder.jp/contests/abc359/submissions/59193491 (Sum of Tree Distance)
 - https://judge.yosupo.jp/submission/245065 (Frequency Table of Tree Distance)
 - https://yukicoder.me/submissions/1023151 (yukicoder - No.1002 Twotone)
+- https://judge.yosupo.jp/submission/254679 (2024/12/06 Frequency Table of Tree Distance)
