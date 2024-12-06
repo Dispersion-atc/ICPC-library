@@ -1,4 +1,4 @@
-#include "../../src2/others/template.hpp"
+#include "../../src2/template/template.hpp"
 #include "../../src2/graph/PrimalDual.hpp"
 
 // https://onlinejudge.u-aizu.ac.jp/services/ice/?problemId=GRL_6_B
@@ -9,7 +9,9 @@ void solve1() {
     ll u, v, c, d; cin >> u >> v >> c >> d;
     mcf.add_edge(u, v, c, d);
   }
-  cout << mcf.min_cost_flow(0, V-1, F) << endl;
+  auto [f, c] = mcf.min_cost_flow(0, V-1, F);
+  if(f < F) c = -1;
+  cout << c << endl;
   
   return;
 }
@@ -37,8 +39,8 @@ void solve2() {
   ll res = 0, tot = 0;
   vector B(N, vector<ll>(N, 0));
   rep(i, N * N) {
-    ll c = mcf.min_cost_flow(S, T, 1);
-    if (c == -1) break;
+    auto [f, c] = mcf.min_cost_flow(S, T, 1);
+    if (f == 0) break;
     tot += (INF - c);
     if (chmax(res, tot)) {
       for (auto e : mcf.edges()) {
@@ -60,8 +62,8 @@ void solve2() {
 
 
 int main() {
-  // solve1();
-  solve2();
+  solve1();
+  // solve2();
   
   return 0;
 }
