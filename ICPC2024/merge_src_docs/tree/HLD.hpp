@@ -3,13 +3,7 @@ struct HLD {
   vvi g;
   vi sz, head, vid, rev, par;
 
-  HLD(vvi g) : n(g.size()), g(g) {
-    sz.resize(n);
-    head.resize(n);
-    vid.resize(n);
-    rev.resize(n);
-    par.resize(n);
-
+  HLD(vvi g) : n(g.size()), g(g), sz(n), head(n), vid(n), rev(n), par(n){
     dfs_sz(0, -1);
     int t = 0;
     dfs_hld(0, -1, t);
@@ -58,6 +52,7 @@ struct HLD {
     return {l, r};
   }
 
+  // 必要であれば
   int lca(int u, int v) {
     while(1) {
       if(vid[u] > vid[v]) swap(u, v);
