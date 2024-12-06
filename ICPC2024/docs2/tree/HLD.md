@@ -49,5 +49,5 @@ for (auto [u, v, w] : edges) {
 - https://judge.yosupo.jp/submission/244533 (Lowest Common Ancestor)
 - https://judge.yosupo.jp/submission/244536 (Vertex Set Path Composite)
 - https://atcoder.jp/contests/ABC294/submissions/59094966 (Distance Queries on Tree, 辺に情報が載るやつ)
-- https://judge.yosupo.jp/submission/254681 (2024/12/06 Vertex Set Path Composite)
+- https://judge.yosupo.jp/submission/254682 (2024/12/06 Vertex Set Path Composite)
 - https://atcoder.jp/contests/ABC294/submissions/60480656 (2024/12/06 Distance Queries on Tree)
