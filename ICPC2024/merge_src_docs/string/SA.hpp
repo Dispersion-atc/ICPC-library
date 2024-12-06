@@ -58,21 +58,21 @@ vi sa_is(vi &s, int up) {
       if(d == n) continue;
       sa[buf[s[d]]++] = d;
     }
-    // print(sa); // -1 1 4 7 -1 -1 -1 -1 -1 -1 -1 (mississippi の例)
+    // print(sa);
     buf = sml;
     sa[buf[s[n - 1]]++] = n - 1;
     rep(i, n) {
       int v = sa[i];
       if(v >= 1 && !ls[v - 1]) sa[buf[s[v - 1]]++] = v - 1;
     }
-    // print(sa); // 10 1 4 7 0 9 8 3 6 2 5
+    // print(sa);
 
     buf = sml;
     for(int i = n - 1; i >= 0; i--) {
       int v = sa[i];
       if(v >= 1 && ls[v - 1]) sa[--buf[s[v - 1] + 1]] = v - 1;
     }
-    // print(sa); // 10 7 1 4 0 9 8 3 6 2 5
+    // print(sa);
   };
 
   vi lms, mp(n + 1, -1); // mp : lms の inverse
@@ -83,7 +83,7 @@ vi sa_is(vi &s, int up) {
       lms.push_back(i);
     }
   }
-  // print(mp); // -1 0 -1 -1 1 -1 -1 2 -1 -1 -1 -1
+  // print(mp);
 
   induce(lms);
 
@@ -111,8 +111,8 @@ vi sa_is(vi &s, int up) {
       if(!same) tmp++;
       rec[mp[srt[i]]] = tmp;
     }
-    // print(rec); // 1 1 0
-    // print(srt); // 7 1 4
+    // print(rec);
+    // print(srt);
     vi rec_sa = sa_is(rec, tmp);
 
     rep(i, m) srt[i] = lms[rec_sa[i]];
@@ -120,6 +120,22 @@ vi sa_is(vi &s, int up) {
   }
   return sa;
 }
+
+/* (mississippi の例)
+-1 0 -1 -1 1 -1 -1 2 -1 -1 -1 -1 
+-1 1 4 7 -1 -1 -1 -1 -1 -1 -1 
+10 1 4 7 0 9 8 3 6 2 5 
+10 7 1 4 0 9 8 3 6 2 5 
+1 1 0 
+7 1 4 
+-1 -1 -1 -1 
+-1 -1 -1 
+2 1 0 
+2 1 0 
+-1 7 4 1 -1 -1 -1 -1 -1 -1 -1 
+10 7 4 1 0 9 8 6 3 5 2 
+10 7 4 1 0 9 8 6 3 5 2 
+*/
 
 vi fast_SA(string &s) {
   int n = s.size();
