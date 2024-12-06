@@ -5,9 +5,7 @@ struct LCA {
 
   int LOG(int i) { return 31 - __builtin_clz(i); }
 
-  LCA(int n, vvi &G, int root) : n(n), G(G) {
-    dep.assign(n, -1);
-    FS.resize(n);
+  LCA(int n, vvi &G, int root) : n(n), G(G), dep(n, -1), FS(n) {
     dep[root] = 0;
     dfs(root, -1);
     int L = S.size();

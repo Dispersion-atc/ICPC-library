@@ -10,3 +10,4 @@ documentation_of: //src/graph/Bipartite_Matching.cpp
 ### verify
 - https://judge.yosupo.jp/submission/243842
 (shuffle しないとやばいケースがあるらしい．https://github.com/yosupo06/library-checker-problems/issues/1124)
+- https://judge.yosupo.jp/submission/254671 (2024/12/06 Matching on Bipartite Graph)

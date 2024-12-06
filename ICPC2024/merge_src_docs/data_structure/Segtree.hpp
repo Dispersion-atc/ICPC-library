@@ -14,7 +14,7 @@ struct segtree {
   int sz, N;
   vector<S> d;
 
-  segtree() : segtree(0) {}                      // 必要に応じて
+  segtree() = default;                           // 必要に応じて
   segtree(int n) : segtree(vector<S>(n, e())) {} // 必要に応じて
   segtree(vector<S> &v) {
     sz = 1;
@@ -68,7 +68,7 @@ struct segtree {
 
   template<typename C>
   int min_left(int r, const C &check) {
-    // f(op(a[l], a[l + 1], ..., a[r - 1])) = true となる最小の l
+    // check(op(a[l], a[l + 1], ..., a[r - 1])) = true となる最小の l
     if(r == 0) return 0;
     r += sz;
     S sm = e();

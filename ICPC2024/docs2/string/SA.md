@@ -19,4 +19,4 @@ documentation_of: //src/string/SA.cpp
 ### verify
 - https://judge.yosupo.jp/submission/245843 (fase SA)
 - https://judge.yosupo.jp/submission/245842 (SA)
-
+- https://judge.yosupo.jp/submission/254689 (2024/12/06 https://judge.yosupo.jp/submission/254689)

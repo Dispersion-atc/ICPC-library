@@ -1,3 +1,5 @@
+// `auto [vs, es] = eulerian(n, edges, true);` : オイラー路を取得する．第三引数は有向なら `true`, 無向なら `false`．`vs, es` にはオイラー路の頂点列および辺列が返ってくる．もしオイラー路が存在しない場合は `vs = {-1}, es = {}` になる
+
 pair<vi, vi> eulerian(int n, vector<pair<int, int>> &edge, bool directed) {
   int m = edge.size();
   vector<vector<pair<int, int>>> G(n);

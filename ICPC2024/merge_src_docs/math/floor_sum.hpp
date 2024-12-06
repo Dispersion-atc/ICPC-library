@@ -1,3 +1,4 @@
+// sum [i = 0, 1, ..., n - 1] floor((a*i+b)/m)
 ll floor_sum(ll n, ll m, ll a, ll b) {
   ll ans = 0;
   while(true) {

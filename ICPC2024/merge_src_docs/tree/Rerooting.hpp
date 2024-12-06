@@ -1,15 +1,12 @@
-// Tree Path Composite Sum
-
 int n;
 vector<vector<pair<int, int>>> edge;
 vector<mint> a, b, c;
 
-using S = pair<mint, int>;
 vector<S> dp1, dp2, ans;
-S e() { return {0, 0}; }
-S f(S res, int i) { return {res.first * b[i] + res.second * c[i], res.second}; }
-S g(S res, int v) { return {res.first + a[v], res.second + 1}; }
-S merge(S a, S b) { return {a.first + b.first, a.second + b.second}; }
+S e() {}
+S f(S res, int i) {}
+S g(S res, int v) {}
+S merge(S a, S b) {}
 
 void dfs1(int v, int p) {
   for(auto [u, id] : edge[v]) {

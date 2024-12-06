@@ -23,5 +23,5 @@ S merge(S a, S b) { return {a.first + b.first, a.second + b.second}; }
 
 - 必要な情報はすべてグローバルに持つ．`n` や `dp1`, `dp2`, `ans`, `edge` など．
 - `edge` には頂点番号と辺番号を pair で持たせる．
-- `dp1` や `dp2` は `assign(n, e())` が必要．
-- `dfs1(0, -1)` と `dfs2(0, -1)` をこの順に実行すると `ans` に答えが格納されている
+- `dp1` や `dp2` は `assign(n, e())` が必要．`ans` のサイズも `n` にしておく必要がある．
+- `dfs1(0, -1)` と `dfs2(0, -1)` をこの順に実行すると `ans` に答えが格納されている．

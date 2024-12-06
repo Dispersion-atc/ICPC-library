@@ -1,3 +1,8 @@
+/*
+N x N$ 行列 A に対して sum A[i][P[i]] (1 <= i <= N) を最小化する順列 P を返す
+最大化したい場合は各要素を -1 倍する
+*/
+
 vi hungarian(vector<vll> a) {
   ll inf = 1LL << 60;
   int n = (int)a.size();

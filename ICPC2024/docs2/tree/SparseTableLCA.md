@@ -9,3 +9,4 @@ documentation_of: //src/tree/SparseTableLCA.cpp
 
 ### verify
 - https://judge.yosupo.jp/submission/244461 (LCA)
+- https://judge.yosupo.jp/submission/254684 (2024/12/06 LCA)
