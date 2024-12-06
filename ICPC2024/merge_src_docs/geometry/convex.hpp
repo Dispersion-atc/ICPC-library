@@ -8,13 +8,14 @@ ll cross3(P &a, P &b, P &c) {
 // 凸包上の点を反時計回りに返す
 vector<P> convex(vector<P> ps) {
   sort(ps.begin(), ps.end());
+  // ps.erase(unique(ps.begin(), ps.end()), ps.end()); // 重複がある場合
   int n = ps.size();
   vector<P> qs;
   for(auto p : ps) {
     while(true) {
       int sz = qs.size();
       // 一直線上で高々2点にする場合は ">=" にする
-      if(sz > 1 && cross3(qs[sz - 1], qs[sz - 2], p) > 0) qs.pop_back();
+      if(sz > 1 && cross3(qs[sz - 1], qs[sz - 2], p) >= 0) qs.pop_back();
       else break;
     }
     qs.push_back(p);
@@ -25,7 +26,7 @@ vector<P> convex(vector<P> ps) {
     while(true) {
       int sz = qs.size();
       // 一直線上で高々2点にする場合は ">=" にする
-      if(sz > t && cross3(qs[sz - 1], qs[sz - 2], p) > 0) qs.pop_back();
+      if(sz > t && cross3(qs[sz - 1], qs[sz - 2], p) >= 0) qs.pop_back();
       else break;
     }
     if(i) qs.push_back(p);
