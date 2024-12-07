@@ -8,7 +8,7 @@ const section_order = [
     // "template", "data-structure", "math", "FPS", 
     // "graph", "flow", "geometry", "string", "misc"
     "template", "data_structure", "graph", "tree", "string", 
-    "convolution", "math", "geometry", "misc"
+    "convolution", "math", "geometry", "misc", "docs"
 ];   // src/* のフォルダを読み出す順序
 
 
