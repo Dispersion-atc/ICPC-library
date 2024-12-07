@@ -14,7 +14,7 @@ struct PrimalDual {
   vector<ll> pvs, pids; // prev_v, prev_id
 
   PrimalDual() = default;
-  PrimalDual(ll nn) : n(nn), m(0), g(nn) {}
+  PrimalDual(ll n) : n(n), m(0), g(n) {}
 
   ll add_edge(ll from, ll to, ft cap, ct cost) {
     ll tid = g[to].size(), fid = g[from].size();
@@ -24,15 +24,16 @@ struct PrimalDual {
     return m++;
   }
 
-  ct min_cost_flow(ll s, ll t, ft f) {
-    ct ret = 0;
+  pair<ft, ct> min_cost_flow(ll s, ll t, ft limit = 1e18) {
+    ft f = 0;
+    ct c = 0;
     using P = pair<ct, ll>;
     priority_queue<P, vector<P>, greater<P>> pq;
     pot.assign(n, 0);
     pvs.assign(n, -1);
     pids.assign(n, -1);
 
-    while(f > 0) {
+    while(limit > 0) {
       minc.assign(n, INF);
       minc[s] = 0;
       pq.emplace(minc[s], s);
@@ -52,19 +53,20 @@ struct PrimalDual {
         }
       }
 
-      if(minc[t] == INF) return -1;
+      if(minc[t] == INF) break;
       rep(v, n) pot[v] += minc[v];
-      ft addf = f;
+      ft addf = limit;
       for(ll v = t; v != s; v = pvs[v]) { chmin(addf, g[pvs[v]][pids[v]].cap); }
-      f -= addf;
-      ret += addf * pot[t];
+      limit -= addf;
+      f += addf;
+      c += addf * pot[t];
       for(ll v = t; v != s; v = pvs[v]) {
         auto &e = g[pvs[v]][pids[v]];
         e.cap -= addf;
         g[e.to][e.rev].cap += addf;
       }
     }
-    return ret;
+    return make_pair(f, c);
   }
 
   // get (from, to, cap, flow, cost)
