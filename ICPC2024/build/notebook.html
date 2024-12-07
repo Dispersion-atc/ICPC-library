@@ -121,6 +121,7 @@
     <li><a href="#convolution_gcd_lcm_convolution.md">convolution_gcd_lcm_convolution.md</a></li>
     <li><a href="#data_structure_pbds.md">data_structure_pbds.md</a></li>
     <li><a href="#data_structure_rope.md">data_structure_rope.md</a></li>
+    <li><a href="#graph_Bflow.md">graph_Bflow.md</a></li>
     <li><a href="#graph_Dinic.md">graph_Dinic.md</a></li>
     <li><a href="#graph_FordFulkerson.md">graph_FordFulkerson.md</a></li>
     <li><a href="#graph_LowLink.md">graph_LowLink.md</a></li>
@@ -1647,7 +1648,7 @@ vi <span class="token function">maximum_independent_set</span><span class="token
 
     <div class="filename">
         <h2 id="PrimalDual.hpp">PrimalDual.hpp</h2>
-        md5: 2799f0
+        md5: 5ad544
 
     </div>
     <div class="content content-hpp">
@@ -1667,7 +1668,7 @@ vi <span class="token function">maximum_independent_set</span><span class="token
   vector<span class="token operator">&lt;</span>ll<span class="token operator">></span> pvs<span class="token punctuation">,</span> pids<span class="token punctuation">;</span> <span class="token comment">// prev_v, prev_id</span>
 
   <span class="token function">PrimalDual</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=</span> <span class="token keyword">default</span><span class="token punctuation">;</span>
-  <span class="token function">PrimalDual</span><span class="token punctuation">(</span>ll nn<span class="token punctuation">)</span> <span class="token operator">:</span> <span class="token function">n</span><span class="token punctuation">(</span>nn<span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token function">m</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token function">g</span><span class="token punctuation">(</span>nn<span class="token punctuation">)</span> <span class="token punctuation">{</span><span class="token punctuation">}</span>
+  <span class="token function">PrimalDual</span><span class="token punctuation">(</span>ll n<span class="token punctuation">)</span> <span class="token operator">:</span> <span class="token function">n</span><span class="token punctuation">(</span>n<span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token function">m</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token function">g</span><span class="token punctuation">(</span>n<span class="token punctuation">)</span> <span class="token punctuation">{</span><span class="token punctuation">}</span>
 
   ll <span class="token function">add_edge</span><span class="token punctuation">(</span>ll from<span class="token punctuation">,</span> ll to<span class="token punctuation">,</span> ft cap<span class="token punctuation">,</span> ct cost<span class="token punctuation">)</span> <span class="token punctuation">{</span>
     ll tid <span class="token operator">=</span> g<span class="token punctuation">[</span>to<span class="token punctuation">]</span><span class="token punctuation">.</span><span class="token function">size</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> fid <span class="token operator">=</span> g<span class="token punctuation">[</span>from<span class="token punctuation">]</span><span class="token punctuation">.</span><span class="token function">size</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
@@ -1677,15 +1678,16 @@ vi <span class="token function">maximum_independent_set</span><span class="token
     <span class="token keyword">return</span> m<span class="token operator">++</span><span class="token punctuation">;</span>
   <span class="token punctuation">}</span>
 
-  ct <span class="token function">min_cost_flow</span><span class="token punctuation">(</span>ll s<span class="token punctuation">,</span> ll t<span class="token punctuation">,</span> ft f<span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    ct ret <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+  pair<span class="token operator">&lt;</span>ft<span class="token punctuation">,</span> ct<span class="token operator">></span> <span class="token function">min_cost_flow</span><span class="token punctuation">(</span>ll s<span class="token punctuation">,</span> ll t<span class="token punctuation">,</span> ft limit <span class="token operator">=</span> <span class="token number">1e18</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    ft f <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+    ct c <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
     <span class="token keyword">using</span> P <span class="token operator">=</span> pair<span class="token operator">&lt;</span>ct<span class="token punctuation">,</span> ll<span class="token operator">></span><span class="token punctuation">;</span>
     priority_queue<span class="token operator">&lt;</span>P<span class="token punctuation">,</span> vector<span class="token operator">&lt;</span>P<span class="token operator">></span><span class="token punctuation">,</span> greater<span class="token operator">&lt;</span>P<span class="token operator">>></span> pq<span class="token punctuation">;</span>
     pot<span class="token punctuation">.</span><span class="token function">assign</span><span class="token punctuation">(</span>n<span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
     pvs<span class="token punctuation">.</span><span class="token function">assign</span><span class="token punctuation">(</span>n<span class="token punctuation">,</span> <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
     pids<span class="token punctuation">.</span><span class="token function">assign</span><span class="token punctuation">(</span>n<span class="token punctuation">,</span> <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 
-    <span class="token keyword">while</span><span class="token punctuation">(</span>f <span class="token operator">></span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">while</span><span class="token punctuation">(</span>limit <span class="token operator">></span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
       minc<span class="token punctuation">.</span><span class="token function">assign</span><span class="token punctuation">(</span>n<span class="token punctuation">,</span> INF<span class="token punctuation">)</span><span class="token punctuation">;</span>
       minc<span class="token punctuation">[</span>s<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
       pq<span class="token punctuation">.</span><span class="token function">emplace</span><span class="token punctuation">(</span>minc<span class="token punctuation">[</span>s<span class="token punctuation">]</span><span class="token punctuation">,</span> s<span class="token punctuation">)</span><span class="token punctuation">;</span>
@@ -1705,19 +1707,20 @@ vi <span class="token function">maximum_independent_set</span><span class="token
         <span class="token punctuation">}</span>
       <span class="token punctuation">}</span>
 
-      <span class="token keyword">if</span><span class="token punctuation">(</span>minc<span class="token punctuation">[</span>t<span class="token punctuation">]</span> <span class="token operator">==</span> INF<span class="token punctuation">)</span> <span class="token keyword">return</span> <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">;</span>
+      <span class="token keyword">if</span><span class="token punctuation">(</span>minc<span class="token punctuation">[</span>t<span class="token punctuation">]</span> <span class="token operator">==</span> INF<span class="token punctuation">)</span> <span class="token keyword">break</span><span class="token punctuation">;</span>
       <span class="token function">rep</span><span class="token punctuation">(</span>v<span class="token punctuation">,</span> n<span class="token punctuation">)</span> pot<span class="token punctuation">[</span>v<span class="token punctuation">]</span> <span class="token operator">+=</span> minc<span class="token punctuation">[</span>v<span class="token punctuation">]</span><span class="token punctuation">;</span>
-      ft addf <span class="token operator">=</span> f<span class="token punctuation">;</span>
+      ft addf <span class="token operator">=</span> limit<span class="token punctuation">;</span>
       <span class="token keyword">for</span><span class="token punctuation">(</span>ll v <span class="token operator">=</span> t<span class="token punctuation">;</span> v <span class="token operator">!=</span> s<span class="token punctuation">;</span> v <span class="token operator">=</span> pvs<span class="token punctuation">[</span>v<span class="token punctuation">]</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token function">chmin</span><span class="token punctuation">(</span>addf<span class="token punctuation">,</span> g<span class="token punctuation">[</span>pvs<span class="token punctuation">[</span>v<span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">[</span>pids<span class="token punctuation">[</span>v<span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">.</span>cap<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
-      f <span class="token operator">-=</span> addf<span class="token punctuation">;</span>
-      ret <span class="token operator">+=</span> addf <span class="token operator">*</span> pot<span class="token punctuation">[</span>t<span class="token punctuation">]</span><span class="token punctuation">;</span>
+      limit <span class="token operator">-=</span> addf<span class="token punctuation">;</span>
+      f <span class="token operator">+=</span> addf<span class="token punctuation">;</span>
+      c <span class="token operator">+=</span> addf <span class="token operator">*</span> pot<span class="token punctuation">[</span>t<span class="token punctuation">]</span><span class="token punctuation">;</span>
       <span class="token keyword">for</span><span class="token punctuation">(</span>ll v <span class="token operator">=</span> t<span class="token punctuation">;</span> v <span class="token operator">!=</span> s<span class="token punctuation">;</span> v <span class="token operator">=</span> pvs<span class="token punctuation">[</span>v<span class="token punctuation">]</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
         <span class="token keyword">auto</span> <span class="token operator">&amp;</span>e <span class="token operator">=</span> g<span class="token punctuation">[</span>pvs<span class="token punctuation">[</span>v<span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">[</span>pids<span class="token punctuation">[</span>v<span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
         e<span class="token punctuation">.</span>cap <span class="token operator">-=</span> addf<span class="token punctuation">;</span>
         g<span class="token punctuation">[</span>e<span class="token punctuation">.</span>to<span class="token punctuation">]</span><span class="token punctuation">[</span>e<span class="token punctuation">.</span>rev<span class="token punctuation">]</span><span class="token punctuation">.</span>cap <span class="token operator">+=</span> addf<span class="token punctuation">;</span>
       <span class="token punctuation">}</span>
     <span class="token punctuation">}</span>
-    <span class="token keyword">return</span> ret<span class="token punctuation">;</span>
+    <span class="token keyword">return</span> <span class="token function">make_pair</span><span class="token punctuation">(</span>f<span class="token punctuation">,</span> c<span class="token punctuation">)</span><span class="token punctuation">;</span>
   <span class="token punctuation">}</span>
 
   <span class="token comment">// get (from, to, cap, flow, cost)</span>
@@ -3802,7 +3805,7 @@ return kth_term_of_linearly_recurrent_sequence(d, K, A, C);
     <div class="filename">
         <h2 id="convolution_bostan_mori.md">convolution_bostan_mori.md</h2>
     </div>
-    <div class="content content-md"><h1>使い方</h1>
+    <div class="content content-md"><h2>使い方</h2>
 <ul>
 <li><code>ll bostan_mori(vll P, vll Q, ll K)</code> : $[x^K]P(x)/Q(x)$ を求める．$P$ の次数は $Q$ の次数より $1$ 小さい．畳み込みの計算量を $f(N)$ として計算量 $O(f(N)\log K)$</li>
 <li><code>ll kth_term_of_linearly_recurrent_sequence(int d, ll K, vll A, vll C)</code> : $d$ 項間線形漸化式の $K$ 項目を求める．$A=(A_0,\dots,A_{d-1}),C=(C_1,\dots,C_d)$ に対して，$A_i=\displaystyle\sum_{j=1}^d C_jA_{i-j}, i\geq d$ を満たす数列 $A$ の $A_K$ を求める．</li>
@@ -3921,12 +3924,26 @@ using namespace __gnu_cxx;
 </div>
 
     <div class="filename">
+        <h2 id="graph_Bflow.md">graph_Bflow.md</h2>
+    </div>
+    <div class="content content-md"><h2>できること</h2>
+<p>最小費用循環流を解くためのライブラリ. 
+最小流量制限・コスト負の辺を許容する. </p>
+<p>コスト正, 負の辺の流量和をそれぞれ $F, F&#39;$ としたとき, 時間計算量が $(F + F&#39;)m\log{n}$ である点に注意. 
+特に, 負辺のコストが $10^9$ オーダーの場合, 通常の負辺除去ができないか検討すべき. </p>
+<h2>使い方</h2>
+<ul>
+<li><code>Bflow&lt;ft, ct, PrimalDual&gt;(ll n)</code> : 頂点数 $n+2$ の空のグラフを宣言. </li>
+<li><code>void add_edge(ll from, ll to, ft low, ft high, ct cost)</code> : グラフに頂点 from から頂点 to への辺であって, 流量制限 $[low, high]$ コスト $cost$ の辺を追加する. </li>
+<li><code>void add_flow(ll s, ll t, ft f)</code> : 頂点 $s$ から $t$ に向かう流量 $f$ のフローを流すと仮定する.  </li>
+<li><code>pair&lt;ll, ct&gt; calc_min_cost()</code> : 最小費用循環流を求める. 返り値の first が $0$ であれば実行不可能 <code>Infeasible</code> , $1$ であれば実行可能 <code>Feasible</code> を表す.</li>
+</ul>
+</div>
+
+    <div class="filename">
         <h2 id="graph_Dinic.md">graph_Dinic.md</h2>
     </div>
-    <div class="content content-md"><hr>
-<h2>title: Dinic
-documentation_of: //src2/graph/Dinic.hpp</h2>
-<h2>できること</h2>
+    <div class="content content-md"><h2>できること</h2>
 <p>最大流を Dinic 法を用いて求める. </p>
 <p>計算量 : $n, m$ をグラフの頂点数, 辺数, $F$ を最大流量として</p>
 <ul>
@@ -3937,35 +3954,20 @@ documentation_of: //src2/graph/Dinic.hpp</h2>
 <li>無向基礎グラフにおける $s-t$ 最長路長を $l$ として $O(l^2 m)$ time</li>
 </ul>
 <h2>使い方</h2>
-<p>メンバ関数</p>
 <ul>
-<li><p><code>Dinic&lt;ft&gt;(ll n)</code> : 頂点数 $n$ の空のグラフを宣言. 流量のクラスを <code>ft</code> とする. </p>
-</li>
-<li><p><code>ll add_edge(ll from, ll to, ft cap)</code> : グラフに頂点 from から頂点 to へ流量上限 cap の辺を追加する. 何番目に追加した辺であるかを返す. </p>
-</li>
-<li><p><code>ft flow(ll s, ll t, ft limit)</code> : 流量制限 limit をかけたうえで $s-t$ 間の最大流を求める. 第三引数を無視してもよい. </p>
-</li>
-<li><p><code>vector&lt;bool&gt; min_cut(ll s)</code> : 頂点 $s$ から各頂点へ到達可能かを表す vector を返す. <code>flow(s, t)</code> の後に呼び出すことで $s-t$ カットが求まる. </p>
-</li>
-<li><p><code>array&lt;ll, 4&gt; get_edge(ll i)</code> : 0-based index で $i$ 番目に追加した辺の状態を (from, to, cap, flow) の形で返す. </p>
-</li>
-<li><p><code>vector&lt;array&lt;ll, 4&gt;&gt; edges()</code> : 全ての辺の状態を返す.</p>
-</li>
-</ul>
-<h3>verify</h3>
-<ul>
-<li><a href="https://judge.u-aizu.ac.jp/onlinejudge/review.jsp?rid=9829916">https://judge.u-aizu.ac.jp/onlinejudge/review.jsp?rid=9829916</a> (AOJ / Maximum Flow)</li>
-<li><a href="https://judge.yosupo.jp/submission/247559">https://judge.yosupo.jp/submission/247559</a> (Library Checker / Matching on Bipartite Graph)</li>
+<li><code>Dinic&lt;ft&gt;(ll n)</code> : 頂点数 $n$ の空のグラフを宣言. 流量のクラスを <code>ft</code> とする. </li>
+<li><code>ll add_edge(ll from, ll to, ft cap)</code> : グラフに頂点 from から頂点 to へ流量上限 cap の辺を追加する. 何番目に追加した辺であるかを返す. </li>
+<li><code>ft flow(ll s, ll t, ft limit)</code> : 流量制限 limit をかけたうえで $s-t$ 間の最大流を求める. 第三引数を無視してもよい. </li>
+<li><code>vector&lt;bool&gt; min_cut(ll s)</code> : 頂点 $s$ から各頂点へ到達可能かを表す vector を返す. <code>flow(s, t)</code> の後に呼び出すことで $s-t$ カットが求まる. </li>
+<li><code>array&lt;ll, 4&gt; get_edge(ll i)</code> : 0-based index で $i$ 番目に追加した辺の状態を (from, to, cap, flow) の形で返す. </li>
+<li><code>vector&lt;array&lt;ll, 4&gt;&gt; edges()</code> : 全ての辺の状態を返す.</li>
 </ul>
 </div>
 
     <div class="filename">
         <h2 id="graph_FordFulkerson.md">graph_FordFulkerson.md</h2>
     </div>
-    <div class="content content-md"><hr>
-<h2>title: FordFulkerson
-documentation_of: //src2/graph/FordFulkerson.hpp</h2>
-<h2>できること</h2>
+    <div class="content content-md"><h2>できること</h2>
 <p>最大流を Ford Fulkerson 法を用いて求める. 
 Dinic よりは低速であるが, 記述量が少ない (50 行弱) 点がメリット. </p>
 <p>計算量 : $n, m$ をグラフの頂点数, 辺数, $F$ を最大流量として</p>
@@ -3973,18 +3975,10 @@ Dinic よりは低速であるが, 記述量が少ない (50 行弱) 点がメ�
 <li>$O(F(n+m))$ time</li>
 </ul>
 <h2>使い方</h2>
-<p>メンバ関数</p>
 <ul>
-<li><p><code>FordFulkerson&lt;ft&gt;(ll n)</code> : 頂点数 $n$ の空のグラフを宣言. 流量のクラスを <code>ft</code> とする. </p>
-</li>
-<li><p><code>void add_edge(ll from, ll to, ft cap)</code> : グラフに頂点 from から頂点 to へ流量上限 cap の辺を追加する. </p>
-</li>
-<li><p><code>ft flow(ll s, ll t, ft limit)</code> : 流量制限 limit をかけたうえで $s-t$ 間の最大流を求める. 第三引数を無視してもよい.</p>
-</li>
-</ul>
-<h3>verify</h3>
-<ul>
-<li><a href="https://judge.u-aizu.ac.jp/onlinejudge/review.jsp?rid=9830909">https://judge.u-aizu.ac.jp/onlinejudge/review.jsp?rid=9830909</a> (AOJ / Maximum Flow)</li>
+<li><code>FordFulkerson&lt;ft&gt;(ll n)</code> : 頂点数 $n$ の空のグラフを宣言. 流量のクラスを <code>ft</code> とする. </li>
+<li><code>void add_edge(ll from, ll to, ft cap)</code> : グラフに頂点 from から頂点 to へ流量上限 cap の辺を追加する. </li>
+<li><code>ft flow(ll s, ll t, ft limit)</code> : 流量制限 limit をかけたうえで $s-t$ 間の最大流を求める. 第三引数を無視してもよい.</li>
 </ul>
 </div>
 
@@ -4056,33 +4050,19 @@ Dinic よりは低速であるが, 記述量が少ない (50 行弱) 点がメ�
     <div class="filename">
         <h2 id="graph_PrimalDual.md">graph_PrimalDual.md</h2>
     </div>
-    <div class="content content-md"><hr>
-<h2>title: PrimalDual
-documentation_of: //src2/graph/PriamlDual.hpp</h2>
-<h2>できること</h2>
+    <div class="content content-md"><h2>できること</h2>
 <p>最小費用流を最短路反復で求める. </p>
 <p>計算量 : $n, m$ をグラフの頂点数, 辺数, $F$ を最大流量として</p>
 <ul>
 <li>$O(Fm \log{n})$ time</li>
 </ul>
 <h2>使い方</h2>
-<p>メンバ関数</p>
 <ul>
-<li><p><code>PrimalDual&lt;ft, ct&gt;(ll n)</code> : 頂点数 $n$ の空のグラフを宣言. 流量, コストのクラスをそれぞれ <code>ft</code>, <code>ct</code> とする. </p>
-</li>
-<li><p><code>ll add_edge(ll from, ll to, ft cap, ct cost)</code> : グラフに頂点 from から頂点 to への辺であって, 流量上限 cap 流量当たりのコスト cost の辺を追加する. 何番目に追加した辺であるかを返す. </p>
-</li>
-<li><p><code>ct min_cost_flow(ll s, ll t, ft f)</code> : $s-t$ 間に流量 $f$ を流すために必要なコストの最小値を返す. </p>
-</li>
-<li><p><code>array&lt;ll, 5&gt; get_edge(ll i)</code> : 0-based index で $i$ 番目に追加した辺の状態を (from, to, cap, flow, cost) の形で返す. </p>
-</li>
-<li><p><code>vector&lt;array&lt;ll, 5&gt;&gt; edges()</code> : 全ての辺の状態を返す.</p>
-</li>
-</ul>
-<h3>verify</h3>
-<ul>
-<li><a href="https://judge.u-aizu.ac.jp/onlinejudge/review.jsp?rid=9835040">https://judge.u-aizu.ac.jp/onlinejudge/review.jsp?rid=9835040</a> (AOJ / Min Cost Flow)</li>
-<li><a href="https://atcoder.jp/contests/practice2/submissions/59540193">https://atcoder.jp/contests/practice2/submissions/59540193</a> (AtCoder / ALPC-E)</li>
+<li><code>PrimalDual&lt;ft, ct&gt;(ll n)</code> : 頂点数 $n$ の空のグラフを宣言. 流量, コストのクラスをそれぞれ <code>ft</code>, <code>ct</code> とする. </li>
+<li><code>ll add_edge(ll from, ll to, ft cap, ct cost)</code> : グラフに頂点 from から頂点 to への辺であって, 流量上限 cap 流量当たりのコスト cost の辺を追加する. 何番目に追加した辺であるかを返す. </li>
+<li><code>pair&lt;ct, ft&gt; min_cost_flow(ll s, ll t, ft limit)</code> : $s-t$ 間に流量 $limit$ 以下のフローを流せるだけ流すとき, 最大流量とコストの最小値を返す. </li>
+<li><code>array&lt;ll, 5&gt; get_edge(ll i)</code> : 0-based index で $i$ 番目に追加した辺の状態を (from, to, cap, flow, cost) の形で返す. </li>
+<li><code>vector&lt;array&lt;ll, 5&gt;&gt; edges()</code> : 全ての辺の状態を返す.</li>
 </ul>
 </div>
 
