@@ -143,47 +143,22 @@ td, th {
 	color: #001575;
 }
 
-/* 以降の行は markdown に対応するため、勝手に付け加えたものです */
 
-.content-md {
-  font-family: 'Roboto', 'M PLUS 1p';
-  padding: 0.3em 0; /* コードと揃えるため余白を統一 */
-  font-size: inherit; /* 全体のフォントサイズ設定を継承 */
-  line-height: 1.0; /* 行間の調整 */
-  column-span: none; /* 段組みに適応させる */
-}
-.content-md h1, .content-md h2, .content-md h3 {
-  margin: 0.5em 0;
-  font-size: 7.0pt; /* ヘッダーをやや小さめに */
-}
-.content-md p {
-  margin: 0.3em 0; /* パラグラフ間の余白調整 */
-}
-.content-md pre {
-  margin: 0;
-  padding: 0;
-  background-color: transparent; /* 背景色を透明にする */
+/* 以下は markdown の列挙リストのインデント幅調整のために追加したもの (2024-11-30) */
+/* 列挙リストのインデント幅を小さくする */
+ul, ol {
+  margin-left: 0.5em; /* 左の余白を調整 (デフォルトより小さく) */
+  padding-left: 0.5em; /* 内側の余白を調整 */
 }
 
-/* markdown の表が見切れる問題 */
-table {
-  break-inside: avoid; /* 改ページを禁止 */
+/* リスト項目自体のスタイル調整 */
+li {
+  margin-left: 0; /* 各項目の余白をリセット */
+  padding-left: 0; /* 必要に応じて内側の余白を調整 */
+  /* list-style-position: inside; 項目のマーカーをリスト内側に配置 */
 }
 
-tr {
-  page-break-inside: avoid; /* 行が改ページで分割されないように */
-}
 
-td, th {
-  word-wrap: break-word; /* 長い単語を折り返し */
-  overflow-wrap: anywhere; /* 必要に応じてどこでも折り返し */
-  white-space: normal; /* セル内の折り返しを有効化 */
-}
-
-.katex {
-  line-height: 1; /* 数式の行間を狭める */
-  font-size: 1.0em; /* 数式サイズをやや小さめに */
-}
 
 /* デバッグ用 */
 
