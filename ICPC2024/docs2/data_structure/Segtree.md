@@ -16,3 +16,6 @@ int r = seg.max_right(l, check);
 - https://judge.yosupo.jp/submission/244385 (Point Add Range Sum)
 - https://judge.yosupo.jp/submission/244386 (Point Set Range Composite)
 - https://atcoder.jp/contests/practice2/submissions/59073385 (二分探索)
+- https://judge.yosupo.jp/submission/255117 (static RMQ, 12/08, kari)
+- https://judge.yosupo.jp/submission/255118 (Point Add Range Sum,12/08, kari)
+

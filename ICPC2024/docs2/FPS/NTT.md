@@ -11,3 +11,4 @@ documentation_of: //src2/FPS/NTT.cpp
 
 ### verify
 - https://judge.yosupo.jp/submission/246660
+- https://judge.yosupo.jp/submission/255120 (Convolution, 12/08, kari)

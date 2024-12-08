@@ -11,3 +11,4 @@ documentation_of: //src/data-structure/ConvexHullTrick.cpp
 
 ### verify
 - https://atcoder.jp/contests/dp/submissions/59427212 (Frog 3)
+- https://atcoder.jp/contests/abc289/submissions/60584073 (Shopping in AtCoder store, 12/08, kari)
