@@ -10,3 +10,4 @@ documentation_of: //src/graph/SCC.cpp
 
 ### verify
 - https://judge.yosupo.jp/submission/245076 (SCC)
+- https://atcoder.jp/contests/practice2/submissions/60624818 (SCC, kari, 12/10)
