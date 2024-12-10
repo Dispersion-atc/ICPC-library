@@ -1,4 +1,4 @@
-#include "../../src2/others/template.hpp"
+#include "../../src2/template/template.hpp"
 #include "../../src2/data_structure/BIT.hpp"
 
 // https://atcoder.jp/contests/arc033/tasks/arc033_3
@@ -22,8 +22,33 @@ void solve1() {
   return;
 }
 
+// https://judge.yosupo.jp/problem/point_add_range_sum
+void solve2() {
+  ll N, Q; cin >> N >> Q;
+  BIT fw(N);
+  rep(i, N) {
+    ll a; cin >> a;
+    fw.add(i, a);
+  }
+  
+  while(Q--) {
+    ll t; cin >> t;
+    if(t == 0) {
+      ll p, x; cin >> p >> x;
+      fw.add(p, x);
+    }
+    else {
+      ll l, r; cin >> l >> r;
+      cout << fw.sum(l, r) << '\n';
+    }
+  }
+  
+  return;
+}
+
 int main() {
-  solve1();
+  // solve1();
+  solve2();
   
   return 0;
 }

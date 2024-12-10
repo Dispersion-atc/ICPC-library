@@ -12,4 +12,4 @@ documentation_of: //src/data-structure/LiChaoTree.cpp
 ### verify
 - 直線：https://judge.yosupo.jp/submission/244117
 - 線分：https://judge.yosupo.jp/submission/244118
-
+- https://atcoder.jp/contests/jag2015summer-day4/submissions/60636431 (2024-12-10 disp, JAG2015 Day4-I)

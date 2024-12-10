@@ -28,7 +28,7 @@ struct BIT {
   // (0-based) k-th min index = max_right(k)
   ll max_right(ll val) {
     if(val < 0) return -1;
-    ll x = 0, len = bit_floor((unsigned ll)n);
+    ll x = 0, len = bit_floor((unsigned long long)n);
     for(; len > 0; len /= 2) {
       if(x + len <= n && data[x + len] <= val) {
         val -= data[x + len];

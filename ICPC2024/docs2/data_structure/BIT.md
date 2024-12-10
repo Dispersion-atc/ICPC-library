@@ -24,3 +24,4 @@ documentation_of: //src/data-structure/BIT.hpp
 - https://atcoder.jp/contests/arc033/submissions/59756132 (K-th min)
 - https://judge.yosupo.jp/submission/254161 (12/04 torii Point Add Range Sum)
 - https://judge.yosupo.jp/submission/255116 (12/08 kari)
+- https://judge.yosupo.jp/submission/255392 (2024-12-10 disp, Point Add Range Sum)
