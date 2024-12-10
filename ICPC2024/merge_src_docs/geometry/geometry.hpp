@@ -220,7 +220,7 @@ int IsIntersectCircle(Circle c1, Circle c2) {
   return 2;                                // 2 交点を持つ
 }
 
-// 三角形の内心
+// 三角形の内接円
 Circle InscribedCircle(Point a, Point b, Point c) {
   Real A = abs(b - c), B = abs(c - a), C = abs(b - a);
   Point p(A * real(a) + B * real(b) + C * real(c),
@@ -230,7 +230,7 @@ Circle InscribedCircle(Point a, Point b, Point c) {
   return Circle(p, r);
 }
 
-// 三角形の外心
+// 三角形の外接円
 Circle CircumscribedCircle(Point a, Point b, Point c) {
   Point p = (a - b) * norm(c) + (b - c) * norm(a) + (c - a) * norm(b);
   p /= (a - b) * conj(c) + (b - c) * conj(a) + (c - a) * conj(b);
@@ -272,25 +272,14 @@ vector<Point> tangentToCircle(Point p, Circle C) {
   return CrossPointCircles(C, Circle(p, sqrt(norm(C.c - p) - C.r * C.r)));
 }
 
-// 2 円の共通接戦(接点を取得する場合は CrossPointCircleLine も使う)
-vector<Line> common_tangent(Circle C1, Circle C2) {
-  vector<Line> res;
-  Real d = abs(C1.c - C2.c);
-  if(d < eps) return {};
-  Point u = unitVector(C2.c - C1.c);
-  Point v = rotate(u, M_PI / 2);
-  for(int s = -1; s <= 1; s += 2) {
-    Real h = (C1.r + C2.r * s) / d;
-    if(abs(h * h - 1) < eps)
-      res.push_back(Line(C1.c + h * u * C1.r, C1.c + h * u * C1.r + v));
-    elif(1 - h * h > 0) {
-      Point U = u * h;
-      Point V = v * sqrt(1 - h * h);
-      res.push_back(
-          Line(C1.c + (U + V) * C1.r, C2.c - (U + V) * C2.r * (Real)s));
-      res.push_back(
-          Line(C1.c + (U - V) * C1.r, C2.c - (U - V) * C2.r * (Real)s));
-    }
-  }
-  return res;
+Real intersection_area(Circle c1, Circle c2) {
+  Real d = abs(c1.c - c2.c);
+  if (d > c1.r + c2.r - eps) return 0;
+  if (abs(c1.r - c2.r) >= d - eps) return pow(min(c1.r, c2.r), 2) * M_PI;
+  Real rd = c1.r * c1.r - c2.r * c2.r;
+  long double cos1 = (d * d + rd) / (2 * d * c1.r);
+  long double cos2 = (d * d - rd) / (2 * d * c2.r);
+  Real ans1 = c1.r * c1.r * (acosl(cos1) - cos1 * sqrtl(1 - cos1 * cos1));
+  Real ans2 = c2.r * c2.r * (acosl(cos2) - cos2 * sqrtl(1 - cos2 * cos2));
+  return ans1 + ans2;
 }

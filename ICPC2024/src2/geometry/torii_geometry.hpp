@@ -1,3 +1,8 @@
+/*
+- `Point p(x, y)` で座標/ベクトルを宣言できる
+- `cout << fixed << setprecision(10);` で小数出力の桁数を指定できる
+*/
+
 using Real = double;
 using Point = complex<Real>;
 using Poly = vector<Point>;
@@ -15,20 +20,17 @@ struct Line {
   Line(Point a, Point b) : a(a), b(b) {}
   Line(Real A, Real B, Real C) {
     // 直線の方程式 Ax + By = C;
-    if (equal(A, 0))
-      a = Point(0, C / B), b = Point(1, C / B);
-    else if (equal(B, 0))
-      a = Point(C / A, 0), b = Point(C / A, 1);
-    else
-      a = Point(0, C / B), b = Point(C / A, 0);
+    if(equal(A, 0)) a = Point(0, C / B), b = Point(1, C / B);
+    else if(equal(B, 0)) a = Point(C / A, 0), b = Point(C / A, 1);
+    else a = Point(0, C / B), b = Point(C / A, 0);
   }
 };
 
 using Segment = Line;
 
 struct Circle {
-  Point c;  // 中心
-  Real r;   // 半径
+  Point c; // 中心
+  Real r;  // 半径
   Circle() = default;
   Circle(Point c, Real r) : c(c), r(r) {}
 };
@@ -39,7 +41,9 @@ Point unitVector(Point p) { return p / abs(p); }
 // 内積(dot product): a・b=|a||b|cosΘ
 Real dot(Point a, Point b) { return a.real() * b.real() + a.imag() * b.imag(); }
 // 外積(cross product): a×b=|a||b|sinΘ
-Real cross(Point a, Point b) { return a.real() * b.imag() - a.imag() * b.real(); }
+Real cross(Point a, Point b) {
+  return a.real() * b.imag() - a.imag() * b.real();
+}
 // 点 p を反時計回りに theta(rad) 回転
 Point rotate(Point p, Real theta) {
   Real x = cos(theta) * p.real() - sin(theta) * p.imag();
@@ -65,21 +69,25 @@ int ccw(Point a, Point b, Point c) {
   Point p = b - a;
   Point q = c - a;
 
-  if (cross(p, q) > eps) return 1;
-  if (cross(p, q) < -eps) return -1;
-  if (dot(p, q) < 0) return 2;
-  if (norm(p) < norm(q)) return -2;
+  if(cross(p, q) > eps) return 1;
+  if(cross(p, q) < -eps) return -1;
+  if(dot(p, q) < 0) return 2;
+  if(norm(p) < norm(q)) return -2;
   return 0;
 }
 
 // 2 直線の直交判定
-bool isOrthiogonal(Line L1, Line L2) { return equal(dot(L1.b - L1.a, L2.b - L2.a), 0); }
+bool isOrthiogonal(Line L1, Line L2) {
+  return equal(dot(L1.b - L1.a, L2.b - L2.a), 0);
+}
 // 2 直線の平行判定
-bool isParallel(Line L1, Line L2) { return equal(cross(L1.b - L1.a, L2.b - L2.a), 0); }
+bool isParallel(Line L1, Line L2) {
+  return equal(cross(L1.b - L1.a, L2.b - L2.a), 0);
+}
 // 線分の交差判定
 bool isIntersect(Segment s, Segment t) {
   rep(i, 2) {
-    if (ccw(s.a, s.b, t.a) * ccw(s.a, s.b, t.b) > 0) return false;
+    if(ccw(s.a, s.b, t.a) * ccw(s.a, s.b, t.b) > 0) return false;
     swap(s, t);
   }
   return true;
@@ -89,21 +97,23 @@ bool isIntersect(Segment s, Segment t) {
 Point crossPoint(Line s, Line t) {
   Real d1 = cross(s.b - s.a, t.b - t.a);
   Real d2 = cross(s.b - s.a, s.b - t.a);
-  if (equal(abs(d1), 0.0) && equal(abs(d2), 0.0)) return t.a;
+  if(equal(abs(d1), 0.0) && equal(abs(d2), 0.0)) return t.a;
   return t.a + (t.b - t.a) * (d2 / d1);
 }
 
 // 直線 L と点 p の距離
-Real distLinePoint(Line L, Point p) { return abs(cross(L.b - L.a, p - L.a)) / abs(L.b - L.a); }
+Real distLinePoint(Line L, Point p) {
+  return abs(cross(L.b - L.a, p - L.a)) / abs(L.b - L.a);
+}
 // 線分 L と点 p の距離
 Real distSegPoint(Segment L, Point p) {
-  if (dot(L.b - L.a, p - L.a) < eps) return abs(p - L.a);
-  if (dot(L.a - L.b, p - L.b) < eps) return abs(p - L.b);
+  if(dot(L.b - L.a, p - L.a) < eps) return abs(p - L.a);
+  if(dot(L.a - L.b, p - L.b) < eps) return abs(p - L.b);
   return abs(cross(L.b - L.a, p - L.a)) / abs(L.b - L.a);
 }
 // 線分同士の距離
 Real distSegSeg(Segment s, Segment t) {
-  if (isIntersect(s, t)) return 0;
+  if(isIntersect(s, t)) return 0;
   Real d = distSegPoint(s, t.a);
   d = min(d, distSegPoint(s, t.b));
   d = min(d, distSegPoint(t, s.a));
@@ -123,7 +133,7 @@ Real PolyArea(Poly p) {
 bool isConvex(Poly p) {
   int n = p.size();
   rep(i, n) {
-    if (ccw(p[i], p[(i + 1) % n], p[(i + 2) % n]) == -1) return false;
+    if(ccw(p[i], p[(i + 1) % n], p[(i + 2) % n]) == -1) return false;
   }
   return true;
 }
@@ -131,19 +141,23 @@ bool isConvex(Poly p) {
 // 凸包
 Poly ConvexHull(Poly p) {
   int n = p.size();
-  if (n <= 2) return p;
-  sort(all(p), [&](Point a, Point b) { return !equal(real(a), real(b)) ? real(a) < real(b) : imag(a) < imag(b); });
+  if(n <= 2) return p;
+  sort(all(p), [&](Point a, Point b) {
+    return !equal(real(a), real(b)) ? real(a) < real(b) : imag(a) < imag(b);
+  });
   int sz = 0;
   Poly CH(2 * n);
   rep(i, n) {
     // 同一直線上の3点を含める -> (<-eps), 含めない -> (<eps)
-    while (sz > 1 && cross(CH[sz - 1] - CH[sz - 2], p[i] - CH[sz - 1]) < -eps) sz--;
+    while(sz > 1 && cross(CH[sz - 1] - CH[sz - 2], p[i] - CH[sz - 1]) < -eps)
+      sz--;
     CH[sz] = p[i];
     sz++;
   }
   int t = sz;
-  for (int i = n - 2; i >= 0; i--) {
-    while (sz > t && cross(CH[sz - 1] - CH[sz - 2], p[i] - CH[sz - 1]) < -eps) sz--;
+  for(int i = n - 2; i >= 0; i--) {
+    while(sz > t && cross(CH[sz - 1] - CH[sz - 2], p[i] - CH[sz - 1]) < -eps)
+      sz--;
     CH[sz] = p[i];
     sz++;
   }
@@ -158,9 +172,9 @@ int isContain(Poly g, Point p) {
   rep(i, n) {
     Point a = g[i] - p;
     Point b = g[(i + 1) % n] - p;
-    if (a.imag() > b.imag()) swap(a, b);
-    if (imag(a) < eps && eps < imag(b) && cross(a, b) < -eps) IN ^= 1;
-    if (equal(cross(a, b), 0) && dot(a, b) < eps) return 1;
+    if(a.imag() > b.imag()) swap(a, b);
+    if(imag(a) < eps && eps < imag(b) && cross(a, b) < -eps) IN ^= 1;
+    if(equal(cross(a, b), 0) && dot(a, b) < eps) return 1;
   }
   return 2 * IN;
 }
@@ -170,16 +184,15 @@ Real ConvexDiametar(Poly p) {
   int n = p.size();
   int i0 = 0, j0 = 0;
   rep2(i, 1, n) {
-    if (imag(p[i]) > imag(p[i0])) i0 = i;
-    if (imag(p[i]) < imag(p[j0])) j0 = i;
+    if(imag(p[i]) > imag(p[i0])) i0 = i;
+    if(imag(p[i]) < imag(p[j0])) j0 = i;
   }
   Real mx = abs(p[i0] - p[j0]);
   int i = i0, j = j0;
-  while (i != j0 || j != i0) {
-    if (cross(p[(i + 1) % n] - p[i], p[(j + 1) % n] - p[j]) >= 0)
+  while(i != j0 || j != i0) {
+    if(cross(p[(i + 1) % n] - p[i], p[(j + 1) % n] - p[j]) >= 0)
       j = (j + 1) % n;
-    else
-      i = (i + 1) % n;
+    else i = (i + 1) % n;
     mx = max(mx, abs(p[i] - p[j]));
   }
   return mx;
@@ -191,31 +204,33 @@ Poly ConvexCut(Poly p, Line L) {
   int n = p.size();
   rep(i, n) {
     Point now = p[i], nxt = p[(i + 1) % n];
-    if (ccw(L.a, L.b, now) != -1) res.push_back(now);
-    if (ccw(L.a, L.b, now) * ccw(L.a, L.b, nxt) < 0) res.push_back(crossPoint(Line(now, nxt), L));
+    if(ccw(L.a, L.b, now) != -1) res.push_back(now);
+    if(ccw(L.a, L.b, now) * ccw(L.a, L.b, nxt) < 0)
+      res.push_back(crossPoint(Line(now, nxt), L));
   }
   return res;
 }
 
 int IsIntersectCircle(Circle c1, Circle c2) {
   Real d = abs(c1.c - c2.c);
-  if (d > c1.r + c2.r + eps) return 4;       // 2 円が離れている
-  if (equal(d, c1.r + c2.r)) return 3;       // 外接
-  if (equal(d, abs(c1.r - c2.r))) return 1;  // 内接
-  if (d < abs(c1.r - c2.r) - eps) return 0;  // 内包
-  return 2;                                  // 2 交点を持つ
+  if(d > c1.r + c2.r + eps) return 4;      // 2 円が離れている
+  if(equal(d, c1.r + c2.r)) return 3;      // 外接
+  if(equal(d, abs(c1.r - c2.r))) return 1; // 内接
+  if(d < abs(c1.r - c2.r) - eps) return 0; // 内包
+  return 2;                                // 2 交点を持つ
 }
 
-// 三角形の内心
+// 三角形の内接円
 Circle InscribedCircle(Point a, Point b, Point c) {
   Real A = abs(b - c), B = abs(c - a), C = abs(b - a);
-  Point p(A * real(a) + B * real(b) + C * real(c), A * imag(a) + B * imag(b) + C * imag(c));
+  Point p(A * real(a) + B * real(b) + C * real(c),
+          A * imag(a) + B * imag(b) + C * imag(c));
   p /= (A + B + C);
   Real r = distLinePoint(Line(a, b), p);
   return Circle(p, r);
 }
 
-// 三角形の外心
+// 三角形の外接円
 Circle CircumscribedCircle(Point a, Point b, Point c) {
   Point p = (a - b) * norm(c) + (b - c) * norm(a) + (c - a) * norm(b);
   p /= (a - b) * conj(c) + (b - c) * conj(a) + (c - a) * conj(b);
@@ -226,9 +241,9 @@ Circle CircumscribedCircle(Point a, Point b, Point c) {
 // 円 C と直線Lの交点
 vector<Point> CrossPointCircleLine(Circle C, Line L) {
   Real d = distLinePoint(L, C.c);
-  if (d > C.r + eps) return {};
+  if(d > C.r + eps) return {};
   Point h = projection(L, C.c);
-  if (abs(d - C.r) < eps) return {h};
+  if(abs(d - C.r) < eps) return {h};
   Point e = unitVector(L.b - L.a);
   Real ph = sqrt(C.r * C.r - d * d);
   return {h - e * ph, h + e * ph};
@@ -238,40 +253,33 @@ vector<Point> CrossPointCircleLine(Circle C, Line L) {
 vector<Point> CrossPointCircles(Circle C1, Circle C2) {
   int t = IsIntersectCircle(C1, C2);
   Real d = abs(C1.c - C2.c);
-  if (t == 4 || t == 0) return {};
-  if (t == 3) return {C1.c + (C2.c - C1.c) * (C1.r / (C1.r + C2.r))};
-  if (t == 1) {
-    if (C2.r < C1.r - eps)
-      return {C1.c + (C2.c - C1.c) * (C1.r / d)};
-    else
-      return {C2.c + (C1.c - C2.c) * (C2.r / d)};
+  if(t == 4 || t == 0) return {};
+  if(t == 3) return {C1.c + (C2.c - C1.c) * (C1.r / (C1.r + C2.r))};
+  if(t == 1) {
+    if(C2.r < C1.r - eps) return {C1.c + (C2.c - C1.c) * (C1.r / d)};
+    else return {C2.c + (C1.c - C2.c) * (C2.r / d)};
   }
   Real rc1 = (C1.r * C1.r + d * d - C2.r * C2.r) / (2 * d);
   Real rs1 = sqrt(C1.r * C1.r - rc1 * rc1);
-  if (C1.r - abs(rc1) < eps) rs1 = 0;
+  if(C1.r - abs(rc1) < eps) rs1 = 0;
   Point e12 = unitVector(C2.c - C1.c);
-  return {C1.c + rc1 * e12 + rs1 * e12 * Point(0, 1), C1.c + rc1 * e12 + rs1 * e12 * Point(0, -1)};
+  return {C1.c + rc1 * e12 + rs1 * e12 * Point(0, 1),
+          C1.c + rc1 * e12 + rs1 * e12 * Point(0, -1)};
 }
 
 // 点 p を通る円 c の接線
-vector<Point> tangentToCircle(Point p, Circle C) { return CrossPointCircles(C, Circle(p, sqrt(norm(C.c - p) - C.r * C.r))); }
+vector<Point> tangentToCircle(Point p, Circle C) {
+  return CrossPointCircles(C, Circle(p, sqrt(norm(C.c - p) - C.r * C.r)));
+}
 
-// 2 円の共通接戦(接点を取得する場合は CrossPointCircleLine も使う)
-vector<Line> common_tangent(Circle C1, Circle C2) {
-  vector<Line> res;
-  Real d = abs(C1.c - C2.c);
-  if (d < eps) return {};
-  Point u = unitVector(C2.c - C1.c);
-  Point v = rotate(u, M_PI / 2);
-  for (int s = -1; s <= 1; s += 2) {
-    Real h = (C1.r + C2.r * s) / d;
-    if (abs(h * h - 1) < eps) res.push_back(Line(C1.c + h * u * C1.r, C1.c + h * u * C1.r + v));
-    elif (1 - h * h > 0) {
-      Point U = u * h;
-      Point V = v * sqrt(1 - h * h);
-      res.push_back(Line(C1.c + (U + V) * C1.r, C2.c - (U + V) * C2.r * (Real)s));
-      res.push_back(Line(C1.c + (U - V) * C1.r, C2.c - (U - V) * C2.r * (Real)s));
-    }
-  }
-  return res;
+Real intersection_area(Circle c1, Circle c2) {
+  Real d = abs(c1.c - c2.c);
+  if (d > c1.r + c2.r - eps) return 0;
+  if (abs(c1.r - c2.r) >= d - eps) return pow(min(c1.r, c2.r), 2) * M_PI;
+  Real rd = c1.r * c1.r - c2.r * c2.r;
+  long double cos1 = (d * d + rd) / (2 * d * c1.r);
+  long double cos2 = (d * d - rd) / (2 * d * c2.r);
+  Real ans1 = c1.r * c1.r * (acosl(cos1) - cos1 * sqrtl(1 - cos1 * cos1));
+  Real ans2 = c2.r * c2.r * (acosl(cos2) - cos2 * sqrtl(1 - cos2 * cos2));
+  return ans1 + ans2;
 }
