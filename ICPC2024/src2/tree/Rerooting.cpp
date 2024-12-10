@@ -1,6 +1,5 @@
 int n;
 vector<vector<pair<int, int>>> edge;
-vector<mint> a, b, c;
 
 vector<S> dp1, dp2, ans;
 S e() {}
