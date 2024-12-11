@@ -1,21 +1,11 @@
 ## 何ができるか？
-
 tree
 - set + k 番目に小さい値の取得
 
 hash_table
 - 高速な unordered_map
 
-## 使い方
-
-事前準備
-```cpp
-#include<ext/pb_ds/assoc_container.hpp>
-#include<ext/pb_ds/tree_policy.hpp>
-#include<ext/pb_ds/tag_and_trait.hpp>
-using namespace __gnu_pbds;
-```
-
+## メンバ関数
 - `tree< T , null_type, less< T >, rb_tree_tag, tree_order_statistics_node_update>` : 
   型 T の tree を宣言する. 内部の木を splay tree にしたいときは第 4 引数を `splay_tree_tag` にする
     - set と同様, 同じ要素は複数保持できない点に注意
@@ -30,6 +20,9 @@ using namespace __gnu_pbds;
 - `iterator upper_bound(T x)` : $x$ より大きい最小の要素へのイテレータを返す
 
 ----
-
 - `gp_hash_table<key_type, value_type, hash<key_type>(size_t)>` : 
   高速な hash table を宣言する. 使い方は unordered_map とほぼ同じらしい
+
+LC での速度差 (Hash パートが律速かもしれないけど)
+- gp_hash_talbe : 291ms
+- unordered_map : 386ms

@@ -57,4 +57,4 @@ int ans = seg.max_right(l, check) ;
 - https://judge.yosupo.jp/submission/244387 (Range Set Range Composite)
 - https://atcoder.jp/contests/practice2/submissions/59070539 (二分探索)
 - https://atcoder.jp/contests/practice2/submissions/59072493 (ACLPC の Lazy Segment Tree)
-
+- https://judge.u-aizu.ac.jp/onlinejudge/review.jsp?rid=9980791 (2024-12-10 disp, AOJ DSL_2_I)

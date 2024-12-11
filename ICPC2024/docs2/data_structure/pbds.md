@@ -1,6 +1,6 @@
 ---
 title: ext/rope
-documentation_of: //src/data-structure/FastSet.hpp
+documentation_of: //src2/data-structure/pbds.hpp
 ---
 
 ## 参考資料など
@@ -8,7 +8,6 @@ documentation_of: //src/data-structure/FastSet.hpp
 - [Hatena Blog / hogloid](https://hogloid.hatenablog.com/entry/2014/09/23/132440)
 
 ## 何ができるか？
-
 tree
 - set + k 番目に小さい値の取得
 
@@ -16,7 +15,6 @@ hash_table
 - 高速な unordered_map
 
 ## 使い方
-
 事前準備
 ```cpp
 #include<ext/pb_ds/assoc_container.hpp>
@@ -43,7 +41,11 @@ using namespace __gnu_pbds;
 - `gp_hash_table<key_type, value_type, hash<key_type>(size_t)>` : 
   高速な hash table を宣言する. 使い方は unordered_map とほぼ同じらしい
 
+LC での速度差 (Hash パートが律速かもしれないけど)
+- gp_hash_talbe : 291ms
+- unordered_map : 386ms
 
 ### verify
 - https://judge.yosupo.jp/submission/249801 (Library Checker / Ordered Set)
-- https://judge.yosupo.jp/submission/249830 (Library Checker / Associative Array)
+- https://judge.yosupo.jp/submission/249830 (Library Checker / Associative Array : TLE(hash が悪い))
+- https://judge.yosupo.jp/submission/255543 (2024-12-11 disp, Library Checker / Associative Array : AC)

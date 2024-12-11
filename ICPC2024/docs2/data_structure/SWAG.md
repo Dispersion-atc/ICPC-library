@@ -13,3 +13,4 @@ documentation_of: //src/data-structure/SWAG.hpp
 
 ### verify
 - https://judge.yosupo.jp/submission/253386
+- https://judge.u-aizu.ac.jp/onlinejudge/review.jsp?rid=9983285 (2024-12-11 disp, AOJ DSL_3_D)

@@ -42,28 +42,32 @@ void solve1() {
 using ull = unsigned long long;
 const ull base = 998244353;
 
+ull H[6] = {314159, 2653589, 3238462, 643383, 27950, 28841971};
+
 struct CustomHash {
   ull operator() (const ull &x) const {
-    ull y = (x << 10) ^ x ^ (x >> 10) + base;
-    return (y << 11) ^ y;
+    ull y = 0;
+    rep(i, 6) y ^= (x >> (10 * i)) * H[i];
+    return y;
   }
 };
 
 void solve2() {
   ull Q; cin >> Q;
-  // gp_hash_table<ull, ull, CustomHash> hmp;
-  gp_hash_table<ull, ull> hmp;
+  gp_hash_table<ull, ull, CustomHash> hmp;
+  // gp_hash_table<ull, ull> hmp;
+  // unordered_map<ull, ull, CustomHash> hmp;
   
   while (Q--) {
     ull t; cin >> t;
     
     if (t == 0) {
       ull k, v; cin >> k >> v;
-      hmp[k ^ base] = v;
+      hmp[k] = v;
     }
     else if (t == 1) {
       ull k; cin >> k;
-      cout << hmp[k ^ base] << '\n';
+      cout << hmp[k] << '\n';
     }
     
   }

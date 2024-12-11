@@ -17,3 +17,4 @@ documentation_of: //src/data-structure/Mo.cpp
 - https://atcoder.jp/contests/abc174/submissions/59044700 (Range Set Query)
 - https://judge.yosupo.jp/submission/244085 (Static Range Inversions Query)
 - https://judge.yosupo.jp/submission/244079 (Static Range Frequency)
+- https://atcoder.jp/contests/abc242/submissions/60644972 (2024-12-11 disp, ABC242-G)
