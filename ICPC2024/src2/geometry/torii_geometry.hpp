@@ -283,3 +283,36 @@ Real intersection_area(Circle c1, Circle c2) {
   Real ans2 = c2.r * c2.r * (acosl(cos2) - cos2 * sqrtl(1 - cos2 * cos2));
   return ans1 + ans2;
 }
+
+bool in_circle(Circle c, Point p) { return abs(c.c - p) < c.r + eps; }
+
+Circle c2(Point a, Point b) {
+  return Circle((a + b) / (Real)2.0, abs(a - b) / (Real)2.0);
+}
+
+// 最小包含円
+Circle smallest_enclosing_disc(vector<Point> p) {
+  if (p.size() == 1) {
+    return {p[0], 0};
+  }
+  mt19937 rng(2024);
+  int sz = p.size();
+  shuffle(p.begin(), p.end(), rng);
+  Circle c = c2(p[0], p[1]);
+  rep2(i, 2, sz) {
+    if (!in_circle(c, p[i])) {
+      c = c2(p[0], p[i]);
+      rep2(j, 1, i) {
+        if (!in_circle(c, p[j])) {
+          c = c2(p[i], p[j]);
+          rep(k, j) {
+            if (!in_circle(c, p[k])) {
+              c = CircumscribedCircle(p[i], p[j], p[k]);
+            }
+          }
+        }
+      }
+    }
+  }
+  return c;
+}
