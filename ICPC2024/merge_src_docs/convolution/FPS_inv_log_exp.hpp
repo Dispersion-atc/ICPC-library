@@ -1,7 +1,6 @@
-// switch src2/FPS/NTT.cpp or naive multiple
 vll mul(vll f, vll g) { return convolution(f, g); }
 
-// fの逆元を求める.
+// 注意: 定数項が非零
 vll inv(vll f) {
   int n = f.size();
   vll invf = {modpow(f[0], mod - 2)};
@@ -26,8 +25,7 @@ vll inv(vll f) {
   return invf;
 }
 
-// fのlogを求める.
-// 定数項が1でない場合はずらしておく
+// 注意: 定数項が 1
 vll log(vll f) {
   int n = f.size();
   vll invf = inv(f);
@@ -40,6 +38,7 @@ vll log(vll f) {
   return logf;
 }
 
+// 注意: 定数項が 0
 vll exp(vll f) {
   int n = f.size();
   vll expf = {1};

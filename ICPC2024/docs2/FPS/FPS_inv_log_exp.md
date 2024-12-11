@@ -20,3 +20,6 @@ documentation_of: //src2/FPS/FPS_inv_log_exp.cpp
 - https://judge.yosupo.jp/submission/246668 (inv)
 - https://judge.yosupo.jp/submission/246665 (exp)
 - https://judge.yosupo.jp/submission/246664 (log)
+- https://judge.yosupo.jp/submission/255470 (12/11, inv, torii)
+- https://judge.yosupo.jp/submission/255471 (12/11, exp, torii)
+- https://judge.yosupo.jp/submission/255472 (12/12, log, torii)
