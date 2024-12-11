@@ -24,7 +24,7 @@ struct Binary_Trie {
     ll id = 0;
     for(ll b = base; b >= 0; b--) {
       ll nt = 0;
-      nt = (num & (1ll << b) ? 1 : 0);
+      nt = ((num>>b)&1);
       if(nd[id].ne[nt] == -1) {
         nd.push_back(Node(nt));
         nd[id].ne[nt] = nd.size() - 1;
@@ -40,7 +40,7 @@ struct Binary_Trie {
     bool EX = 1;
     for(ll b = base; b >= 0; b--) {
       ll nt = 0;
-      nt = (num & (1ll << b) ? 1 : 0);
+      nt = ((num>>b)&1);
       if(nd[id].ne[nt] == -1
          || nd[nd[id].ne[nt]].num == 0) {
         EX = 0;
@@ -56,7 +56,7 @@ struct Binary_Trie {
     ll id = 0;
     for(ll b = base; b >= 0; b--) {
       ll nt = 0;
-      nt = (num & (1ll << b) ? 1 : 0);
+      nt = ((num>>b)&1);
       nd[id].num--;
       id = nd[id].ne[nt];
     }
@@ -68,8 +68,8 @@ struct Binary_Trie {
     ll id = 0;
     for(ll b = base; b >= 0; b--) {
       ll nx = 0, np = 0;
-      nx = (x & (1ll << b) ? 1 : 0);
-      np = (p & (1ll << b) ? 1 : 0);
+      nx = ((x>>b)&1);
+      np = ((p>>b)&1);
       if(nx == 1) {
         if(nd[id].ne[np] != -1) {
           res += nd[nd[id].ne[np]].num;
@@ -95,7 +95,7 @@ struct Binary_Trie {
     ll res = 0, id = 0;
     for(ll b = base; b >= 0; b--) {
       ll nx = 0;
-      nx = (x & (1ll << b) ? 1 : 0);
+      nx = ((x>>b)&1);
       if(nd[id].ne[nx] != -1
          && nd[nd[id].ne[nx]].num > 0) {
         id = nd[id].ne[nx];
