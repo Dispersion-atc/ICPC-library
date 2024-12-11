@@ -14,4 +14,3 @@ documentation_of: //src2/math/binary_gcd.hpp
 
 ### verify
 - https://atcoder.jp/contests/abc118/submissions/60250283 (AtCoder / ABC118-C)
-

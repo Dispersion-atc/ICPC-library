@@ -11,3 +11,4 @@ documentation_of: //src/graph/SCC.cpp
 ### verify
 - https://judge.yosupo.jp/submission/245076 (SCC)
 - https://atcoder.jp/contests/practice2/submissions/60624818 (SCC, kari, 12/10)
+- https://judge.u-aizu.ac.jp/onlinejudge/review.jsp?rid=9989257 (2024-12-12 disp, AOJ GRL_3_C)

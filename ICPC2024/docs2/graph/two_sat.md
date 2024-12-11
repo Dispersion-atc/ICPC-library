@@ -13,3 +13,4 @@ documentation_of: //src/graph/two_sat.cpp
 - https://atcoder.jp/contests/practice2/submissions/59718890 (ACLPC - Two SAT)
 - https://judge.yosupo.jp/submission/248813 (LC - 2 Sat)
 - https://atcoder.jp/contests/practice2/submissions/60624771 (ACLPC - Two SAT, kari, 12/10)
+- https://codeforces.com/contest/776/submission/296044281 (2024-12-12 disp, CF 776-D)

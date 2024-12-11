@@ -21,4 +21,3 @@ Dinic よりは低速であるが, 記述量が少ない (50 行弱) 点がメ�
 
 ### verify
 - https://judge.u-aizu.ac.jp/onlinejudge/review.jsp?rid=9830909 (AOJ / Maximum Flow)
-

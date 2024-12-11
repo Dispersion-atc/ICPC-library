@@ -10,4 +10,4 @@ documentation_of: //src/graph/Hungarian.cpp
 
 ### verify
 - https://judge.yosupo.jp/submission/244390
-
+- https://judge.u-aizu.ac.jp/onlinejudge/review.jsp?rid=9988471 (2024-12-11 disp, ICPC Domestic 2009-E)
