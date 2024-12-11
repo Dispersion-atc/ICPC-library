@@ -21,3 +21,5 @@ documentation_of: //src2/data-structure/Binary_Trie.hpp
 - https://yukicoder.me/submissions/1030493 (small_num)
 - https://judge.yosupo.jp/submission/255114 (XOR min)
 - https://atcoder.jp/contests/arc033/submissions/60583541 (K_thsmall)
+- https://judge.yosupo.jp/submission/255686 (XOR min,12/12,kari)
+- https://atcoder.jp/contests/arc033/submissions/60661945 (K_thsmall,12/12,kari)
