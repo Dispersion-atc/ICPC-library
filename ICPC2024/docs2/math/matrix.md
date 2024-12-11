@@ -13,3 +13,5 @@ documentation_of: //src2/math/matrix.hpp
 - https://judge.yosupo.jp/submission/249846 (Inverse Matrix)
 - https://judge.yosupo.jp/submission/255691 (Inverse Matrix,kari,12/12)
 - https://judge.yosupo.jp/submission/255692 (Determinant of Matrixmkari,12/12)
+- https://judge.yosupo.jp/submission/255700 (Inverse Matrix,kari,12/12)
+- https://judge.yosupo.jp/submission/255699 (System of Linear Equations,kari,12/12)
