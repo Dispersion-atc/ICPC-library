@@ -11,3 +11,5 @@ documentation_of: //src2/math/matrix.hpp
 ### verify
 - https://judge.yosupo.jp/submission/249847 (Determinant of Matrix)
 - https://judge.yosupo.jp/submission/249846 (Inverse Matrix)
+- https://judge.yosupo.jp/submission/255691 (Inverse Matrix,kari,12/12)
+- https://judge.yosupo.jp/submission/255692 (Determinant of Matrixmkari,12/12)
