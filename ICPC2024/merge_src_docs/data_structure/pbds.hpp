@@ -9,3 +9,14 @@ using ordered_set =
 
 template<class key_t, class value_t>
 using hash_map = gp_hash_table<key_t, value_t>;
+
+using ull = unsigned long long;
+ull H[6] = {314159, 2653589, 3238462, 643383, 27950, 28841971};
+
+struct CustomHash {
+  ull operator() (const ull &x) const {
+    ull y = 0;
+    rep(i, 6) y ^= (x >> (10 * i)) * H[i];
+    return y;
+  }
+};
