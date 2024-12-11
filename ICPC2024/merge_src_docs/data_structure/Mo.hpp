@@ -22,7 +22,7 @@ auto AddL = Add;
 auto AddR = Add;
 auto RemoveL = Remove;
 auto RemoveR = Remove;
-
+ 
 vi L, R, ans;
 void restore(int i) {
   // i 番目のクエリの答えを保存
