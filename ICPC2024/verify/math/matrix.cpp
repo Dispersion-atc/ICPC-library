@@ -1,15 +1,4 @@
 #include "../../merge_src_docs/template/24_template.hpp"
-
-ll modpow(ll x, ll k, ll mod) {
-  ll v = 1;
-  while(k) {
-    if(k & 1) v = v * x % mod;
-    x = x * x % mod;
-    k >>= 1;
-  }
-  return v;
-}
-
 #include "../../merge_src_docs/math/matrix.hpp"
 
 #include "../../merge_src_docs/data_structure/UnionFind.hpp"
@@ -51,7 +40,6 @@ void solve1() {
   rep(i, M-1) rep(j, M-1) mat[i][j] = lap[i][j];
   
   ll res = Gaussian_elimination(mat);
-  if(M == 1) res = 1;
   cout << res << '\n';
   
   return;

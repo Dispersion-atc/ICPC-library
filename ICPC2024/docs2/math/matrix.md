@@ -15,4 +15,4 @@ documentation_of: //src2/math/matrix.hpp
 - https://judge.yosupo.jp/submission/255692 (Determinant of Matrixmkari,12/12)
 - https://judge.yosupo.jp/submission/255700 (Inverse Matrix,kari,12/12)
 - https://judge.yosupo.jp/submission/255699 (System of Linear Equations,kari,12/12)
-- https://atcoder.jp/contests/jsc2021/submissions/60670925 (2024-12-12 disp, 行列木定理)
+- https://atcoder.jp/contests/jsc2021/submissions/60680867 (2024-12-13 disp, 行列木定理)
