@@ -10,3 +10,4 @@ documentation_of: //src/math/crt.cpp
 ### verify
 - https://atcoder.jp/contests/abc286/submissions/59520591 (Guess The Number 2)
 - https://atcoder.jp/contests/abc186/submissions/59521038 (Throne)
+- https://yukicoder.me/submissions/1030911 (2024-12-12 disp, yukicoder 中華風 (Easy) )

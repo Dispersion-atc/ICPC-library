@@ -11,3 +11,4 @@ documentation_of: //src/math/binom.cpp
 
 ### verify
 - https://judge.yosupo.jp/submission/248464 (Binomial Coefficient (Prime Mod))
+- https://atcoder.jp/contests/abc021/submissions/60665467 (2024-12-12 disp, ABC021-D)

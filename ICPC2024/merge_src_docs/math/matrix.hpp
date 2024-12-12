@@ -1,3 +1,4 @@
+ll mod;
 
 using vvll = vector<vll>;
 ll Gaussian_elimination(vvll& A, vvll& B) {

@@ -10,3 +10,5 @@ documentation_of: //src/math/fast_prime.cpp
 ### verify
 - https://atcoder.jp/contests/abc286/submissions/59520591 (Guess The Number 2)
 - https://atcoder.jp/contests/abc186/submissions/59521038 (Throne)
+- https://yukicoder.me/submissions/1030914 (2024-12-12 disp, yukicoder Miller-Rabin Test)
+- https://codeforces.com/gym/100753/submission/296108042 (2024-12-12 disp, GCPC2015-C)
