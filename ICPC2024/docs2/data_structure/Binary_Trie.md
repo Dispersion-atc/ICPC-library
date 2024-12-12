@@ -23,3 +23,4 @@ documentation_of: //src2/data-structure/Binary_Trie.hpp
 - https://atcoder.jp/contests/arc033/submissions/60583541 (K_thsmall)
 - https://judge.yosupo.jp/submission/255686 (XOR min,12/12,kari)
 - https://atcoder.jp/contests/arc033/submissions/60661945 (K_thsmall,12/12,kari)
+- https://judge.yosupo.jp/submission/255783 (12/12 torii, Set Xor-Min)
