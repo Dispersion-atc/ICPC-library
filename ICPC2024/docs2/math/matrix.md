@@ -16,3 +16,6 @@ documentation_of: //src2/math/matrix.hpp
 - https://judge.yosupo.jp/submission/255700 (Inverse Matrix,kari,12/12)
 - https://judge.yosupo.jp/submission/255699 (System of Linear Equations,kari,12/12)
 - https://atcoder.jp/contests/jsc2021/submissions/60680867 (2024-12-13 disp, 行列木定理)
+- https://judge.yosupo.jp/submission/255785 (12/13 torii, System of Linear Equations)
+- https://judge.yosupo.jp/submission/255786 (12/13 torii, Determinant of Matrix)
+- https://judge.yosupo.jp/submission/255788 (12/13 torii, Inverse Matrix)
