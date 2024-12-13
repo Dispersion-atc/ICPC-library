@@ -1,3 +1,9 @@
+/*
+- `gcd convolution` : 長さ N+1 の 0-indexed の列 $a,b$ に対して $c_k=(gcd(i,j)=k となる (i,j) の組すべてに対する a_ib_j の総和)$ で定まる列 $c$ 
+- `lcm convolution` : gcd convolution の lcm ver.
+- あらかじめ `vector<ll> primes` に $N$ 以下の素数を昇順に列挙しておく．
+*/
+
 vll seive, primes;
 void gen_primes(int n) {
   seive.assign(n + 1, -1);

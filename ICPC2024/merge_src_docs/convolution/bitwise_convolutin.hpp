@@ -1,3 +1,7 @@
+/*
+- 長さが等しい $2$ 冪の列 $a,b$ に対して． $c_k=\sum_{i\ op\ j = k}a[i]\times b[j]$ として列 $c$ を求める．$op$ は `bitwise xor/or/and`
+*/
+
 constexpr ll mod = 998244353;
 
 ll powll(ll x, ll k) {
