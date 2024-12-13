@@ -19,3 +19,4 @@ int r = seg.max_right(l, check);
 - https://judge.yosupo.jp/submission/255117 (static RMQ, 12/08, kari)
 - https://judge.yosupo.jp/submission/255118 (Point Add Range Sum,12/08, kari)
 - https://atcoder.jp/contests/practice2/submissions/60637064 (2024-12-10 disp, ACLPC-J Segment Tree)
+- https://judge.yosupo.jp/submission/255939 (12/14 torii, Static Range Sum)

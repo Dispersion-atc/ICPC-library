@@ -6,7 +6,7 @@ struct segtree {
 
   segtree() : segtree(0) {}                       // 必要に応じて
   segtree(int n) : segtree(vector<S>(n, e())) {}  // 必要に応じて
-  segtree(vector<S>& v) {
+  segtree(const vector<S> &v) {
     sz = 1;
     N = v.size();
     while (sz < N) sz <<= 1;
