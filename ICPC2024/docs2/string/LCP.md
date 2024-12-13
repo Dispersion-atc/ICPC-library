@@ -9,3 +9,5 @@ documentation_of: //src/string/LCP.cpp
 
 ### verify
 - https://judge.yosupo.jp/submission/245849
+- https://atcoder.jp/contests/abc213/submissions/60685479 (2024-12-13 disp, ABC213-F)
+- https://atcoder.jp/contests/practice2/submissions/60685577 (2024-12-13 disp, ACLPC-I Number of Substrings)

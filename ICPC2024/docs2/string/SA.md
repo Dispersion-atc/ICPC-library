@@ -20,3 +20,5 @@ documentation_of: //src/string/SA.cpp
 - https://judge.yosupo.jp/submission/245843 (fase SA)
 - https://judge.yosupo.jp/submission/245842 (SA)
 - https://judge.yosupo.jp/submission/254689 (2024/12/06 https://judge.yosupo.jp/submission/254689)
+- https://atcoder.jp/contests/abc213/submissions/60685479 (2024-12-13 disp, ABC213-F)
+- https://atcoder.jp/contests/practice2/submissions/60685577 (2024-12-13 disp, ACLPC-I Number of Substrings)

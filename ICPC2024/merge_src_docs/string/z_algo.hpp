@@ -1,3 +1,7 @@
+/*
+- `vi z_algo(s);` : `i` 番目の要素が `LCP( s[0, n), s[i, n) )` である配列
+*/
+
 vi z_algo(string &s) {
   int n = s.size();
   vi z(n);
