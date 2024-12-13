@@ -27,10 +27,10 @@ h3,
 h4,
 h5,
 h6 {
-    margin-block-start: 0.2em;
-    margin-block-end: 0.2em;
-    padding-block-start: 0.3em;
-    padding-block-end: 0.3em;
+    margin-block-start: 0.1em;
+    margin-block-end: 0.1em;
+    padding-block-start: 0.1em;
+    padding-block-end: 0.1em;
     break-after: avoid;
 }
 
@@ -54,6 +54,8 @@ h2.section {
 }
 
 div.filename {
+    margin-top: -0.5mm;
+    margin-bottom: -0.5mm;
     display: flex;
     justify-content: space-between;
     align-items: baseline;
@@ -70,7 +72,7 @@ div.filename {
 
     @page {
         size: A4 portrait;
-        margin: 8mm 2.5mm 2.5mm 2.5mm;
+        margin: 6mm 2.5mm 2.5mm 2.5mm;
 
         /* ヘッダー */
         @top-left {
@@ -144,9 +146,10 @@ td, th {
 }
 
 /* table の見切れ防止 */
-table {
-  break-inside: avoid; /* 改ページを禁止 */
-}
+/* 改ページを禁止 */
+/* table {
+  break-inside: avoid; 
+} */
 
 /* 以下は markdown の列挙リストのインデント幅調整のために追加したもの (2024-11-30) */
 /* 列挙リストのインデント幅を小さくする */
@@ -162,7 +165,15 @@ li {
   /* list-style-position: inside; 項目のマーカーをリスト内側に配置 */
 }
 
-
+/* 数式回り */
+p {
+  display: block;
+  margin-block-start: 0.3em;
+  margin-block-end: 0.3em;
+  margin-inline-start: 0px;
+  margin-inline-end: 0px;
+  unicode-bidi: isolate;
+}
 
 /* デバッグ用 */
 
