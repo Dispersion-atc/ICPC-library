@@ -51,3 +51,4 @@ for (auto [u, v, w] : edges) {
 - https://atcoder.jp/contests/ABC294/submissions/59094966 (Distance Queries on Tree, 辺に情報が載るやつ)
 - https://judge.yosupo.jp/submission/254682 (2024/12/06 Vertex Set Path Composite)
 - https://atcoder.jp/contests/ABC294/submissions/60480656 (2024/12/06 Distance Queries on Tree)
+- https://judge.u-aizu.ac.jp/onlinejudge/review.jsp?rid=10001483#2 (2024-12-14 disp, JAG2012 SC Day4-D Do use segment tree)
