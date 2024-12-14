@@ -1,4 +1,4 @@
-vi manarher(string &s) {
+vi manacher(string &s) {
   int n = s.size(), i = 0, j = 0;
   vi res(n);
   while(i < n) {

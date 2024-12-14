@@ -21,9 +21,7 @@
 - `mkdir library ranche sample`
 
 - user ディレクトリ直下に alias.sh を作成し, `source alias.sh` で読み込む
-
-- ranche, library フォルダを作成する
 - library 内に template.hpp を作成し写経する
 
-- check.sh を写経する
-- (時間があれば) run.sh を写経する
+- run.sh を写経する
+- (check.sh を写経する)
