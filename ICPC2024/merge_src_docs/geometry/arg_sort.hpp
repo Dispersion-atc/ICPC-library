@@ -1,3 +1,9 @@
+/*
+y = 0, x < 0 をベースとした偏角ソート, (0, 2π] で考える
+arg(a) < arg(b)  <==>  cmp(a, b) == true
+sort の比較関数にそのまま代入すればいい
+*/
+
 using P = pair<ll, ll>;
 bool cmp(P &a, P &b) {
   auto [ax, ay] = a;
@@ -5,13 +11,4 @@ bool cmp(P &a, P &b) {
   if(ay < 0) { return (by >= 0 || ax * by - ay * bx > 0); }
   if(ay == 0) { return (ax >= 0 && (by > 0 || (by == 0 && bx < 0))); }
   return (by >= 0 && ax * by - ay * bx > 0);
-}
-
-int main() {
-  int n;
-  cin >> n;
-  vector<P> points(n);
-  rep(i, n) cin >> points[i].first >> points[i].second;
-  sort(points.begin(), points.end(), cmp);
-  for(auto [x, y] : points) { cout << x << ' ' << y << '\n'; }
 }

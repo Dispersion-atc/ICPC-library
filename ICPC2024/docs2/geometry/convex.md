@@ -11,3 +11,4 @@ documentation_of: //src/geometry/convex.cpp
 ## verify
 - https://judge.u-aizu.ac.jp/onlinejudge/review.jsp?rid=9817985#1 
 - https://judge.yosupo.jp/submission/254692 (2024/12/06 Static Convex Hull)
+- https://judge.u-aizu.ac.jp/onlinejudge/review.jsp?rid=10004879 (2024-12-15 disp)
