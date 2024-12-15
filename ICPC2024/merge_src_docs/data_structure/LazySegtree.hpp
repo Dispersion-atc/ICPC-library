@@ -1,13 +1,9 @@
 /*
-基本的には acl と同じ. 二分探索だけ異なる.
-
+基本的には acl と同じ. 二分探索だけ異なる. 
 (二分探索のやり方)
-```
 auto check = [&](int val) -> bool { return val < v; };
-int ans = seg.max_right(l, check) ;
-```
+int ans = seg.max_right(l, check);
 */
-
 // template <class S, auto op, auto e, class F, auto mp, auto cmpo, auto id>
 template<class S, S (*op)(S, S), S (*e)(), class F, S (*mp)(F, S),
          F (*cmpo)(F, F), F (*id)()>

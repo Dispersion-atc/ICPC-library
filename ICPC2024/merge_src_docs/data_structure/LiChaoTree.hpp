@@ -4,7 +4,6 @@
 - `LCT.add_segment(l, r, a, b)` : 線分 $ax+b\ (l \leq x \lt r)$ を追加．計算量 $O(\log^2 N)$
 - `LCT.query(x)`: 最小値を取得．計算量 $O(\log N)$
 */
-
 struct Line {
   ll a, b;
   Line(ll a, ll b) : a(a), b(b){};

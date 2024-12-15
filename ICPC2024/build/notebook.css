@@ -9,7 +9,7 @@ code {
 @media print {
     body {
         column-count: 3;
-        /* column-fill: auto;  /* 段の内容を前から詰める */
+        column-fill: auto;  /* 段の内容を前から詰める */
     }
 
     @page {

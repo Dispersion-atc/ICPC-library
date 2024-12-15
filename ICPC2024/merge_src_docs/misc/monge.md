@@ -1,4 +1,4 @@
-## 使い方
+### 使い方
 - `pair<ll, T> golden_section_search(const function<T(ll)> &f, ll min, ll max)` : `[min, max]` （閉区間）で関数 `f` を黄金探索して最小値（or 最大値）を求める．三分探索より定数倍が割と良い．
   - 整数で三分探索する際は，`L` は `min - 1` 以下，`R` は `max + 1` 以上にする．
 - `vector<T> monge_shortest_path(int N, const function<T(int, int)> &f)` : 辺コストが monge である DAG の 0 - i 最短路を求める．`from -> to` の辺コストを `f(from, to)` として取得できるようにしておく．

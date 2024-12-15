@@ -8,7 +8,7 @@ const section_order = [
     // "template", "data-structure", "math", "FPS", 
     // "graph", "flow", "geometry", "string", "misc"
     "template", "data_structure", "graph", "tree", "string", 
-    "convolution", "math", "geometry", "misc", "docs"
+    "convolution", "math", "geometry", "misc"
 ];   // src/* のフォルダを読み出す順序
 
 
@@ -34,7 +34,7 @@ function addCode(folder, filename) {
     <li><a href="#${filename}">${filename}</a></li>`;
     codeContent += `
     <div class="filename">
-        <h2 id="${filename}">${filename}</h2>`;
+        <h3 id="${filename}">${filename}</h3>`; // h2 -> h3 に変更
 
     // C++ ならハッシュ値を計算
     if (filename.endsWith(".cpp") || filename.endsWith(".hpp")) {
@@ -84,8 +84,8 @@ for (const section of section_order) {
     <li><a class="section" href="#${section}">${section}</a></li>
     <ol>`;
         codeContent += `
-    <h2 class="section" id="${section}">${section}</h2>
-`;
+    <h3 class="section" id="${section}">${section}</h3>
+`; // h2 -> h3 に変更
 
     const folder = base_folder + section;
     for (const file of fs.readdirSync(folder)) {

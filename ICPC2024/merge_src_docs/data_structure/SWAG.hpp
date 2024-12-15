@@ -6,7 +6,6 @@
 - `SWAG<S, op, e> swag;` で宣言する．`op` や `e` は acl-segtree と同じような関数
 - $A$ の要素数が $0$ のときに pop すると壊れる
 */
-
 template<class T, T (*op)(T, T), T (*e)()>
 struct SWAG {
   vector<T> a0, a1, r0, r1;

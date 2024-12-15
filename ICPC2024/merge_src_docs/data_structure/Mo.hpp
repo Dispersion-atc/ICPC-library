@@ -1,5 +1,5 @@
 /*
-- `N`, `Q`, `L`, `R`, `ans`, その他走査中に必要な情報はグローバルに持つ
+- `N`, `Q`, `L`, `R`, `ans`, その他走査中に必要な情報はグローバルに
 - `AddL`, `AddR`, `RemoveL`, `RemoveR`, `restore` をそれぞれ定義
 - `run_Mo` で実行
 - ライブラリの実装例は `Range Set Query`
@@ -53,11 +53,8 @@ void run_Mo() {
 
 int main() {
   cin >> N >> Q;
-  int idx = 0;
-
   A.resize(N);
   cnt.resize(N);
-
   for(int i = 0; i < N; i++) {
     cin >> A[i];
     A[i]--;

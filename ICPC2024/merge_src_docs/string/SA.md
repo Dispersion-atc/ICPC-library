@@ -1,4 +1,4 @@
-## 使い方
+### 使い方
 - `vector<int> SA(string s)`, `vector<int> SA(vector<int> s)` : $O(N\log N)$．bucket sort に直すことで速くできる
 - `vector<int> fast_SA(string s)` : $O(N)$ 
 - `vector<int> sa_is(vector<int>s, int upper)` : $O(N+\mathrm{upper})$．$0\leq s[i]\leq \mathrm{upper}$ を満たす必要がある．

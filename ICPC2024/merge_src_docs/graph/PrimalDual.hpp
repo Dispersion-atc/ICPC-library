@@ -1,8 +1,7 @@
 /*
 - `pair<ct, ft> min_cost_flow(ll s, ll t, ft limit)` : $s-t$ 間に流量 $limit$ 以下のフローを流せるだけ流すとき, 最大流量とコストの最小値を返す. 
-- ACL の slope 的なことをやりたかったら, 流量 1 のフローを毎回流せばいい. 
+- ACL の slope をやりたい場合, 流量 1 のフローを毎回流せばいい. 
 */
-
 template<class ft = ll, class ct = ll>
 struct PrimalDual {
   const ct INF = 1e18;

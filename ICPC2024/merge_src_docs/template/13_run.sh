@@ -7,9 +7,7 @@ if [ $? -ne 0 ]; then
 fi
 
 echo "Compile End"
-
 cnt=0
-
 while true;do
   pypy3 gen.py > test.txt
   cnt=$((cnt+1))

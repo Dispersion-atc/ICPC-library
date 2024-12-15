@@ -5,7 +5,6 @@
 - `void add_flow(ll s, ll t, ft f)` : 頂点 $s$ から $t$ に向かう流量 $f$ のフローを流すと仮定する. 
 - `pair<ll, ct> calc_min_cost()` : 最小費用循環流を求める. 返り値の first が 0 であれば実行不可能, 1 であれば実行可能を表す. 
 */
-
 // depend on "PrimalDual.hpp"
 template<class ft = ll, class ct = ll, template<class, class> class MCF = PrimalDual>
 struct Bflow {

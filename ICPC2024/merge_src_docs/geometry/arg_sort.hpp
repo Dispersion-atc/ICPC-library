@@ -3,7 +3,6 @@ y = 0, x < 0 をベースとした偏角ソート, (0, 2π] で考える
 arg(a) < arg(b)  <==>  cmp(a, b) == true
 sort の比較関数にそのまま代入すればいい
 */
-
 using P = pair<ll, ll>;
 bool cmp(P &a, P &b) {
   auto [ax, ay] = a;

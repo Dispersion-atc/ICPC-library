@@ -5,7 +5,6 @@
 - `lca.jump(u, v, i)` : 頂点 $u$ から $v$ のパス上の頂点列を $V_0, \ldots, V_k$
 としたとき， $V_i$ を返す． $i > k$ なら $-1$
 */
-
 struct LCA {
   int n, log;
   vvi G, table;

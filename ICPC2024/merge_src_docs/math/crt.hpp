@@ -4,7 +4,6 @@
 - `pair<ll, ll> crt(vll &r, vll &m)` : `x = r[i] (mod m[i])` を解く．
 解が存在しないなら `{-1, -1}`, 存在するなら `{x, lcm(m[1], m[2], ...)}` を返す．
 */
-
 ll extgcd(ll a, ll b, ll &x, ll &y) {
   // assert(a >= 0 && b >= 0);
   if(!b) return x = 1, y = 0, a;

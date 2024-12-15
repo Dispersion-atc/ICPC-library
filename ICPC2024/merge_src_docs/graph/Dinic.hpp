@@ -1,7 +1,6 @@
 /* 
 - `vector<bool> min_cut(ll s)` : 頂点 $s$ から各頂点へ到達可能かを表す vector を返す. `flow(s, t)` の後に呼び出すことで $s-t$ カットが求まる. 
 */
-
 template<class ft = ll>
 struct Dinic {
   ll n, m;

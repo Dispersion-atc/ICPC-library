@@ -1,4 +1,4 @@
-## 使い方
+### 使い方
 - $n$ 個の bool 値 $x_0,x_1,\dots,x_{n-1}$ が，与えられた「$x_i=f$ または $x_j=g$ を満たさなければならない」という形式の条件をすべて満たすことができるか？
 - `two_sat ts(int n)` ：初期化
 - `ts.add_clause(int i, int f, int j, int g)` ：条件式を追加

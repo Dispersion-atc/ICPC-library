@@ -2,7 +2,6 @@
 - `AuxiliaryTree T(n, edge, 0);` で初期化
 - 頂点列 `vector<int> vs` に対して `int r = T.query(vs);` で補助的な木の根が返る．`vector<int> T.G[v]` にその補助的な木に含まれる頂点の子が格納されている．
 */
-
 struct AuxiliaryTree {
   int n, dum;
   vi L, R, last;  // L, R: eular tour 上で頂点 v が登場する最初/最後の位置

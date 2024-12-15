@@ -14,7 +14,6 @@ double stop_watch(struct timespec start_time) {
 
 時間取得
 stop_watch(start_time);
-
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 */
 

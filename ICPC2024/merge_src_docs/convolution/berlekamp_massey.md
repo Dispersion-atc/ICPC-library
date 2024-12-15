@@ -1,4 +1,4 @@
-## 使い方
+### 使い方
 - 数列 $A$ に対して，$A_i=\displaystyle \sum_{j=1}^d C_jA_{i-j} (|C|\leq i\leq N)$ を満たす長さが最小の $C$ を返す．
 - BMBM 法
 ```c++

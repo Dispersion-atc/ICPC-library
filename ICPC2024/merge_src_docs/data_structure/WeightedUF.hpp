@@ -5,7 +5,6 @@
 - `diff(u, v)` : $A[v] - A[u]$ を返す．過去の情報から定まらない場合 assert
 が起きる
 */
-
 template<class S>
 struct WeightedUF {
   vi par;

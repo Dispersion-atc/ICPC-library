@@ -4,10 +4,8 @@ insert(int idx, int s, int t) : 時刻 idx に辺 s-t を追加する
 erase(int idx, int s, int t) : 時刻 idx に辺 s-t を削除する
 build() : 追加・削除クエリを与えたのちに呼び出す
 run(function<void(int)> f) : 
-  build() 後に呼び出すことで, 各時刻 t = [0, Q) について f(t) が呼び出される
-  O(Q log(Q) log(N)) time
+  build() 後に呼び出すことで, 各時刻 t = [0, Q) について f(t) が呼び出される. O(Q log(Q) log(N)) time. 
 */
-
 #include "../data_structure/RollbackUnionFind.hpp"
 struct OffDyCon {
   using edge = pair<int, int>;

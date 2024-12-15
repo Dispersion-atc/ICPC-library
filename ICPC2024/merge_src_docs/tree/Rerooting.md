@@ -1,4 +1,4 @@
-## 使い方
+### 使い方
 可換モノイドを `S` とする．以下のコードで実行する木 dp に対して，`dfs(0, -1), dfs(1, -1), ..., dfs(N - 1, -1)` をまとめて `O(n)` で取得できる．
 ```c++
 S dfs(int v, int p){
@@ -16,7 +16,8 @@ Tree Path Composite Sum の例：
 using S = pair<mint, int>;
 vector<S> dp1, dp2, ans;
 S e() { return {0, 0}; }
-S f(S res, int i) { return {res.first * b[i] + res.second * c[i], res.second}; }
+S f(S res, int i) { return {res.first * b[i] + 
+  res.second * c[i], res.second}; }
 S g(S res, int v) { return {res.first + a[v], res.second + 1}; }
 S merge(S a, S b) { return {a.first + b.first, a.second + b.second}; }
 ```

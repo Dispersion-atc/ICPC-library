@@ -47,7 +47,7 @@ h1#title {
     color: #ffffff;
 }
 
-h2.section {
+h3.section {
     margin-left: -0.5mm;
     margin-right: -0.5mm;
     padding-left: 1.5mm;
@@ -176,11 +176,11 @@ p {
 }
 
 /* デバッグ用 */
-
+/* 
 .content-md, .content {
   border: 1px solid red;
-}
-body {
+} */
+/* body {
   background-color: #f0f0f0;
-} 
+}  */
 

@@ -3,7 +3,6 @@
 - `lcm convolution` : gcd convolution の lcm ver.
 - あらかじめ `vector<ll> primes` に $N$ 以下の素数を昇順に列挙しておく．
 */
-
 vll seive, primes;
 void gen_primes(int n) {
   seive.assign(n + 1, -1);
