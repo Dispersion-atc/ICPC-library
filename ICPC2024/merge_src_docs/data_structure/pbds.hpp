@@ -14,7 +14,7 @@ using ull = unsigned long long;
 ull H[6] = {314159, 2653589, 3238462, 643383, 27950, 28841971};
 
 struct CustomHash {
-  ull operator() (const ull &x) const {
+  ull operator()(const ull &x) const {
     ull y = 0;
     rep(i, 6) y ^= (x >> (10 * i)) * H[i];
     return y;

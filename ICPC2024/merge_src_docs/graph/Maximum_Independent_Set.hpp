@@ -1,4 +1,5 @@
-// `vi ans = maximum_independent_set(n, edges);` で最大独立集合を取得する．計算量 $3^{N/3}$ らしい．
+// `vi ans = maximum_independent_set(n, edges);`
+// で最大独立集合を取得する．計算量 $3^{N/3}$ らしい．
 using ull = unsigned ll;
 
 vi maximum_independent_set(int n, vector<pair<int, int>> &edges) {

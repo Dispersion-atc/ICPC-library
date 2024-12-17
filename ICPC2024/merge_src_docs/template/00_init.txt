@@ -7,6 +7,10 @@
 │   └── (gen.py)          \
 ├── library/              \
 │   └── template.hpp      \
+├── sample/               \
+│   └── (A)/              \
+│       ├── (sample1.in)  \
+│       └── (sample1.ans) \
 ├── [a-z].cpp             \
 └── alias.sh               
 
@@ -17,4 +21,5 @@
 
 - user ディレクトリ直下に alias.sh を作成し, `source alias.sh` で読み込む
 - library 内に template.hpp を作成し写経する
+- (時間があれば) check.sh を写経する
 - (時間があれば) run.sh を写経する

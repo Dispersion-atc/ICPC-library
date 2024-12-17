@@ -273,8 +273,8 @@ vector<Point> tangentToCircle(Point p, Circle C) {
 
 Real intersection_area(Circle c1, Circle c2) {
   Real d = abs(c1.c - c2.c);
-  if (d > c1.r + c2.r - eps) return 0;
-  if (abs(c1.r - c2.r) >= d - eps) return pow(min(c1.r, c2.r), 2) * M_PI;
+  if(d > c1.r + c2.r - eps) return 0;
+  if(abs(c1.r - c2.r) >= d - eps) return pow(min(c1.r, c2.r), 2) * M_PI;
   Real rd = c1.r * c1.r - c2.r * c2.r;
   long double cos1 = (d * d + rd) / (2 * d * c1.r);
   long double cos2 = (d * d - rd) / (2 * d * c2.r);
@@ -291,21 +291,19 @@ Circle c2(Point a, Point b) {
 
 // 最小包含円
 Circle smallest_enclosing_disc(vector<Point> p) {
-  if (p.size() == 1) {
-    return {p[0], 0};
-  }
+  if(p.size() == 1) { return {p[0], 0}; }
   mt19937 rng(2024);
   int sz = p.size();
   shuffle(p.begin(), p.end(), rng);
   Circle c = c2(p[0], p[1]);
   rep2(i, 2, sz) {
-    if (!in_circle(c, p[i])) {
+    if(!in_circle(c, p[i])) {
       c = c2(p[0], p[i]);
       rep2(j, 1, i) {
-        if (!in_circle(c, p[j])) {
+        if(!in_circle(c, p[j])) {
           c = c2(p[i], p[j]);
           rep(k, j) {
-            if (!in_circle(c, p[k])) {
+            if(!in_circle(c, p[k])) {
               c = CircumscribedCircle(p[i], p[j], p[k]);
             }
           }

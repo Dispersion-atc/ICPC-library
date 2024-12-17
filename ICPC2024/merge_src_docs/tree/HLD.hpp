@@ -3,7 +3,7 @@ struct HLD {
   vvi g;
   vi sz, head, vid, rev, par;
 
-  HLD(vvi g) : n(g.size()), g(g), sz(n), head(n), vid(n), rev(n), par(n){
+  HLD(vvi g) : n(g.size()), g(g), sz(n), head(n), vid(n), rev(n), par(n) {
     dfs_sz(0, -1);
     int t = 0;
     dfs_hld(0, -1, t);
