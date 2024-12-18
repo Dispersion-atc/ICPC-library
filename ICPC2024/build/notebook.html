@@ -117,6 +117,7 @@
     <li><a href="#binary_gcd.hpp">binary_gcd.hpp</a></li>
     <li><a href="#binom.hpp">binom.hpp</a></li>
     <li><a href="#crt.hpp">crt.hpp</a></li>
+    <li><a href="#discrete_logarithm.hpp">discrete_logarithm.hpp</a></li>
     <li><a href="#fast_prime.hpp">fast_prime.hpp</a></li>
     <li><a href="#floor_sum.hpp">floor_sum.hpp</a></li>
     <li><a href="#lagrange_interpolation.hpp">lagrange_interpolation.hpp</a></li>
@@ -3961,8 +3962,71 @@ pair<span class="token operator">&lt;</span>ll<span class="token punctuation">,<
 </div>
 
     <div class="filename">
+        <h3 id="discrete_logarithm.hpp">discrete_logarithm.hpp</h3>
+        md5: f6f057
+
+    </div>
+    <div class="content content-hpp">
+    <pre><code>ll <span class="token function">mod_log</span><span class="token punctuation">(</span>ll a<span class="token punctuation">,</span> ll b<span class="token punctuation">,</span> ll m<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token comment">// a^k ≡ b (mod m) を満たす最小の k を求める．存在しなければ -1</span>
+  a <span class="token operator">%=</span> m<span class="token punctuation">;</span>
+  b <span class="token operator">%=</span> m<span class="token punctuation">;</span>
+  ll f<span class="token punctuation">,</span> g<span class="token punctuation">,</span> r <span class="token operator">=</span> <span class="token number">1</span> <span class="token operator">%</span> m<span class="token punctuation">;</span>
+  <span class="token keyword">if</span><span class="token punctuation">(</span><span class="token operator">!</span><span class="token function">is_prime</span><span class="token punctuation">(</span>m<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">for</span><span class="token punctuation">(</span>f <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> <span class="token punctuation">(</span>g <span class="token operator">=</span> <span class="token function">__gcd</span><span class="token punctuation">(</span>a<span class="token punctuation">,</span> m<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token operator">></span> <span class="token number">1</span><span class="token punctuation">;</span> <span class="token operator">++</span>f<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+      <span class="token keyword">if</span><span class="token punctuation">(</span>b <span class="token operator">%</span> g<span class="token punctuation">)</span> <span class="token keyword">return</span> <span class="token punctuation">(</span>r <span class="token operator">==</span> b<span class="token punctuation">)</span> <span class="token operator">?</span> f <span class="token operator">:</span> <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">;</span>
+      b <span class="token operator">/=</span> g<span class="token punctuation">;</span>
+      m <span class="token operator">/=</span> g<span class="token punctuation">;</span>
+      <span class="token punctuation">(</span>r <span class="token operator">*=</span> <span class="token punctuation">(</span>a <span class="token operator">/</span> g<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token operator">%=</span> m<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token keyword">if</span><span class="token punctuation">(</span>m <span class="token operator">==</span> <span class="token number">1</span><span class="token punctuation">)</span> <span class="token keyword">return</span> f<span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+  ll inv <span class="token operator">=</span> <span class="token function">inv_mod</span><span class="token punctuation">(</span>r<span class="token punctuation">,</span> m<span class="token punctuation">)</span><span class="token punctuation">,</span> k <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">,</span> ak <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span>
+  b <span class="token operator">=</span> b <span class="token operator">*</span> inv <span class="token operator">%</span> m<span class="token punctuation">;</span>
+  unordered_map<span class="token operator">&lt;</span>ll<span class="token punctuation">,</span> ll<span class="token operator">></span> baby<span class="token punctuation">;</span>
+  <span class="token keyword">for</span><span class="token punctuation">(</span><span class="token punctuation">;</span> k <span class="token operator">*</span> k <span class="token operator">&lt;</span> m<span class="token punctuation">;</span> <span class="token operator">++</span>k<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">if</span><span class="token punctuation">(</span>baby<span class="token punctuation">.</span><span class="token function">find</span><span class="token punctuation">(</span>ak<span class="token punctuation">)</span> <span class="token operator">==</span> baby<span class="token punctuation">.</span><span class="token function">end</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span> baby<span class="token punctuation">[</span>ak<span class="token punctuation">]</span> <span class="token operator">=</span> k<span class="token punctuation">;</span>
+    ak <span class="token operator">=</span> ak <span class="token operator">*</span> a <span class="token operator">%</span> m<span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+  ll iak <span class="token operator">=</span> <span class="token function">inv_mod</span><span class="token punctuation">(</span>ak<span class="token punctuation">,</span> m<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token function">rep</span><span class="token punctuation">(</span>i<span class="token punctuation">,</span> k<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">if</span><span class="token punctuation">(</span>baby<span class="token punctuation">.</span><span class="token function">find</span><span class="token punctuation">(</span>b<span class="token punctuation">)</span> <span class="token operator">!=</span> baby<span class="token punctuation">.</span><span class="token function">end</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token keyword">return</span> f <span class="token operator">+</span> i <span class="token operator">*</span> k <span class="token operator">+</span> baby<span class="token punctuation">[</span>b<span class="token punctuation">]</span><span class="token punctuation">;</span>
+    b <span class="token operator">=</span> b <span class="token operator">*</span> iak <span class="token operator">%</span> m<span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+  <span class="token keyword">return</span> <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+ll <span class="token function">mod_log_prime</span><span class="token punctuation">(</span>ll a<span class="token punctuation">,</span> ll b<span class="token punctuation">,</span> ll m<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token comment">// m が素数の場合．実装が楽</span>
+  a <span class="token operator">%=</span> m<span class="token punctuation">;</span>
+  b <span class="token operator">%=</span> m<span class="token punctuation">;</span>
+  <span class="token keyword">if</span><span class="token punctuation">(</span>b <span class="token operator">==</span> <span class="token number">1</span><span class="token punctuation">)</span> <span class="token keyword">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
+  <span class="token keyword">if</span><span class="token punctuation">(</span>a <span class="token operator">==</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">if</span><span class="token punctuation">(</span>b <span class="token operator">==</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token keyword">return</span> <span class="token number">1</span><span class="token punctuation">;</span>
+    <span class="token keyword">return</span> <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+  <span class="token keyword">int</span> sq <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span>
+  <span class="token keyword">while</span><span class="token punctuation">(</span>sq <span class="token operator">*</span> sq <span class="token operator">&lt;=</span> m<span class="token punctuation">)</span> sq<span class="token operator">++</span><span class="token punctuation">;</span>
+  unordered_map<span class="token operator">&lt;</span>ll<span class="token punctuation">,</span> ll<span class="token operator">></span> baby<span class="token punctuation">;</span>
+  ll c <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span>
+  baby<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+  <span class="token function">rep</span><span class="token punctuation">(</span>i<span class="token punctuation">,</span> sq<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    c <span class="token operator">=</span> c <span class="token operator">*</span> a <span class="token operator">%</span> m<span class="token punctuation">;</span>
+    <span class="token keyword">if</span><span class="token punctuation">(</span>c <span class="token operator">==</span> b<span class="token punctuation">)</span> <span class="token keyword">return</span> i <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">;</span>
+    <span class="token keyword">if</span><span class="token punctuation">(</span>baby<span class="token punctuation">.</span><span class="token function">find</span><span class="token punctuation">(</span>c<span class="token punctuation">)</span> <span class="token operator">==</span> baby<span class="token punctuation">.</span><span class="token function">end</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span> baby<span class="token punctuation">[</span>c<span class="token punctuation">]</span> <span class="token operator">=</span> i <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+  ll r <span class="token operator">=</span> <span class="token function">modpow</span><span class="token punctuation">(</span>c<span class="token punctuation">,</span> m <span class="token operator">-</span> <span class="token number">2</span><span class="token punctuation">,</span> m<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token function">rep2</span><span class="token punctuation">(</span>i<span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">,</span> sq <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    b <span class="token operator">=</span> b <span class="token operator">*</span> r <span class="token operator">%</span> m<span class="token punctuation">;</span>
+    <span class="token keyword">if</span><span class="token punctuation">(</span>baby<span class="token punctuation">.</span><span class="token function">find</span><span class="token punctuation">(</span>b<span class="token punctuation">)</span> <span class="token operator">!=</span> baby<span class="token punctuation">.</span><span class="token function">end</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token keyword">return</span> baby<span class="token punctuation">[</span>b<span class="token punctuation">]</span> <span class="token operator">+</span> i <span class="token operator">*</span> sq<span class="token punctuation">;</span> <span class="token punctuation">}</span>
+  <span class="token punctuation">}</span>
+  <span class="token keyword">return</span> <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+</div>
+
+    <div class="filename">
         <h3 id="fast_prime.hpp">fast_prime.hpp</h3>
-        md5: a5f1ce
+        md5: 462f02
 
     </div>
     <div class="content content-hpp">
@@ -4036,6 +4100,23 @@ vll <span class="token function">factor</span><span class="token punctuation">(<
   vll l <span class="token operator">=</span> <span class="token function">factor</span><span class="token punctuation">(</span>x<span class="token punctuation">)</span><span class="token punctuation">;</span>
   <span class="token keyword">for</span><span class="token punctuation">(</span><span class="token keyword">auto</span> p <span class="token operator">:</span> <span class="token function">factor</span><span class="token punctuation">(</span>n <span class="token operator">/</span> x<span class="token punctuation">)</span><span class="token punctuation">)</span> l<span class="token punctuation">.</span><span class="token function">push_back</span><span class="token punctuation">(</span>p<span class="token punctuation">)</span><span class="token punctuation">;</span>
   <span class="token keyword">return</span> l<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+ll <span class="token function">primitive_root</span><span class="token punctuation">(</span>ll p<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  vll v <span class="token operator">=</span> <span class="token function">factor</span><span class="token punctuation">(</span>p <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token function">sort</span><span class="token punctuation">(</span><span class="token function">all</span><span class="token punctuation">(</span>v<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span> v<span class="token punctuation">.</span><span class="token function">erase</span><span class="token punctuation">(</span><span class="token function">unique</span><span class="token punctuation">(</span><span class="token function">all</span><span class="token punctuation">(</span>v<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token function">end</span><span class="token punctuation">(</span>v<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">while</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    ll g <span class="token operator">=</span> <span class="token function">randint</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span> p <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">bool</span> ok <span class="token operator">=</span> <span class="token boolean">true</span><span class="token punctuation">;</span>
+    <span class="token keyword">for</span><span class="token punctuation">(</span><span class="token keyword">auto</span> d <span class="token operator">:</span> v<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+      ll f <span class="token operator">=</span> <span class="token punctuation">(</span>p <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">)</span> <span class="token operator">/</span> d<span class="token punctuation">;</span>
+      <span class="token keyword">if</span><span class="token punctuation">(</span><span class="token generic-function"><span class="token function">pow_mod</span><span class="token generic class-name"><span class="token operator">&lt;</span>i128<span class="token operator">></span></span></span><span class="token punctuation">(</span>g<span class="token punctuation">,</span> f<span class="token punctuation">,</span> p<span class="token punctuation">)</span> <span class="token operator">==</span> <span class="token number">1</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        ok <span class="token operator">=</span> <span class="token boolean">false</span><span class="token punctuation">;</span>
+        <span class="token keyword">break</span><span class="token punctuation">;</span>
+      <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span>
+    <span class="token keyword">if</span><span class="token punctuation">(</span>ok<span class="token punctuation">)</span> <span class="token keyword">return</span> g<span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
 <span class="token punctuation">}</span></code></pre>
 </div>
 

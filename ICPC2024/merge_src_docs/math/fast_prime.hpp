@@ -73,16 +73,16 @@ vll factor(ll n) {
 ll primitive_root(ll p) {
   vll v = factor(p - 1);
   sort(all(v)), v.erase(unique(all(v)), end(v));
-  while (1) {
+  while(1) {
     ll g = randint(1, p - 1);
     bool ok = true;
-    for (auto d : v) {
+    for(auto d : v) {
       ll f = (p - 1) / d;
-      if (pow_mod<i128>(g, f, p) == 1) {
+      if(pow_mod<i128>(g, f, p) == 1) {
         ok = false;
         break;
       }
     }
-    if (ok) return g;
+    if(ok) return g;
   }
 }
