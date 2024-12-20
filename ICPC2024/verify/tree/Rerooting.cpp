@@ -1,13 +1,15 @@
 #include "../../merge_src_docs/template/24_template.hpp"
 
+using S = ll;
+
 int n;
 vector<vector<pair<int, int>>> edge;
 
 vector<S> dp1, dp2, ans;
-S e() {}
-S f(S res, int i) {}
-S g(S res, int v) {}
-S merge(S a, S b) {}
+S e() {return 0LL;}
+S f(S res, int i) {return res + 1;}
+S g(S res, int v) {return res;}
+S merge(S a, S b) {return max(a, b);}
 
 void dfs1(int v, int p) {
   for(auto [u, id] : edge[v]) {
@@ -43,7 +45,26 @@ void dfs2(int v, int p) {
 
 // https://onlinejudge.u-aizu.ac.jp/services/ice/?problemId=1595
 void solve1() {
+  ll N; cin >> N;
+  dp1.assign(N, e());
+  dp2.assign(N, e());
+  ans.resize(N);
+  edge.assign(N, vector<pair<int, int>>());
+  ll edge_id = 0;
+  rep(i, N-1) {
+    ll u, v; cin >> u >> v;
+    u--, v--;
+    edge[u].push_back({v, edge_id++});
+    edge[v].push_back({u, edge_id++});
+  }
   
+  dfs1(0, -1);
+  dfs2(0, -1);
+  
+  rep(i, N) {
+    ll res = 2 * (N-1) - ans[i];
+    cout << res << '\n';
+  }
   
   return;
 }

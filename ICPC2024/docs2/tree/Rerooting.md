@@ -36,3 +36,4 @@ S merge(S a, S b) { return {a.first + b.first, a.second + b.second}; }
 - https://judge.yosupo.jp/submission/244782 (Tree Path Composite Sum)
 - https://atcoder.jp/contests/dp/submissions/59117651 (EDPC - Subtree)
 - https://atcoder.jp/contests/abc220/submissions/59117659 (Distance Sums 2)
+- https://judge.u-aizu.ac.jp/onlinejudge/review.jsp?rid=10036986 (20224-12-21 disp, AUPC2016 day2-I)
