@@ -21,11 +21,13 @@ BraceWrapping:
   BeforeElse: true
   BeforeLambdaBody: false
   BeforeWhile: false
-BreakBeforeBinaryOperators: NonAssignment
+BreakBeforeBinaryOperators : NonAssignment # 二項演算子は演算子前に改行
+BreakBeforeTernaryOperators: false # 三項演算子は演算子後に改行
 # BreakTemplateDeclarationsStyle: Yes
 AlwaysBreakTemplateDeclarations: true
 IndentWidth: 2
 IndentWrappedFunctionNames: true
+LambdaBodyIndentation : Signature
 SpaceAfterTemplateKeyword: false
 SpaceBeforeParens: Never
 SortIncludes: Never

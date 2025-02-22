@@ -2,15 +2,21 @@
 - `Point p(x, y)` で座標/ベクトルを宣言できる
 - `cout << fixed << setprecision(10);` で小数出力の桁数を指定できる
 */
-using Real = double;
+using Real = long double;
 using Point = complex<Real>;
 using Poly = vector<Point>;
-Real eps = 1e-6;
+Real eps = 1e-9;
 
-int Round(Real x) { return static_cast<int>(round(x)); }
-
+// 符号関数
+int sgn(Real a) {
+  if(abs(a) < eps) return 0;
+  return a > 0 ? 1 : -1;
+}
 // 同じか判定
 bool equal(Point a, Point b) { return abs(a - b) < eps; }
+
+// 整数への丸め
+int Round(Real x) { return static_cast<int>(round(x)); }
 
 struct Line {
   // 点 a, b を通る直線
@@ -20,8 +26,7 @@ struct Line {
   Line(Real A, Real B, Real C) {
     // 直線の方程式 Ax + By = C;
     if(equal(A, 0)) a = Point(0, C / B), b = Point(1, C / B);
-    else if(equal(B, 0)) a = Point(C / A, 0), b = Point(C / A, 1);
-    else a = Point(0, C / B), b = Point(C / A, 0);
+    else a = Point(C / A, 0), b = Point((C - B) / A, 1);
   }
 };
 
@@ -249,26 +254,26 @@ vector<Point> CrossPointCircleLine(Circle C, Line L) {
 }
 
 // 2 円の交点
-vector<Point> CrossPointCircles(Circle C1, Circle C2) {
-  int t = IsIntersectCircle(C1, C2);
-  Real d = abs(C1.c - C2.c);
+vector<Point> CrossPointCircles(Circle c1, Circle c2) {
+  int t = IsIntersectCircle(c1, c2);
+  Real d = abs(c1.c - c2.c);
   if(t == 4 || t == 0) return {};
-  if(t == 3) return {C1.c + (C2.c - C1.c) * (C1.r / (C1.r + C2.r))};
+  if(t == 3) return {c1.c + (c2.c - c1.c) * (c1.r / (c1.r + c2.r))};
   if(t == 1) {
-    if(C2.r < C1.r - eps) return {C1.c + (C2.c - C1.c) * (C1.r / d)};
-    else return {C2.c + (C1.c - C2.c) * (C2.r / d)};
+    if(c2.r < c1.r - eps) return {c1.c + (c2.c - c1.c) * (c1.r / d)};
+    else return {c2.c + (c1.c - c2.c) * (c2.r / d)};
   }
-  Real rc1 = (C1.r * C1.r + d * d - C2.r * C2.r) / (2 * d);
-  Real rs1 = sqrt(C1.r * C1.r - rc1 * rc1);
-  if(C1.r - abs(rc1) < eps) rs1 = 0;
-  Point e12 = unitVector(C2.c - C1.c);
-  return {C1.c + rc1 * e12 + rs1 * e12 * Point(0, 1),
-          C1.c + rc1 * e12 + rs1 * e12 * Point(0, -1)};
+  Real rc1 = (c1.r * c1.r + d * d - c2.r * c2.r) / (2 * d);
+  Real rs1 = sqrt(c1.r * c1.r - rc1 * rc1);
+  if(c1.r - abs(rc1) < eps) rs1 = 0;
+  Point e12 = unitVector(c2.c - c1.c);
+  return {c1.c + rc1 * e12 + rs1 * e12 * Point(0, 1),
+          c1.c + rc1 * e12 + rs1 * e12 * Point(0, -1)};
 }
 
 // 点 p を通る円 c の接線
-vector<Point> tangentToCircle(Point p, Circle C) {
-  return CrossPointCircles(C, Circle(p, sqrt(norm(C.c - p) - C.r * C.r)));
+vector<Point> tangentToCircle(Point p, Circle c) {
+  return CrossPointCircles(c, Circle(p, sqrt(norm(c.c - p) - c.r * c.r)));
 }
 
 Real intersection_area(Circle c1, Circle c2) {

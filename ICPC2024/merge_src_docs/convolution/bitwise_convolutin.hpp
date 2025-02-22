@@ -4,7 +4,7 @@ b[j]$ として列 $c$ を求める．$op$ は `bitwise xor/or/and`
 */
 constexpr ll mod = 998244353;
 
-ll powll(ll x, ll k) {
+ll modpow(ll x, ll k) {
   ll res = 1;
   while(k) {
     if(k & 1) res = res * x % mod;
@@ -32,7 +32,7 @@ vll xor_convolution(vll a, vll b) {
   hadamard(b);
   rep(i, n) a[i] = (a[i] * b[i]) % mod;
   hadamard(a);
-  ll inv = powll(n, mod - 2);
+  ll inv = modpow(n, mod - 2);
   rep(i, n) a[i] = (a[i] * inv) % mod;
   return a;
 }

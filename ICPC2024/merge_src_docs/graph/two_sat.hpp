@@ -1,3 +1,5 @@
+#include <../graph/SCC.hpp>
+
 struct two_sat {
   int n;
   vector<pair<int, int>> edge;

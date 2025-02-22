@@ -13,9 +13,9 @@ struct FordFulkerson {
   FordFulkerson(ll n) : n(n), g(n), used(n, false) {}
 
   void add_edge(ll from, ll to, ft cap) {
-    ll to_id = g[to].size(), from_id = g[from].size();
-    g[from].push_back(edge{to, to_id, cap});
-    g[to].push_back(edge{from, from_id, 0});
+    ll tid = g[to].size(), fid = g[from].size();
+    g[from].push_back(edge{to, tid, cap});
+    g[to].push_back(edge{from, fid, 0});
   }
 
   ft flow(ll s, ll t, ft limit = 1e18) {

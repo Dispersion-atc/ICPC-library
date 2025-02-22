@@ -4,9 +4,9 @@
 auto check = [&](int val) -> bool { return val < v; };
 int ans = seg.max_right(l, check);
 */
-// template <class S, auto op, auto e, class F, auto mp, auto cmpo, auto id>
+// template <class S, auto op, auto e, class F, auto mp, auto cmp, auto id>
 template<class S, S (*op)(S, S), S (*e)(), class F, S (*mp)(F, S),
-         F (*cmpo)(F, F), F (*id)()>
+         F (*cmp)(F, F), F (*id)()>
 struct lazysegtree {
   int N, sz, log;
   vector<S> d;
@@ -27,7 +27,7 @@ struct lazysegtree {
   void update(int k) { d[k] = op(d[2 * k], d[2 * k + 1]); }
   void all_apply(int k, F f) {
     d[k] = mp(f, d[k]);
-    if(k < sz) lz[k] = cmpo(f, lz[k]);
+    if(k < sz) lz[k] = cmp(f, lz[k]);
   }
   void push(int k) {
     all_apply(2 * k, lz[k]);
@@ -42,8 +42,7 @@ struct lazysegtree {
 
   S prod(int l, int r) {
     if(l == r) return e();
-    l += sz;
-    r += sz;
+    l += sz, r += sz;
     for(int i = log; i > 0; i--) {
       if(shift(l, i)) push(l >> i);
       if(shift(r, i)) push((r - 1) >> i);
@@ -59,8 +58,7 @@ struct lazysegtree {
 
   void apply(int l, int r, F f) {
     if(l == r) return;
-    l += sz;
-    r += sz;
+    l += sz, r += sz;
     for(int i = log; i > 0; i--) {
       if(shift(l, i)) push(l >> i);
       if(shift(r, i)) push((r - 1) >> i);
@@ -69,8 +67,7 @@ struct lazysegtree {
     while(l < r) {
       if(l & 1) all_apply(l++, f);
       if(r & 1) all_apply(--r, f);
-      l >>= 1;
-      r >>= 1;
+      l >>= 1, r >>= 1;
     }
     l = ml, r = mr;
     rep2(i, 1, log + 1) {
