@@ -6,6 +6,7 @@
 │   ├── (sol.cpp)         
 │   └── (gen.py)          
 ├── library/              
+│   ├── hash.sh           
 │   └── template.hpp      
 ├── sample/               
 │   └── (A)/              
@@ -19,7 +20,8 @@
 - コマンドで `cd ~` と打ち user ディレクトリまで潜る
 - `mkdir library ranche sample`
 
-- user ディレクトリ直下に alias.sh を作成し, `source alias.sh` で読み込む
-- library 内に template.hpp を作成し写経する
-- (時間があれば) check.sh を写経する
+- alias.sh を作成し `source alias.sh` で読み込む
+- library 内に template.hpp, hash.sh を作成し写経する
+- ranche 内のファイルを作成する
 - (時間があれば) run.sh を写経する
+- (時間があれば) check.sh を写経する
