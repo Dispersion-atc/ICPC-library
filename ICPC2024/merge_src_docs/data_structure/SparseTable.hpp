@@ -1,6 +1,7 @@
 /*
 - `SparseTable<int> st(a, op)` : 初期化．(a は配列，op は演算)
-  - Range Min Query なら `int op(int a, int b) { return min(a, b); }`
+- Range Min Query なら `int op(int a, int b) { return min(a, b); }`
+- l == r のクエリができないことに注意 !!!
 */
 template<typename T>
 struct SparseTable {
