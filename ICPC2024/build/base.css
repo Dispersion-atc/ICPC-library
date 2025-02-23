@@ -15,6 +15,25 @@ pre {
     margin: 0;
 }
 
+/* ハッシュ用 */
+pre, code, span {
+    margin: 0;
+    padding: 0;
+    line-height: 1.1;
+}
+
+.code-line {
+  display: block;
+}
+
+.hash {
+  min-width: 40px; /* もともと 50px だった場合 */
+  text-align: right;
+  color: gray;
+  font-weight: bold;
+}
+/* ここまでハッシュ用 */
+
 div.content {
     padding: 0.3em 0;
     border-top: 1px solid;

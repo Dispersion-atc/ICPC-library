@@ -1,17 +1,17 @@
 #### ディレクトリ構成図
-~ (user directory)        \
-├── ranche/               \
-│   ├── run.sh            \
-│   ├── (naive.py)        \
-│   ├── (sol.cpp)         \
-│   └── (gen.py)          \
-├── library/              \
-│   └── template.hpp      \
-├── sample/               \
-│   └── (A)/              \
-│       ├── (sample1.in)  \
-│       └── (sample1.ans) \
-├── [a-z].cpp             \
+~ (user directory)        
+├── ranche/               
+│   ├── run.sh            
+│   ├── (naive.py)        
+│   ├── (sol.cpp)         
+│   └── (gen.py)          
+├── library/              
+│   └── template.hpp      
+├── sample/               
+│   └── (A)/              
+│       ├── (sample1.in)  
+│       └── (sample1.ans) 
+├── [a-z].cpp             
 └── alias.sh               
 
 #### 初動ですべきこと
