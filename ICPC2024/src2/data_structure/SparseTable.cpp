@@ -1,3 +1,5 @@
+// l == r のクエリができないことに注意 !!!
+
 template <typename T>
 struct SparseTable {
   using F = function<T(T, T)>;
