@@ -39,7 +39,7 @@ struct CentroidDecomposition {
     dep[now] = d;
     par[now] = p;
     for(auto u : g[now]) {
-      if(dep[u] == -1) { calc(u, v, d + 1); }
+      if(dep[u] == -1) { calc(u, now, d + 1); }
     }
   }
 };
