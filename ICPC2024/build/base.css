@@ -23,7 +23,11 @@ pre, code, span {
 }
 
 .code-line {
-  display: block;
+  margin: 0;
+  padding: 0;
+  line-height: 1.1;
+  /* display: flex; */
+  align-items: center; /* 中央揃え */
 }
 
 .hash {
@@ -31,7 +35,17 @@ pre, code, span {
   text-align: right;
   color: gray;
   font-weight: bold;
+  flex-shrink: 0;         /* 幅を固定 */
+  padding-right: 3px;    /* ハッシュとコードの間隔 */
+  align-items: flex-start; /* 上揃え */
 }
+
+.code-content {
+  word-break: break-word; /* コード部分が折り返し可能に */
+  white-space: pre-wrap;  /* 改行を適切に処理 */
+  flex-grow: 1;           /* 残りのスペースを埋める */
+}
+
 /* ここまでハッシュ用 */
 
 div.content {
@@ -195,6 +209,13 @@ p {
 }
 
 /* デバッグ用 */
+/* .code-line {
+  border: 1px solid red;
+}
+.hash, .code-content {
+  border: 1px solid blue;
+} */
+
 /* 
 .content-md, .content {
   border: 1px solid red;

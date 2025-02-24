@@ -82,7 +82,8 @@ function addCode(folder, filename) {
         
         let hash = crypto.createHash('md5').update(cleaned).digest('hex').slice(0, 3); // MD5 の先頭3文字
         // return `<span class="code-line"><span class="hash">${hash}</span> ${highlightedLines[index] || ""}</span>`;
-        return `<code><code>${hash}</code> ${highlightedLines[index] || ""}</code>`;
+        // return `<code><code>${hash}</code> ${highlightedLines[index] || ""}</code>`;
+        return `<code class="code-line"><code class="hash">${hash}</code> <code class="code-content">${highlightedLines[index] || ""}</code></code>`;
     });
 
     codeContent += `

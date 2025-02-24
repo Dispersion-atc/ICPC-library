@@ -4,7 +4,7 @@
 # bash ./this_script.sh < cppfile.cpp > output.txt で実行可能
 
 while IFS= read -r line; do
-    cleaned=$(echo "$line" | sed 's://.*$::' | tr -d '[:space:]')
-    hash=$(echo -n "$cleaned" | md5sum | cut -c-3 | awk '{print $1}')
-    echo "$hash : $line"
+  cleaned=$(echo "$line" | sed 's://.*$::' | tr -d '[:space:]')
+  hash=$(echo -n "$cleaned" | md5sum | cut -c-3 | awk '{print $1}')
+  echo "$hash : $line"
 done
