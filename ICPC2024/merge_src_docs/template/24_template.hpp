@@ -30,14 +30,11 @@ struct IOS {
 
 template<class T>
 void print(vector<T> a) {
-  for(auto x : a) cout << x << ' ';
-  cout << endl;
+  cout << "[";
+  for(auto x : a) cout << x << ", ";
+  cout << "]" << endl;
 }
 
-void print(auto x) { cout << x << endl; }
-
-template<class Head, class... Tail>
-void print(Head &&head, Tail &&...tail) {
-  cout << head << ' ';
-  print(forward<Tail>(tail)...);
+void print(auto ...vs){
+  ((cout << vs << ' '), ...) << endl;
 }
