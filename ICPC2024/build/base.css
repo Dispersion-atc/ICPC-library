@@ -23,11 +23,11 @@ pre, code, span {
 }
 
 .code-line {
-  margin-top: -1.2mm;
-  margin-bottom: -1.2mm;
+  margin-top: -1.25mm;
+  margin-bottom: -1.25mm;
   margin-left: -7mm;
   padding: 0;
-  line-height: 1.1;
+  line-height: 1.2;
   display: flex;
   align-items: flex-start; /* 上揃え */
 }
