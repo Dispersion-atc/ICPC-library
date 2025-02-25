@@ -5,53 +5,54 @@
 
 html,
 code {
-    font-family: 'JetBrains Mono', 'M PLUS 1p';
-    font-variant-ligatures: none;
-    font-size: 7.0pt;
+  font-family: 'JetBrains Mono', 'M PLUS 1p';
+  font-variant-ligatures: none;
+  font-size: 7.0pt;
 }
 
 pre {
-    white-space: pre-wrap;
-    margin: 0;
+  white-space: pre-wrap;
+  margin: 0;
 }
 
 /* ハッシュ用 */
 pre, code, span {
-    margin: 0;
-    padding: 0;
-    line-height: 1.1;
-}
-
-.code-line {
   margin: 0;
   padding: 0;
   line-height: 1.1;
-  /* display: flex; */
-  align-items: center; /* 中央揃え */
+}
+
+.code-line {
+  margin-top: -1.2mm;
+  margin-bottom: -1.2mm;
+  margin-left: -7mm;
+  padding: 0;
+  line-height: 1.1;
+  display: flex;
+  align-items: flex-start; /* 上揃え */
+}
+
+pre.code-all {
+  margin-top: 1mm;
+  margin-bottom: 1mm;
 }
 
 .hash {
   min-width: 40px; /* もともと 50px だった場合 */
+  margin-left: -2px;
   text-align: right;
-  color: gray;
+  color: #707070;
   font-weight: bold;
   flex-shrink: 0;         /* 幅を固定 */
-  padding-right: 3px;    /* ハッシュとコードの間隔 */
-  align-items: flex-start; /* 上揃え */
-}
-
-.code-content {
-  word-break: break-word; /* コード部分が折り返し可能に */
-  white-space: pre-wrap;  /* 改行を適切に処理 */
-  flex-grow: 1;           /* 残りのスペースを埋める */
+  margin-right: 3px;    /* ハッシュとコードの間隔 */
 }
 
 /* ここまでハッシュ用 */
 
 div.content {
-    padding: 0.3em 0;
-    border-top: 1px solid;
-    border-bottom: 1px solid;
+  padding: 0.3em 0;
+  border-top: 1px solid;
+  border-bottom: 1px solid;
 }
 
 h1,
@@ -60,112 +61,122 @@ h3,
 h4,
 h5,
 h6 {
-    margin-block-start: 0.1em;
-    margin-block-end: 0.1em;
-    padding-block-start: 0.1em;
-    padding-block-end: 0.1em;
-    break-after: avoid;
+  margin-block-start: 0.1em;
+  margin-block-end: 0.1em;
+  padding-block-start: 0.1em;
+  padding-block-end: 0.1em;
+  break-after: avoid;
 }
 
 a {
-    color: currentColor;
+  color: currentColor;
 }
 
 h1#title {
-    font-weight: 800;
+  font-weight: 800;
 }
 
 .section {
-    background-color: #005a8e99;
-    color: #ffffff;
+  background-color: #005a8e99;
+  color: #ffffff;
 }
 
 h3.section {
-    margin-left: -0.5mm;
-    margin-right: -0.5mm;
-    padding-left: 1.5mm;
+  margin-left: -0.5mm;
+  margin-right: -0.5mm;
+  padding-left: 1.5mm;
 }
 
 div.filename {
-    margin-top: -0.5mm;
-    margin-bottom: -0.5mm;
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
+  margin-top: -0.5mm;
+  margin-bottom: -0.5mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
 }
 
 /* 印刷時の設定 */
 @media print {
 
-    body {
-        column-count: 3; /* 3段組みに統一*/
-        column-rule: 1px solid;
-        column-gap: 6mm;
+  body {
+    column-count: 3; /* 3段組みに統一*/
+    column-rule: 1px solid;
+    column-gap: 6mm;
+  }
+
+  /* .code-content {
+    margin-left: 5px !important;
+    word-break: break-word;
+    white-space: pre-wrap;
+  } */
+  
+  code.code-line {
+    text-indent: 7px;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 6mm 2.5mm 2.5mm 2.5mm;
+
+    /* ヘッダー */
+    @top-left {
+      content: "tatyam/ICPC_notebook";
     }
 
-    @page {
-        size: A4 portrait;
-        margin: 6mm 2.5mm 2.5mm 2.5mm;
-
-        /* ヘッダー */
-        @top-left {
-            content: "tatyam/ICPC_notebook";
-        }
-
-        @top-right {
-            content: "Page " counter(page) " of " counter(pages);
-        }
+    @top-right {
+      content: "Page " counter(page) " of " counter(pages);
     }
-    
+  }
+  
 }
 
 /* 目次にページ数を付加する */
 nav#toc ol {
-    list-style: none;
+  list-style: none;
 }
 
 nav#toc>ol {
-    padding-left: 0;
+  padding-left: 0;
 }
 
 nav#toc a {
-    display: inline-flex;
-    width: 100%;
-    text-decoration: none;
-    align-items: baseline;
+  display: inline-flex;
+  width: 100%;
+  text-decoration: none;
+  align-items: baseline;
 }
 
 nav#toc a.section {
-    padding-left: 0.5em;
+  padding-left: 0.5em;
 }
 
 nav#toc>ol>ol>li>a::before {
-    margin-left: 0.5em;
-    margin-right: 0.5em;
-    border-bottom: 1px dotted;
-    content: '';
-    order: 1;
-    flex: auto;
+  margin-left: 0.5em;
+  margin-right: 0.5em;
+  border-bottom: 1px dotted;
+  content: '';
+  order: 1;
+  flex: auto;
 }
 
 nav#toc>ol>ol>li>a::after {
-    text-align: right;
-    content: target-counter(attr(href), page);
-    align-self: flex-end;
-    flex: none;
-    order: 2;
+  text-align: right;
+  content: target-counter(attr(href), page);
+  align-self: flex-end;
+  flex: none;
+  order: 2;
 }
 
 /* 表に罫線をつける */
 table {
-    border-spacing: 0;
-    border-top: 1px solid lightgray;
-    border-left: 1px solid lightgray;
+  border-spacing: 0;
+  border-top: 1px solid lightgray;
+  border-left: 1px solid lightgray;
 }
 td, th {
-    border-bottom: 1px solid lightgray;
-    border-right: 1px solid lightgray;
-    padding: 4px;
+  border-bottom: 1px solid lightgray;
+  border-right: 1px solid lightgray;
+  padding: 4px;
 }
 
 /* シンタックスハイライトの色を調整 */

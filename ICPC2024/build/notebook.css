@@ -3,21 +3,21 @@
 
 html,
 code {
-    font-size: 6.9pt;
+  font-size: 7.0pt;
 }
 
 @media print {
-    body {
-        column-count: 3;
-        column-fill: auto;  /* 段の内容を前から詰める */
-    }
+  body {
+    column-count: 3;
+    column-fill: auto;  /* 段の内容を前から詰める */
+  }
 
-    @page {
-        size: A4 landscape;
+  @page {
+    size: A4 landscape;
 
-        /* ヘッダー */
-        @top-left {
-            content: "suzukaze_Aobayama (Tohoku University)";
-        }
+    /* ヘッダー */
+    @top-left {
+        content: "suzukaze_Aobayama (Tohoku University)";
     }
+  }
 }

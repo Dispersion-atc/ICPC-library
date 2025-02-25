@@ -1,6 +1,6 @@
 const title = "ICPC Notebook";  // タイトル (先頭に表示)
 const teamname = "suzukaze_Aobayama (Tohoku University)";   // チーム名 + 大学名 (各ページ左上に表示)
-const fontsize = "6.9pt";       // フォントサイズ
+const fontsize = "7.0pt";       // フォントサイズ
 const orientation = "landscape";     // portrait (縦長) / landscape (横長)
 const num_columns = 3;          // 何段組みか
 const base_folder = "merge_src_docs/";  // コードを引っ張ってくるフォルダ名
@@ -92,7 +92,13 @@ function addCode(folder, filename) {
         codeContent += highlight_text;
     } else {
       codeContent += `
-      <pre><code>${processedLines.join("\n")}</code></pre>`;
+      <pre class="code-all"><code>${processedLines.join("\n")}</code></pre>`;
+      // codeContent += `
+      // <table class="code-table">
+      //   <tbody>
+      //     ${processedLines.join("\n")}
+      //   </tbody>
+      // </table>`;
     }
     codeContent += '</div>\n';
     

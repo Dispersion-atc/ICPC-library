@@ -16,12 +16,13 @@
 └── alias.sh               
 
 #### 初動ですべきこと
-- エディタを開き auto save を on にする
-- コマンドで `cd ~` と打ち user ディレクトリまで潜る
-- `mkdir library ranche sample`
+- ログインし VSCode と DomJudge を開く
+- auto save を on にする
+- `Ctrl + j` でターミナルを開き ICPC フォルダを作成し開く
+- `Ctrl + ,` で設定を開き `tab size` と打ち込む. タブ幅を 2 に変更
 
+- `mkdir library ranche sample`
 - alias.sh を作成し `source alias.sh` で読み込む
 - library 内に template.hpp, hash.sh を作成し写経する
 - ranche 内のファイルを作成する
-- (時間があれば) run.sh を写経する
-- (時間があれば) check.sh を写経する
+- (時間があれば) run.sh, check.sh を写経する

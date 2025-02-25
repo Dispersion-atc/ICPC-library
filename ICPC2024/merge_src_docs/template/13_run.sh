@@ -1,21 +1,20 @@
-echo "Start"
+echo "start"
 g++ sol.cpp -o sol
 
 if [ $? -ne 0 ]; then
-    echo "Failed"
-    exit 1
+  echo "failed"
+  exit 1
 fi
 
-echo "Compile End"
+echo "compile end"
 cnt=0
-while true;do
+while true; do
   pypy3 gen.py > test.txt
-  cnt=$((cnt+1))
+  pypy3 naive.py < test.txt > naive.txt
+  ./sol < test.txt > sol.txt
+  ((cnt++))
   
-  pypy3 naive.py < test.txt > out1.txt
-  ./sol < test.txt > out2.txt
-  
-  if cmp -s out1.txt out2.txt; then
+  if cmp -s naive.txt sol.txt; then
     echo "test $cnt : AC"
   else
     echo "test $cnt : WA"

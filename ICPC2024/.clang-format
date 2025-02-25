@@ -22,8 +22,9 @@ BraceWrapping:
   BeforeLambdaBody: false
   BeforeWhile: false
 BreakBeforeBinaryOperators : NonAssignment # 二項演算子は演算子前に改行
-BreakBeforeTernaryOperators: false # 三項演算子は演算子後に改行
+BreakBeforeTernaryOperators: true # 三項演算子は演算子前に改行
 # BreakTemplateDeclarationsStyle: Yes
+ColumnLimit : 100
 AlwaysBreakTemplateDeclarations: true
 IndentWidth: 2
 IndentWrappedFunctionNames: true

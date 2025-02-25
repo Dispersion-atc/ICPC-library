@@ -35,6 +35,4 @@ void print(vector<T> a) {
   cout << "]" << endl;
 }
 
-void print(auto ...vs){
-  ((cout << vs << ' '), ...) << endl;
-}
+void print(auto... vs) { ((cout << vs << ' '), ...) << endl; }
