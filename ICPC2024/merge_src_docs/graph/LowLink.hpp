@@ -5,8 +5,7 @@ struct LowLink {
   vector<pair<int, int>> bridge, tmp;
   vector<vector<pair<int, int>>> bc; // Biconnected Components に必要
 
-  LowLink(int n, vvi &g)
-      : n(n), g(g), used(n, 0), ord(n), low(n), tps(n), par(n) {
+  LowLink(int n, vvi &g) : n(n), g(g), used(n, 0), ord(n), low(n), tps(n), par(n) {
     int k = 0;
     rep(i, n) if(used[i] == 0) k = dfs(i, -1, k);
     low2 = low;

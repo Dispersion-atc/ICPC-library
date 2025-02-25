@@ -39,9 +39,7 @@ vi sa_is(vi &s, int up) {
   int n = s.size();
   if(n == 0) return {};
   vi sa(n), ls(n), sml(up + 1), sms(up + 1);
-  for(int i = n - 2; i >= 0; i--) {
-    ls[i] = (s[i] == s[i + 1]) ? ls[i + 1] : (s[i] < s[i + 1]);
-  }
+  for(int i = n - 2; i >= 0; i--) { ls[i] = (s[i] == s[i + 1]) ? ls[i + 1] : (s[i] < s[i + 1]); }
   rep(i, n) {
     if(!ls[i]) sms[s[i]]++;
     else sml[s[i] + 1]++;

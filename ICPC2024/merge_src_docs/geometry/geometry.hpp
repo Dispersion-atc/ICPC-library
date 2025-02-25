@@ -45,9 +45,7 @@ Point unitVector(Point p) { return p / abs(p); }
 // 内積(dot product): a・b=|a||b|cosΘ
 Real dot(Point a, Point b) { return a.real() * b.real() + a.imag() * b.imag(); }
 // 外積(cross product): a×b=|a||b|sinΘ
-Real cross(Point a, Point b) {
-  return a.real() * b.imag() - a.imag() * b.real();
-}
+Real cross(Point a, Point b) { return a.real() * b.imag() - a.imag() * b.real(); }
 // 点 p を反時計回りに theta(rad) 回転
 Point rotate(Point p, Real theta) {
   Real x = cos(theta) * p.real() - sin(theta) * p.imag();
@@ -81,13 +79,9 @@ int ccw(Point a, Point b, Point c) {
 }
 
 // 2 直線の直交判定
-bool isOrthiogonal(Line L1, Line L2) {
-  return equal(dot(L1.b - L1.a, L2.b - L2.a), 0);
-}
+bool isOrthiogonal(Line L1, Line L2) { return equal(dot(L1.b - L1.a, L2.b - L2.a), 0); }
 // 2 直線の平行判定
-bool isParallel(Line L1, Line L2) {
-  return equal(cross(L1.b - L1.a, L2.b - L2.a), 0);
-}
+bool isParallel(Line L1, Line L2) { return equal(cross(L1.b - L1.a, L2.b - L2.a), 0); }
 // 線分の交差判定
 bool isIntersect(Segment s, Segment t) {
   rep(i, 2) {
@@ -106,9 +100,7 @@ Point crossPoint(Line s, Line t) {
 }
 
 // 直線 L と点 p の距離
-Real distLinePoint(Line L, Point p) {
-  return abs(cross(L.b - L.a, p - L.a)) / abs(L.b - L.a);
-}
+Real distLinePoint(Line L, Point p) { return abs(cross(L.b - L.a, p - L.a)) / abs(L.b - L.a); }
 // 線分 L と点 p の距離
 Real distSegPoint(Segment L, Point p) {
   if(dot(L.b - L.a, p - L.a) < eps) return abs(p - L.a);
@@ -153,15 +145,13 @@ Poly ConvexHull(Poly p) {
   Poly CH(2 * n);
   rep(i, n) {
     // 同一直線上の3点を含める -> (<-eps), 含めない -> (<eps)
-    while(sz > 1 && cross(CH[sz - 1] - CH[sz - 2], p[i] - CH[sz - 1]) < -eps)
-      sz--;
+    while(sz > 1 && cross(CH[sz - 1] - CH[sz - 2], p[i] - CH[sz - 1]) < -eps) sz--;
     CH[sz] = p[i];
     sz++;
   }
   int t = sz;
   for(int i = n - 2; i >= 0; i--) {
-    while(sz > t && cross(CH[sz - 1] - CH[sz - 2], p[i] - CH[sz - 1]) < -eps)
-      sz--;
+    while(sz > t && cross(CH[sz - 1] - CH[sz - 2], p[i] - CH[sz - 1]) < -eps) sz--;
     CH[sz] = p[i];
     sz++;
   }
@@ -194,8 +184,7 @@ Real ConvexDiametar(Poly p) {
   Real mx = abs(p[i0] - p[j0]);
   int i = i0, j = j0;
   while(i != j0 || j != i0) {
-    if(cross(p[(i + 1) % n] - p[i], p[(j + 1) % n] - p[j]) >= 0)
-      j = (j + 1) % n;
+    if(cross(p[(i + 1) % n] - p[i], p[(j + 1) % n] - p[j]) >= 0) j = (j + 1) % n;
     else i = (i + 1) % n;
     mx = max(mx, abs(p[i] - p[j]));
   }
@@ -209,8 +198,7 @@ Poly ConvexCut(Poly p, Line L) {
   rep(i, n) {
     Point now = p[i], nxt = p[(i + 1) % n];
     if(ccw(L.a, L.b, now) != -1) res.push_back(now);
-    if(ccw(L.a, L.b, now) * ccw(L.a, L.b, nxt) < 0)
-      res.push_back(crossPoint(Line(now, nxt), L));
+    if(ccw(L.a, L.b, now) * ccw(L.a, L.b, nxt) < 0) res.push_back(crossPoint(Line(now, nxt), L));
   }
   return res;
 }
@@ -227,8 +215,7 @@ int IsIntersectCircle(Circle c1, Circle c2) {
 // 三角形の内接円
 Circle InscribedCircle(Point a, Point b, Point c) {
   Real A = abs(b - c), B = abs(c - a), C = abs(b - a);
-  Point p(A * real(a) + B * real(b) + C * real(c),
-          A * imag(a) + B * imag(b) + C * imag(c));
+  Point p(A * real(a) + B * real(b) + C * real(c), A * imag(a) + B * imag(b) + C * imag(c));
   p /= (A + B + C);
   Real r = distLinePoint(Line(a, b), p);
   return Circle(p, r);
@@ -267,8 +254,7 @@ vector<Point> CrossPointCircles(Circle c1, Circle c2) {
   Real rs1 = sqrt(c1.r * c1.r - rc1 * rc1);
   if(c1.r - abs(rc1) < eps) rs1 = 0;
   Point e12 = unitVector(c2.c - c1.c);
-  return {c1.c + rc1 * e12 + rs1 * e12 * Point(0, 1),
-          c1.c + rc1 * e12 + rs1 * e12 * Point(0, -1)};
+  return {c1.c + rc1 * e12 + rs1 * e12 * Point(0, 1), c1.c + rc1 * e12 + rs1 * e12 * Point(0, -1)};
 }
 
 // 点 p を通る円 c の接線
@@ -290,9 +276,7 @@ Real intersection_area(Circle c1, Circle c2) {
 
 bool in_circle(Circle c, Point p) { return abs(c.c - p) < c.r + eps; }
 
-Circle c2(Point a, Point b) {
-  return Circle((a + b) / (Real)2.0, abs(a - b) / (Real)2.0);
-}
+Circle c2(Point a, Point b) { return Circle((a + b) / (Real)2.0, abs(a - b) / (Real)2.0); }
 
 // 最小包含円
 Circle smallest_enclosing_disc(vector<Point> p) {
@@ -308,9 +292,7 @@ Circle smallest_enclosing_disc(vector<Point> p) {
         if(!in_circle(c, p[j])) {
           c = c2(p[i], p[j]);
           rep(k, j) {
-            if(!in_circle(c, p[k])) {
-              c = CircumscribedCircle(p[i], p[j], p[k]);
-            }
+            if(!in_circle(c, p[k])) { c = CircumscribedCircle(p[i], p[j], p[k]); }
           }
         }
       }

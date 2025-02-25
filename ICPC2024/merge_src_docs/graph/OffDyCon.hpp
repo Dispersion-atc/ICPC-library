@@ -49,8 +49,7 @@ struct OffDyCon {
 
   void build() {
     for(auto &p : cnt) {
-      if(p.second > 0)
-        pend.emplace_back(make_pair(appear[p.first], Q), p.first);
+      if(p.second > 0) pend.emplace_back(make_pair(appear[p.first], Q), p.first);
     }
     for(auto &s : pend) { add(s.first.first, s.first.second, s.second); }
   }

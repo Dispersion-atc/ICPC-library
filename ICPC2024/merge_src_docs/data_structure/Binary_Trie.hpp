@@ -93,9 +93,7 @@ struct Binary_Trie {
     for(ll b = base; b >= 0; b--) {
       ll nx = 0;
       nx = ((x >> b) & 1);
-      if(nd[id].ne[nx] != -1 && nd[nd[id].ne[nx]].num > 0) {
-        id = nd[id].ne[nx];
-      }
+      if(nd[id].ne[nx] != -1 && nd[nd[id].ne[nx]].num > 0) { id = nd[id].ne[nx]; }
       else {
         res += (1ll << b);
         id = nd[id].ne[1 - nx];

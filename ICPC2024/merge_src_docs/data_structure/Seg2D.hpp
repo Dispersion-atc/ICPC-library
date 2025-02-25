@@ -14,9 +14,8 @@ struct seg2d {
     while(n < sz) n *= 2;
     rep(i, sz) sorted[i] = {cand[i].first, i};
     sort(all(sorted), [&](pii &a, pii &b) {
-      return (a.first == b.first) ?
-                 (cand[a.second].second < cand[b.second].second) :
-                 (a.first < b.first);
+      return (a.first == b.first) ? (cand[a.second].second < cand[b.second].second)
+                                  : (a.first < b.first);
     });
     yx.resize(2 * n - 1), seg.resize(2 * n - 1);
     rep(i, sz) {
@@ -28,12 +27,11 @@ struct seg2d {
     for(int i = n - 2; i >= 0; i--) {
       yx[i].resize((yx[2 * i + 1].size()) + (yx[2 * i + 2].size()));
       if(yx[i].empty()) continue;
-      merge(all(yx[2 * i + 1]), all(yx[2 * i + 2]), yx[i].begin(),
-            [&](pii &a, pii &b) {
-              return (cand[a.first].second == cand[b.first].second) ?
-                         (a.second < b.second) :
-                         (cand[a.first].second < cand[b.first].second);
-            });
+      merge(all(yx[2 * i + 1]), all(yx[2 * i + 2]), yx[i].begin(), [&](pii &a, pii &b) {
+        return (cand[a.first].second == cand[b.first].second)
+                   ? (a.second < b.second)
+                   : (cand[a.first].second < cand[b.first].second);
+      });
       vector<T> arg((int)yx[i].size());
       rep(j, (yx[i].size())) arg[j] = val[yx[i][j].first];
       seg[i] = segtree<T, op, e>(arg);

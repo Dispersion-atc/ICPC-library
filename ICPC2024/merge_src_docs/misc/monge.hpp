@@ -45,8 +45,7 @@ vector<T> monge_shortest_path(int N, const function<T(int, int)> &f) {
   return dp;
 }
 
-ll monge_d_edge_shortest_path(int N, int D, ll upper,
-                              const function<ll(int, int)> &f) {
+ll monge_d_edge_shortest_path(int N, int D, ll upper, const function<ll(int, int)> &f) {
   using T = __int128_t;
   auto dp = [&](ll x) -> T {
     auto g = [&](int from, int to) -> T { return f(from, to) + x; };

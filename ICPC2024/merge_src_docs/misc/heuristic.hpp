@@ -35,9 +35,7 @@ ll randint(ll l, ll r) { return l + rng() % (r - l + 1); }
 double SA_start, SA_end;
 double T0;
 double T1;
-double get_temp(double Time) {
-  return T0 + (Time - SA_start) * (T0 - T1) / (SA_start - SA_end);
-}
+double get_temp(double Time) { return T0 + (Time - SA_start) * (T0 - T1) / (SA_start - SA_end); }
 
 // 焼きなましの更新
 /*

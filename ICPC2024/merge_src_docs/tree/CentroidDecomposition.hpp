@@ -9,8 +9,7 @@ struct CentroidDecomposition {
   vvi g;
   vi sz, order, dep, par;
 
-  CentroidDecomposition(int n, vvi g)
-      : n(n), g(g), sz(n), dep(n, -1), par(n, -1) {
+  CentroidDecomposition(int n, vvi g) : n(n), g(g), sz(n), dep(n, -1), par(n, -1) {
     dfs(0, -1);
     calc(0, -1, 0);
   };

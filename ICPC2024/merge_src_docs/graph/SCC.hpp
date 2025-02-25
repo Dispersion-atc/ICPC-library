@@ -7,8 +7,7 @@ struct SCC {
   vi cmp, order, use;
   vvi g, rg, group;
 
-  SCC(int n, vector<pair<int, int>> edge)
-      : n(n), g(n), rg(n), cmp(n, -1), use(n) {
+  SCC(int n, vector<pair<int, int>> edge) : n(n), g(n), rg(n), cmp(n, -1), use(n) {
     for(auto [frm, to] : edge) {
       g[frm].push_back(to);
       rg[to].push_back(frm);

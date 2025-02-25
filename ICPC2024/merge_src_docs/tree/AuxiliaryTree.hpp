@@ -10,8 +10,7 @@ struct AuxiliaryTree {
   vvi edge, G;
   LCA lca;
   AuxiliaryTree(int n, vvi edge, int root)
-      : n(n), edge(edge), G(n), lca(n, edge, root), L(n, 0), R(n, 0),
-        last(n, -1) {
+      : n(n), edge(edge), G(n), lca(n, edge, root), L(n, 0), R(n, 0), last(n, -1) {
     dum = 0;
     dfs(0, -1);
   };
@@ -27,12 +26,10 @@ struct AuxiliaryTree {
 
   int query(vi vs) {
     assert(vs.size() != 0);
-    sort(vs.begin(), vs.end(),
-         [&](int u, int v) { return L[u] < L[v]; }); // pre-order で sort
+    sort(vs.begin(), vs.end(), [&](int u, int v) { return L[u] < L[v]; }); // pre-order で sort
     int sz = vs.size();
     rep(i, sz - 1) vs.push_back(lca.lca(vs[i], vs[i + 1]));
-    sort(vs.begin(), vs.end(),
-         [&](int u, int v) { return L[u] < L[v]; }); // pre-order で sort
+    sort(vs.begin(), vs.end(), [&](int u, int v) { return L[u] < L[v]; }); // pre-order で sort
     vi stc;
     int prv = -1;
     for(auto v : vs) {

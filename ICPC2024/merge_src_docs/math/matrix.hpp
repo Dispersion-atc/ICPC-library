@@ -26,9 +26,7 @@ ll Gaussian_elimination(vvll &A, vvll &B) {
     rep(j, r) {
       if(rk == j) continue;
       ll e = A[j][i];
-      for(int k = rk; k < cA; k++) {
-        A[j][k] = (A[j][k] - (A[rk][k] * e) % mod + mod) % mod;
-      }
+      for(int k = rk; k < cA; k++) { A[j][k] = (A[j][k] - (A[rk][k] * e) % mod + mod) % mod; }
       rep(k, cB) { B[j][k] = (B[j][k] - (B[rk][k] * e) % mod + mod) % mod; }
     }
     rk++;

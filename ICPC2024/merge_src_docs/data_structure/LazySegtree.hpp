@@ -5,8 +5,7 @@ auto check = [&](int val) -> bool { return val < v; };
 int ans = seg.max_right(l, check);
 */
 // template <class S, auto op, auto e, class F, auto mp, auto cmp, auto id>
-template<class S, S (*op)(S, S), S (*e)(), class F, S (*mp)(F, S),
-         F (*cmp)(F, F), F (*id)()>
+template<class S, S (*op)(S, S), S (*e)(), class F, S (*mp)(F, S), F (*cmp)(F, F), F (*id)()>
 struct lazysegtree {
   int N, sz, log;
   vector<S> d;

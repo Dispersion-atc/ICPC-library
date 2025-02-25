@@ -32,8 +32,7 @@ struct HLD {
     }
   }
 
-  pair<vector<pair<int, int>>, vector<pair<int, int>>> query(int u, int v,
-                                                             bool f = false) {
+  pair<vector<pair<int, int>>, vector<pair<int, int>>> query(int u, int v, bool f = false) {
     vector<pair<int, int>> l, r;
     while(true) {
       if(head[u] == head[v]) break;

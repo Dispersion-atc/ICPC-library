@@ -9,8 +9,7 @@
 であれば実行不可能, 1 であれば実行可能を表す.
 */
 // depend on "PrimalDual.hpp"
-template<class ft = ll, class ct = ll,
-         template<class, class> class MCF = PrimalDual>
+template<class ft = ll, class ct = ll, template<class, class> class MCF = PrimalDual>
 struct Bflow {
   const ct INF = 1e18;
   struct edge {
@@ -19,8 +18,7 @@ struct Bflow {
     ct cost;
 
     edge() = default;
-    edge(ll f, ll t, ft l, ft h, ct c)
-        : from(f), to(t), low(l), high(h), cost(c) {}
+    edge(ll f, ll t, ft l, ft h, ct c) : from(f), to(t), low(l), high(h), cost(c) {}
   };
 
   ll N;

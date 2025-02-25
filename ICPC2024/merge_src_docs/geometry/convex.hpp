@@ -1,8 +1,7 @@
 using P = pair<ll, ll>;
 
 ll cross3(P &a, P &b, P &c) {
-  return (b.first - a.first) * (c.second - a.second)
-         - (b.second - a.second) * (c.first - a.first);
+  return (b.first - a.first) * (c.second - a.second) - (b.second - a.second) * (c.first - a.first);
 }
 
 // 凸包上の点を反時計回りに返す

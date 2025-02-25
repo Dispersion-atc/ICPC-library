@@ -32,8 +32,7 @@ vll log(vll f) {
   rep(i, n - 1) f[i] = ((i + 1) * f[i + 1]) % mod;
   f[n - 1] = 0;
   vll logf = mul(f, invf);
-  for(int i = n - 1; i > 0; i--)
-    logf[i] = (logf[i - 1] * modpow(i, mod - 2)) % mod;
+  for(int i = n - 1; i > 0; i--) logf[i] = (logf[i - 1] * modpow(i, mod - 2)) % mod;
   logf[0] = 0;
   return logf;
 }
